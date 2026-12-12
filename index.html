@@ -343,13 +343,81 @@ details .src{font-size:14px}
 .gate{margin-top:12vh;display:flex;flex-direction:column;gap:12px}
 .gate h1{margin:0;font-size:24px}
 .gate p{margin:0}
+.acct{margin-top:5vh}
+.acct .gatein{text-transform:none;letter-spacing:0;font-size:18px;width:100%}
+.fld{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.acct .seg{margin-bottom:0}
 .gatein{font:inherit;font-size:20px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+/* «Простими словами» */
+.rule.simple{background:var(--butter)}
+.rule.simple .small{margin:8px 0 2px}
 
+/* ---------- спрощений інтерфейс (грудень 2026): менше тексту, одна головна дія на екран ---------- */
+:root{--pri:light-dark(#A9BEFF,#46549A)}
+.brand .me{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;font-weight:600;color:var(--ink)}
+.brand .me svg{width:22px;height:22px}
+.brand .ava.sm{margin:0}
+.hello{grid-template-columns:96px minmax(0,1fr);margin:4px 0 12px}
+.bubble{font-size:15px}
+.chips-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-2px -4px 14px;padding:2px 4px}
+.chips-row::-webkit-scrollbar{display:none}
+.chips-row button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:99px;min-height:38px;padding:0 14px;font-weight:600;color:var(--muted);font-size:15px}
+.chips-row button.on{background:var(--sel);border-color:var(--acc);color:var(--ink)}
+.plan h2{font-size:19px}
+.next{margin:0;font-size:15px}
+.btn.big{min-height:56px;font-size:18px;border-radius:16px}
+.rowbtn{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);margin-bottom:10px;text-align:left}
+.rowbtn > span:nth-child(2){flex:1;display:flex;flex-direction:column;line-height:1.3}
+.rowbtn .ic,.subjcard .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.chev{color:var(--muted);font-size:24px;line-height:1;flex:none}
+.grid2.mini .tile{min-height:0;flex-direction:row;align-items:center;gap:10px;padding:12px}
+.grid2.mini .tile b{font-size:15px}
+.ic.lav{background:var(--sel);color:var(--acc)}
+.subjcard{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:10px;text-align:left}
+.subjcard b{display:block;font-size:17px;margin-bottom:8px}
+.subjcard .pct,.srow .pct{font-weight:700;font-size:16px;flex:none}
+.grow{flex:1;min-width:0;display:flex;flex-direction:column}
+.topic{margin-bottom:8px}
+.topic b{display:block}
+.topic .state{display:block;margin-top:2px}
+.topic:disabled{cursor:default}
+.card.list{padding:4px 14px}
+.lrow{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:13px 0;border-top:1px solid var(--line);text-align:left;font-size:16px;line-height:1.3}
+.lrow:first-child{border-top:0}
+.lrow .muted.small{display:block;margin-top:2px}
+details.more{margin:12px 0 4px;border-radius:14px;background:var(--card)}
+details.more > summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:10px}
+details.more > summary::-webkit-details-marker{display:none}
+details.more > summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s;flex:none;margin-right:4px}
+details.more[open] > summary::after{transform:rotate(-135deg)}
+details.more > div{padding:0 14px 12px}
+details.more > div > p:first-child{margin-top:0}
+details.more.rule{box-shadow:var(--shadow);margin-bottom:10px}
+.fb details.more{background:var(--card)}
+.fb details.more .rule.simple{box-shadow:none;background:var(--bg)}
+.fb .fbtext{font-size:16px;line-height:1.45}
+.taskhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.taskhead .meta-line{margin:0}
+.chipbtn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600;color:var(--acc);flex:none}
+.chipbtn svg{width:16px;height:16px}
+.kpis.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpis.three .kpi b{font-size:22px}
+.srow{border-top:1px solid var(--line)}
+.srow:first-child{border-top:0}
+.srow > summary,.srow > .sum{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer}
+.srow > summary::-webkit-details-marker{display:none}
+.srow b{display:block;margin-bottom:6px}
+.srow > div:not(.sum){padding:0 0 12px}
+.srow .between{padding:3px 0}
+.avapick button.locked svg{filter:grayscale(.85);opacity:.6}
+.avapick button.locked span{display:inline-flex;align-items:center;gap:2px;font-weight:600}
+.avapick button .bone{width:15px;height:15px}
+.avapick button[data-sure]{border-color:var(--acc);background:var(--sel)}
 </style>
 </head>
 <body>
 <main class="app"><div id="view"><p style="text-align:center;padding-top:40vh;color:#5E5A75">Завантаження…</p></div></main>
 <div class="tabs" id="tabs" hidden></div>
-<script src="app.js?v=f9ee9551"></script>
+<script src="app.js?v=1640fdc7"></script>
 </body>
 </html>

@@ -49,7 +49,7 @@ const SET_NAME = {read: 'читання, вибір відповіді', texts: 
 const ELECTIVE = ['geo', 'en'];
 const mySubj = () => Object.keys(SUBJ).filter(k => !ELECTIVE.includes(k) || !S.elect || S.elect === 'both' || S.elect === k);
 const typeName = t => t.type === 'set' ? SET_NAME[t.mode] : TYPE_NAME[t.type];
-const LEVELS = [[0, 'Яйце'], [100, 'Тріщинка'], [300, 'Малюк'], [700, 'Підліток'], [1500, 'Тямозавр'], [3000, 'Мудрозавр'], [6000, 'Легенда НМТ']];
+const LEVELS = [[0, 'Яйце'], [100, 'Малюк'], [300, 'Школяр'], [700, 'Підліток'], [1500, 'Тямозавр'], [3000, 'Мудрозавр'], [6000, 'Легенда НМТ']];
 const OUTFITS = [
   {id: 'glasses', name: 'Окуляри', lvl: 1},
   {id: 'scarf', name: 'Шарф', lvl: 2},
@@ -128,6 +128,11 @@ function pal(id, cls = '') { return `<div class="dino pal pal-${id}${S.set.anim 
 const duo = (cls = 'jump') => `<div class="duo">${dino('party', cls)}${pal('tyamka', cls)}</div>`;
 // аватар учня
 const avaOf = id => AVA.find(a => a[0] === id);
+// аватари: чотири безкоштовні, решту купують за кісточки. Рівень рахуємо від усіх зароблених кісточок (S.points),
+// а витрачені (S.spent) зменшують лише гаманець, тож покупка рівня не знижує.
+const AVA_PRICE = {capy: 150, raccoon: 300, axo: 500, ptero: 800};
+const wallet = () => Math.max(0, S.points - (S.spent || 0));
+const owns = id => !AVA_PRICE[id] || (S.owned || []).includes(id) || S.ava === id;
 function ava(cls = '') { const a = avaOf(S.ava); return a ? `<span class="ava ${cls}" title="${a[1]}">${a[2]}</span>` : ''; }
 // коротка розмова: Тямозавр питає, помічник відповідає
 const hashN = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
@@ -169,10 +174,54 @@ let S = loadLocal();
 function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function save() { S.upd = Date.now(); saveLocal(); sync.push(); }
 
-// progress sync through the artifact's per-person store (when available)
+// ---------- синхронізація прогресу ----------
+// Звичайна версія: сховище артефакту Claude (window.claude). Закрита бета: Google-таблиця (meta tz-sync) –
+// профіль учня (нік + PIN), стан прогресу з версіями і журнал відповідей для вчителя.
+const SYNC_URL = (document.querySelector('meta[name="tz-sync"]') || {}).content || '';
+const UKEY = 'tz_user', EVKEY = 'tz_evq';
+const MODE_NAME = {plan: 'план дня', topic: 'тема', sub: 'підтема', due: 'повторення', wrong: 'помилки', repair: 'прогалина', similar: 'схоже завдання', sim: 'симулятор'};
+let USER = null, EVQ = [];
+try { USER = JSON.parse(localStorage.getItem(UKEY) || 'null'); EVQ = JSON.parse(localStorage.getItem(EVKEY) || '[]'); } catch (e) {}
+const saveUser = () => { try { USER ? localStorage.setItem(UKEY, JSON.stringify(USER)) : localStorage.removeItem(UKEY); } catch (e) {} };
+const saveEvq = () => { try { localStorage.setItem(EVKEY, JSON.stringify(EVQ)); } catch (e) {} };
+let GATE_H = '';
+async function api(a, body = {}, keep = false) {
+  if (!GATE_H) {
+    let c = ''; try { c = localStorage.getItem('tz_beta') || ''; } catch (e) {}
+    const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(normCode(c) + ':tz-sync'));
+    GATE_H = [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  const payload = JSON.stringify(Object.assign({a, g: GATE_H}, body));
+  const r = await fetch(SYNC_URL, {method: 'POST', body: payload, headers: {'Content-Type': 'text/plain;charset=utf-8'}, keepalive: keep && payload.length < 60000});
+  return r.json();
+}
+// два пристрої змінили прогрес незалежно: беремо з кожного завдання запис із більшою кількістю спроб
+function mergeState(rem, loc) {
+  const m = Object.assign(fresh(), rem);
+  for (const [id, r] of Object.entries(loc.t || {})) { const x = m.t[id]; if (!x || r[0] > x[0] || (r[0] === x[0] && r[3] > x[3])) m.t[id] = r; }
+  for (const [d, v] of Object.entries(loc.days || {})) { const x = m.days[d]; if (!x || v[0] > x[0]) m.days[d] = v; }
+  for (const [c, v] of Object.entries(loc.sub || {})) if (!m.sub[c] || v.length > m.sub[c].length) m.sub[c] = v;
+  for (const k of ['points', 'okTotal', 'spent']) m[k] = Math.max(rem[k] || 0, loc[k] || 0);
+  m.owned = [...new Set([...(rem.owned || []), ...(loc.owned || [])])];
+  if ((loc.lastDay || 0) > (m.lastDay || 0)) { m.lastDay = loc.lastDay; m.streak = loc.streak; m.plan = loc.plan; }
+  const seen = new Set((m.sims || []).map(x => JSON.stringify(x)));
+  m.sims = (m.sims || []).concat((loc.sims || []).filter(x => !seen.has(JSON.stringify(x))));
+  for (const k of ['onb']) m[k] = rem[k] || loc[k];
+  for (const k of ['grade', 'sex', 'elect', 'ava', 'outfit']) m[k] = m[k] || loc[k];
+  m.upd = Math.max(rem.upd || 0, loc.upd || 0, Date.now());
+  return m;
+}
+function syncSum() {
+  const d = Object.values(S.days);
+  return {n: d.reduce((a, x) => a + x[0], 0), ok: d.reduce((a, x) => a + (x[1] || 0), 0), solved: Object.values(S.t).filter(r => r[1] > 0).length,
+    pts: S.points, streak: S.lastDay >= TD() - 1 ? S.streak : 0, grade: S.grade};
+}
+
 const sync = {
-  ref: null, busy: false, dirty: false, timer: 0, on: false,
+  ref: null, busy: false, dirty: false, timer: 0, on: false, mode: '', lost: false,
   async init(onRemote) {
+    this.onRemote = onRemote;
+    if (BETA && SYNC_URL) return this.initSheet();
     try {
       if (!window.claude || !window.claude.use) return;
       const [u, db] = await Promise.all([window.claude.use('user'), window.claude.use('db')]);
@@ -182,7 +231,7 @@ const sync = {
       this.ref = db.doc('data/users/' + id + '/state');
       const snap = await this.ref.get();
       const remote = snap.exists ? snap.data() : null;
-      this.on = true;
+      this.on = true; this.mode = 'claude';
       if (remote && remote.s && (remote.upd || 0) > (S.upd || 0)) {
         S = Object.assign(fresh(), JSON.parse(JSON.stringify(remote.s)));
         saveLocal();
@@ -192,14 +241,80 @@ const sync = {
       }
     } catch (e) { this.ref = null; this.on = false; }
   },
-  push() { if (!this.ref) return; this.dirty = true; clearTimeout(this.timer); this.timer = setTimeout(() => this.flush(), 2000); },
-  async flush() {
+  // бета: стан на сервері має версію; пристрій пам'ятає, на якій версії він базується (USER.ver) і що вже відправив (USER.at)
+  async initSheet() {
+    if (!USER || !USER.id) return;
+    this.mode = 'sheet'; this.on = true;
+    addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') this.flush(true); });
+    addEventListener('online', () => this.push(1000));
+    try {
+      const r = await api('pull', {id: USER.id, token: USER.token});
+      if (r.err === 'auth') return this.authLost();
+      if (r.ok && r.ver > (USER.ver || 0)) this.take(r.ver, r.state);
+    } catch (e) {}
+    if (S.upd > (USER.at || 0) || EVQ.length) { this.dirty = true; this.flush(); }
+  },
+  // чужа (новіша) версія: якщо тут нічого не змінювали – просто беремо її, інакше зливаємо
+  take(ver, json) {
+    const rem = json ? Object.assign(fresh(), JSON.parse(json)) : null;
+    const changed = S.upd > (USER.at || 0);
+    USER.ver = ver;
+    if (rem) { S = changed ? mergeState(rem, S) : rem; saveLocal(); }
+    USER.at = changed ? 0 : S.upd; saveUser();
+    if (rem && this.onRemote) this.onRemote();
+  },
+  ev(task, ok, o) {
+    if (this.mode !== 'sheet') return;
+    const tc = idTopic(task.id), tp = TOP[tc];
+    EVQ.push([Date.now(), task.id, ok ? 1 : 0, o.sec == null ? null : o.sec, MODE_NAME[o.mode] || o.mode || '', SUBJ[task.subject] ? SUBJ[task.subject].short : task.subject, tp ? tc + ' ' + tp.title : tc, task.subtopics[0] || '']);
+    if (EVQ.length > 3000) EVQ.splice(0, EVQ.length - 3000);
+    saveEvq();
+  },
+  // бета: не частіше ніж раз на 12 с, навіть якщо учень відповідає швидко (таймер не скидаємо)
+  push(delay) {
+    if (this.mode === 'sheet') {
+      this.dirty = true;
+      const at = Date.now() + (delay || 12000);
+      if (this.timer && this.due <= at) return;
+      clearTimeout(this.timer); this.due = at;
+      this.timer = setTimeout(() => { this.timer = 0; this.flush(); }, at - Date.now());
+      return;
+    }
+    if (!this.ref) return;
+    this.dirty = true; clearTimeout(this.timer); this.timer = setTimeout(() => this.flush(), 2000);
+  },
+  async flush(keep) {
+    if (this.mode === 'sheet') return this.flushSheet(keep);
     if (!this.ref || this.busy || !this.dirty) return;
     this.busy = true; this.dirty = false;
     try { await this.ref.set({upd: S.upd, s: S}); }
     catch (e) { if (e && (e.code === 'invalid_argument' || e.code === 'revoked' || e.code === 'quota_exceeded')) { this.ref = null; this.on = false; } else this.dirty = true; }
     this.busy = false;
     if (this.dirty && this.ref) this.push();
+  },
+  async flushSheet(keep) {
+    if (!USER || this.busy || (!this.dirty && !EVQ.length && S.upd <= (USER.at || 0))) return true;
+    this.busy = true; this.dirty = false; clearTimeout(this.timer); this.timer = 0;
+    const ev = EVQ.slice(0, 300), upd = S.upd, st = upd > (USER.at || 0) ? JSON.stringify(S) : undefined;
+    let ok = false;
+    try {
+      const r = await api('push', {id: USER.id, token: USER.token, base: USER.ver || 0, state: st, ev, sum: syncSum()}, keep);
+      if (r.err === 'auth') { this.busy = false; this.authLost(); return false; }
+      if (r.ok) {
+        ok = true;
+        EVQ.splice(0, ev.length); saveEvq();
+        if (r.conflict) this.take(r.ver, r.state);
+        else { USER.ver = r.ver; if (st) USER.at = upd; saveUser(); }
+      }
+    } catch (e) {}
+    this.busy = false;
+    if (!ok) this.push(30000);
+    else if (EVQ.length || S.upd > (USER.at || 0)) this.push(1500);
+    return ok;
+  },
+  authLost() {
+    this.on = false; this.mode = ''; this.lost = true; USER = null; saveUser();
+    toast('Профіль не знайдено. Увійдіть знову, коли буде зручно.');
   },
 };
 
@@ -208,6 +323,8 @@ const sync = {
 // Без коду файли даних – лише шифротекст.
 const BETA = !!document.querySelector('meta[name="tz-beta"]');
 let BKEY = null;
+// для автотестів бети: стан і синхронізація (усе це й так лежить у браузері учня)
+if (BETA) window.TZ = {sync, get S() { return S; }, get USER() { return USER; }, get EVQ() { return EVQ; }};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const normCode = c => (c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 async function decryptBuf(key, buf) { const u = new Uint8Array(buf); return crypto.subtle.decrypt({name: 'AES-GCM', iv: u.slice(0, 12)}, key, u.slice(12)); }
@@ -279,7 +396,7 @@ function level(p = S.points) {
 function planToday() { if (S.plan.d !== TD()) S.plan = {d: TD(), done: 0, bonus: false}; return S.plan; }
 
 // record one answer; returns points gained
-function record(task, ok, {award = true} = {}) {
+function record(task, ok, {award = true, mode = '', sec = null} = {}) {
   const td = TD();
   const r = S.t[task.id] || [0, 0, 0, 0, 0, 0, -1];
   const sc = task.subtopics[0];
@@ -298,15 +415,27 @@ function record(task, ok, {award = true} = {}) {
   }
   S.t[task.id] = r;
   S.points += gain;
+  sync.ev(task, ok, {mode, sec});
   return gain;
 }
 function addPoints(n) { const before = level().i; S.points += n; return level().i > before; }
 
 // ---------- routing ----------
+// Головні вкладки змінюють одна одну без нових записів в історії; решта екранів (предмет, тема, теорія, заняття,
+// симулятор, налаштування) додають запис, тож системна кнопка «Назад» і стрілка в застосунку працюють однаково.
 let R = {name: 'today', p: {}};
 const MAIN = ['today', 'subjects', 'mistakes', 'stats', 'profile'];
 const SCREENS = {};
+let DEPTH = 0;
+const plainP = p => { const o = {}; for (const k in p) if (!['keepScroll', 'pop'].includes(k) && typeof p[k] !== 'object') o[k] = p[k]; return o; };
+function pushNav(name, p = {}) { try { history.pushState({tz: name, p: plainP(p)}, '', MAIN.includes(name) ? '#' + name : location.hash); DEPTH++; } catch (e) {} }
 function go(name, p = {}) {
+  if (!p.pop && name !== R.name) {
+    if (!MAIN.includes(name)) pushNav(name, p);
+    else if (R.name === 'today' && name !== 'today') pushNav(name, p);   // з «Сьогодні» на іншу вкладку: «Назад» поверне на «Сьогодні»
+    else try { history.replaceState({tz: name, p: {}}, '', '#' + name); } catch (e) {}
+  }
+  if (MAIN.includes(name) && typeof sess !== 'undefined') sess = null;
   R = {name, p};
   const full = !MAIN.includes(name);
   document.querySelector('.app').classList.toggle('full', full);
@@ -314,29 +443,34 @@ function go(name, p = {}) {
   SCREENS[name](p);
   renderTabs();
   if (!p.keepScroll) scrollTo(0, 0);
-  if (MAIN.includes(name) && location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
 }
+// «Назад»: на попередній екран, а якщо його немає (відкрили посилання чи оновили сторінку) – на логічний батьківський
+function back(fallback = 'today', p = {}) { if (DEPTH > 0) history.back(); else go(fallback, p); }
 function renderTabs() {
   if (tabsEl.hidden) return;
-  const due = dueIds().length;
+  const due = fixIds().length;
   const items = [['today', 'Сьогодні', ICON.home], ['subjects', 'Предмети', ICON.book], ['mistakes', 'Помилки', ICON.repeat], ['stats', 'Статистика', ICON.chart], ['profile', 'Профіль', ICON.user]];
   tabsEl.innerHTML = `<nav>${items.map(([n, l, ic]) => `<button data-go="${n}" class="${R.name === n ? 'on' : ''}" aria-label="${l}">${n === 'profile' && avaOf(S.ava) ? ava('tab') : ic}${n === 'mistakes' && due ? `<span class="dot">${due}</span>` : ''}<span>${l}</span></button>`).join('')}</nav>`;
 }
-const topbar = (title, back = 'today', right = '') => `<div class="top"><button class="icon" data-go="${back}" aria-label="Назад">${ICON.back}</button><span class="top-title">${title}</span><span style="margin-left:auto">${right}</span></div>`;
-const brand = () => `<div class="brand"><span>Тренажер НМТ <span class="beta">тест</span></span><span class="bones">${BONE}${fmt(S.points)}${ava('sm')}</span></div>`;
-const avaPick = () => `<div class="avapick" role="group" aria-label="Аватар">${AVA.map(a => `<button data-ava="${a[0]}" class="${S.ava === a[0] ? 'on' : ''}" aria-pressed="${S.ava === a[0]}" aria-label="${a[1]}">${a[2]}<span>${a[1]}</span></button>`).join('')}</div>`;
+const topbar = (title, back = 'today', right = '') => `<div class="top"><button class="icon" data-act="back" data-fb="${back}" aria-label="Назад">${ICON.back}</button><span class="top-title">${title}</span><span style="margin-left:auto">${right}</span></div>`;
+const brand = () => `<div class="brand"><button class="me" data-go="profile" aria-label="Профіль">${ava('sm') || ICON.user}<span>${esc(USER && USER.nick ? USER.nick : level().name)}</span></button><span class="bones" title="Кісточки">${BONE}${fmt(wallet())}</span></div>`;
+const avaPick = (shop = false) => `<div class="avapick" role="group" aria-label="Аватар">${AVA.filter(a => shop || owns(a[0])).map(a => {
+  const own = owns(a[0]), price = AVA_PRICE[a[0]];
+  return `<button data-ava="${a[0]}" class="${S.ava === a[0] ? 'on' : ''}${own ? '' : ' locked'}" aria-pressed="${S.ava === a[0]}" aria-label="${a[1]}${own ? '' : ', ' + price + ' кісточок'}">${a[2]}<span>${own || !shop ? a[1] : `${BONE}${price}`}</span></button>`;
+}).join('')}</div>`;
+// розгортний блок: те, що потрібно не щоразу, ховаємо під заголовок
+const fold = (title, body, cls = "") => `<details class="more ${cls}"><summary>${title}</summary><div>${body}</div></details>`;
 
 // ---------- onboarding ----------
 SCREENS.onboarding = () => {
   view.innerHTML = `<div class="res"><div class="duo">${dino('hi', 'wave')}${pal('tyamka')}</div>
     <h1 class="title" style="text-align:center">Привіт! Ми Тямозавр і Тямка</h1>
-    <p class="big">Допоможемо підготуватися до НМТ з української мови, історії України та географії: щодня трохи практики, повторення помилок і симулятор справжнього тесту. А правила пояснять Кома, Сова Хроніка і Тямка.</p>
+    <p class="big">Щодня трохи завдань – і ти готовий до НМТ.</p>
     <h2 class="h" style="text-align:center">Скільки завдань на день?</h2>
     <div class="goalpick" style="justify-content:center">${[10, 20, 30, 40].map(n => `<button data-goal="${n}" class="${S.goal === n ? 'on' : ''}">${n}</button>`).join('')}</div>
-    <p class="muted small">Для старту радимо 20 – це приблизно 15 хвилин. Змінити можна в профілі.</p>
-    <h2 class="h" style="text-align:center">Оберіть аватар</h2>
+    <p class="muted small">20 – це приблизно 15 хвилин.</p>
+    <h2 class="h" style="text-align:center">Обери аватар</h2>
     ${avaPick()}
-    <p class="muted small">Аватар буде поруч із вашими балами. Можна пропустити і обрати пізніше в профілі.</p>
     <button class="btn primary wide" data-act="startApp">Почнімо</button></div>`;
 };
 
@@ -353,47 +487,41 @@ function meetCard() {
   if ((S.sex && S.grade && S.elect) || S.meet === TD()) return '';
   const early = attempts() < 10;   // до першого заняття питаємо лише клас і лише для історії
   if (early && !(planSubj() === 'history' && !S.grade)) return '';
-  return `<section class="card meet"><div class="meet-head">${pal('tyamka')}<div><b>Познайомимося ближче?</b>
-      <p class="muted small">${early ? 'Так ми не даватимемо тем, яких у школі ще не було.' : 'Кілька запитань, щоб тренажер підлаштувався під тебе.'}</p></div></div>
+  return `<section class="card meet"><div class="meet-head">${pal('tyamka')}<b>Познайомимося ближче?</b></div>
     ${S.sex || early ? '' : `<p class="lbl">Як до тебе звертатися?</p>${sexPick()}`}
     ${S.grade ? '' : `<p class="lbl">У якому ти класі?</p>${gradePick()}`}
-    ${S.elect || early ? '' : `<p class="lbl">Який предмет на вибір складатимеш на НМТ?</p>${electPick()}`}
+    ${S.elect || early ? '' : `<p class="lbl">Який предмет на вибір складатимеш?</p>${electPick()}`}
     <button class="link" data-act="meetLater">Пізніше</button></section>`;
 }
 
 // ---------- today ----------
 function greeting() {
   const h = new Date().getHours();
-  const g = h < 5 ? 'Доброї ночі' : h < 12 ? 'Доброго ранку' : h < 18 ? 'Добрий день' : 'Добрий вечір';
-  const pl = planToday();
-  const line = pl.done >= S.goal ? 'План на сьогодні виконано. Я пишаюся!' : S.points ? (pl.done ? 'Продовжимо план?' : sx('Готовий до нових завдань?', 'Готова до нових завдань?', 'Беремося за нові завдання?')) : 'Почнімо з плану на сьогодні?';
-  return `<b>${g}!</b>${line}`;
+  return h < 5 ? 'Доброї ночі!' : h < 12 ? 'Доброго ранку!' : h < 18 ? 'Добрий день!' : 'Добрий вечір!';
 }
+// помилки, які варто виправити: остання відповідь хибна або настав день повторення
+const fixIds = () => [...new Set([...dueIds(), ...wrongIds()])];
 SCREENS.today = () => {
   const pl = planToday();
   const ps = planSubj(), nf = nextFocus();
-  const due = dueIds().filter(id => SUB[subOfId(id)].subj === ps).length;
-  const lv = level();
-  const done = Math.min(pl.done, S.goal);
+  const done = Math.min(pl.done, S.goal), fin = pl.done >= S.goal;
+  const fix = fixIds().length;
   view.innerHTML = `${brand()}
-  <header class="hello">${TD() % 2 ? pal('tyamka', 'wave') : dino('hi', 'wave')}<div class="bubble">${greeting()}</div></header>
+  <header class="hello">${TD() % 2 ? pal('tyamka', 'wave') : dino('hi', 'wave')}<div class="bubble"><b>${greeting()}</b>${fin ? 'План виконано. Я пишаюся!' : S.streak > 1 && S.lastDay >= TD() - 1 ? `${S.streak} ${plural(S.streak, 'день', 'дні', 'днів')} поспіль. Так тримати!` : 'Почнімо?'}</div></header>
   ${meetCard()}
   <section class="card plan">
-    <div class="between"><h2>План на сьогодні</h2><span class="pill ${pl.done >= S.goal ? 'mint' : 'line'}">${done} з ${S.goal}</span></div>
-    <div class="seg" role="group" aria-label="Предмет плану">${mySubj().map(k => `<button data-act="psubj" data-s="${k}" class="${k === ps ? 'on' : ''}" aria-pressed="${k === ps}">${SUBJ[k].short}</button>`).join('')}</div>
-    <div class="meta"><span>${due ? `${tasksTxt(due)} на повторення` : 'Найімовірніші теми НМТ'}</span><span>${S.streak > 1 && S.lastDay >= TD() - 1 ? `${S.streak} ${plural(S.streak, 'день', 'дні', 'днів')} поспіль` : ''}</span></div>
-    <div class="bar"><i style="width:${Math.round(done / S.goal * 100)}%"></i></div>
-    <p class="muted small focus">${nf ? `Наступна тема: <b>${esc(focusLabel(nf))}</b>. Одна тема за раз, від легших завдань до складніших.` : ps === 'history' && S.grade === 10 ? 'Усі теми, які проходять до 11 класу, засвоєно. Історію з 1945 року можна тренувати в розділі «Предмети».' : 'Усі теми цього предмета засвоєно. Час для симулятора НМТ!'}</p>
-    <button class="btn primary wide" data-act="plan">${pl.done >= S.goal ? 'Ще кілька завдань' : pl.done ? 'Продовжити' : 'Почати'}</button>
+    <div class="chips-row" role="group" aria-label="Предмет">${mySubj().map(k => `<button data-act="psubj" data-s="${k}" class="${k === ps ? 'on' : ''}" aria-pressed="${k === ps}">${SUBJ[k].short}</button>`).join('')}</div>
+    <div class="between"><h2>План на сьогодні</h2><span class="pill ${fin ? 'mint' : 'line'}">${done} з ${S.goal}</span></div>
+    <div class="bar" style="margin:10px 0 12px"><i style="width:${Math.round(done / S.goal * 100)}%"></i></div>
+    ${nf ? `<p class="next">Тема: <b>${esc(focusLabel(nf))}</b></p>` : `<p class="next">Усі теми засвоєно. Спробуй симулятор!</p>`}
+    <button class="btn primary wide big" data-act="plan">${fin ? 'Ще кілька завдань' : pl.done ? 'Продовжити' : 'Почати'}</button>
   </section>
-  <div class="grid2">
-    <button class="tile" data-go="simStart"><span class="ic pri">${ICON.timer}</span><b>Симулятор НМТ</b><span>30 завдань, 60 хвилин</span></button>
-    <button class="tile" data-go="timeline"><span class="ic butter">${ICON.line}</span><b>Стрічка часу</b><span>Дати від давнини до сьогодні</span></button>
-    <button class="tile" data-go="calc"><span class="ic mint">${ICON.calc}</span><b>Калькулятор бала</b><span>Конкурсний бал на вступ</span></button>
-    <button class="tile" data-go="stats"><span class="ic peach">${ICON.spark}</span><b>Найдешевші бали</b><span>Що підтягнути першим</span></button>
-  </div>
-  <section class="card" style="margin-top:12px"><div class="between"><b>${lv.name}</b><span class="muted small">${lv.left ? `ще ${bonesTxt(lv.left)} до рівня «${lv.next}»` : 'найвищий рівень'}</span></div><div class="bar" style="margin-top:8px"><i style="width:${lv.pct}%"></i></div></section>
-  <p class="muted tiny">Тестова версія. У базі ${tasksTxt(bankSize())}, наповнення триває: теми, що ще готуються, позначені «скоро».</p>`;
+  ${fix ? `<button class="rowbtn" data-go="mistakes"><span class="ic peach">${ICON.repeat}</span><span><b>Виправити помилки</b></span><span class="pill peach">${fix}</span></button>` : ''}
+  <button class="rowbtn" data-go="simStart"><span class="ic pri">${ICON.timer}</span><span><b>Симулятор НМТ</b><span class="muted small">як справжній тест</span></span><span class="chev">›</span></button>
+  <div class="grid2 mini">
+    <button class="tile" data-go="timeline"><span class="ic butter">${ICON.line}</span><b>Стрічка часу</b></button>
+    <button class="tile" data-go="calc"><span class="ic mint">${ICON.calc}</span><b>Калькулятор бала</b></button>
+  </div>`;
 };
 
 // ---------- частота на НМТ ----------
@@ -408,85 +536,95 @@ const focusLabel = s => {
 };
 const FQ_CLS = {'майже щоразу': 'fq3', 'часто': 'fq2', 'іноді': 'fq1', 'рідко': 'fq0'};
 const fqPill = s => s.ft ? `<span class="fq ${FQ_CLS[s.ft] || 'fq0'}" title="Як часто ця підтема трапляється на НМТ">${s.ft === 'майже щоразу' ? 'на НМТ майже щоразу' : s.ft === 'рідко' ? 'на НМТ рідко' : 'на НМТ ' + s.ft}</span>` : '';
-const wTxt = w => w >= 0.95 ? `≈${String(Math.round(w * 10) / 10).replace('.', ',')} завд. у тесті` : w >= 0.15 ? `у ${Math.round((1 - Math.exp(-w)) * 20) * 5} % тестів` : 'рідко';
+const pctOf = (a, b) => b ? Math.round(a / b * 100) : 0;
+const subjProg = subj => {
+  const topics = CAT.subjects[subj].topics.filter(t => t.n);
+  const total = topics.reduce((a, t) => a + t.n, 0), solved = topics.reduce((a, t) => a + topicStat(t).solved, 0);
+  return {total, solved, pct: pctOf(solved, total)};
+};
+const SUBJ_IC = {uk_lang: 'pri', history: 'butter', math: 'mint', geo: 'peach', en: 'lav'};
 
-// ---------- subjects ----------
-SCREENS.subjects = p => {
-  const subj = p.subj || SCREENS.subjects.last || 'uk_lang';
-  SCREENS.subjects.last = subj;
-  const topics = CAT.subjects[subj].topics;
+// ---------- subjects: спершу предмети, далі теми обраного предмета ----------
+SCREENS.subjects = () => {
   view.innerHTML = `${brand()}<h1 class="title">Предмети</h1>
-  <div class="seg">${mySubj().map(s => `<button data-go="subjects" data-subj="${s}" class="${s === subj ? 'on' : ''}">${SUBJ[s].short}</button>`).join('')}</div>
+  ${mySubj().map(k => { const pr = subjProg(k); return `<button class="subjcard" data-go="subject" data-subj="${k}">
+    <span class="ic ${SUBJ_IC[k] || 'pri'}">${ICON.book}</span><span class="grow"><b>${SUBJ[k].name}</b><span class="bar"><i style="width:${pr.pct}%"></i></span></span><span class="pct">${pr.pct}%</span></button>`; }).join('')}`;
+};
+SCREENS.subject = p => {
+  const subj = CAT.subjects[p.subj] ? p.subj : 'uk_lang';
+  const topics = CAT.subjects[subj].topics;
+  view.innerHTML = `${topbar(SUBJ[subj].name, 'subjects')}
   ${topics.map(t => {
-    const st = topicStat(t);
-    const off = !t.n;
-    return `<button class="topic ${off ? 'off' : ''}" data-go="topic" data-code="${t.code}">
-      <span><span class="code">${t.code} · ${t.b ? 'база 5–6 класу' : studied(t.code) ? wTxt(t.w) : 'тема 11 класу'}${st.gaps ? ` · <span class="state gap">${st.gaps} ${plural(st.gaps, 'прогалина', 'прогалини', 'прогалин')}</span>` : ''}</span><br><b>${esc(t.title)}</b></span>
-      <span class="pct">${off ? '<span class="pill line">скоро</span>' : st.pct === null ? `<span class="muted small">${t.n}</span>` : st.pct + '%'}</span>
-      ${off ? '' : `<span class="bar"><i style="width:${st.total ? Math.round(st.solved / st.total * 100) : 0}%"></i></span>`}
+    const st = topicStat(t), off = !t.n, pr = st.total ? pctOf(st.solved, st.total) : 0;
+    return `<button class="topic ${off ? 'off' : ''}" data-go="topic" data-code="${t.code}" ${off ? 'disabled' : ''}>
+      <span><b>${esc(t.title)}</b>${st.gaps ? `<span class="state gap">є прогалини</span>` : ''}</span>
+      <span class="pct">${off ? '<span class="pill line">скоро</span>' : `${pr}%`}</span>
+      ${off ? '' : `<span class="bar"><i style="width:${pr}%"></i></span>`}
     </button>`;
   }).join('')}`;
 };
 SCREENS.topic = p => {
   const t = TOP[p.code];
   const st = topicStat(t);
-  view.innerHTML = `${topbar(SUBJ[t.subj].short, 'subjects')}
-  <p class="meta-line">${t.code}</p><h1 class="title">${esc(t.title)}</h1>
-  ${t.n ? `<div class="card"><div class="between"><span>Розв'язано ${st.solved} з ${st.total}</span><span class="pill ${st.pct === null ? 'line' : st.pct >= 80 ? 'mint' : st.pct < 60 ? 'peach' : 'butter'}">${st.pct === null ? 'ще не пробували' : 'точність ' + st.pct + '%'}</span></div>
-    <div class="bar" style="margin-top:10px"><i style="width:${st.total ? Math.round(st.solved / st.total * 100) : 0}%"></i></div>
-    <div class="row"><button class="btn primary" data-act="trainTopic" data-code="${t.code}">Тренувати тему</button>${t.theory ? `<button class="btn quiet" data-go="theory" data-code="${t.code}">Теорія</button>` : ''}</div></div>` :
-    `<div class="card empty">${dino('hi')}<p>Цю тему ще наповнюємо. Скоро тут з'являться завдання і теорія.</p></div>`}
-  <h2 class="h">Підтеми</h2>
-  <div class="card">${t.subs.map(s => {
-    const ss = subStat(s.code); const gap = isGap(s.code);
-    const state = !s.ids.length ? 'скоро' : ss.n ? (gap ? `прогалина · ${ss.pct}%` : `${ss.pct}% правильних`) : `${tasksTxt(s.ids.length)}`;
-    return `<div class="subrow"><div><p>${esc(s.title)}</p><span class="state ${gap ? 'gap' : ss.pct >= 80 ? 'st-ok' : ''}">${state}</span>${fqPill(s)}</div>
-      ${s.ids.length ? `<button class="btn ${gap ? 'primary' : 'quiet'}" data-act="trainSub" data-code="${s.code}">${gap ? 'Підтягнути' : 'Тренувати'}</button>` : ''}</div>`;
-  }).join('')}</div>`;
+  const subs = t.subs.filter(s => s.ids.length);
+  view.innerHTML = `${topbar(SUBJ[t.subj].short, 'subject')}
+  <h1 class="title">${esc(t.title)}</h1>
+  ${t.n ? `<section class="card"><div class="between"><span class="muted small">Розв'язано ${st.solved} з ${st.total}</span>${st.pct !== null ? `<span class="pill ${st.pct >= 80 ? 'mint' : st.pct < 60 ? 'peach' : 'butter'}">${st.pct}% правильних</span>` : ''}</div>
+    <div class="bar" style="margin:10px 0 4px"><i style="width:${pctOf(st.solved, st.total)}%"></i></div>
+    <button class="btn primary wide big" data-act="trainTopic" data-code="${t.code}">${st.solved ? 'Продовжити' : 'Почати'}</button>
+    ${t.theory ? `<button class="btn quiet wide" data-go="theory" data-code="${t.code}">Теорія</button>` : ''}</section>
+  ${subs.length > 1 ? `<h2 class="h">Або окрема частина теми</h2><div class="card list">${subs.map(s => {
+    const ss = subStat(s.code), gap = isGap(s.code);
+    return `<button class="lrow" data-act="trainSub" data-code="${s.code}"><span class="grow">${esc(s.title)}</span>${gap ? '<span class="state gap">прогалина</span>' : ss.n ? `<span class="muted small">${ss.pct}%</span>` : ''}<span class="chev">›</span></button>`;
+  }).join('')}</div>` : ''}` :
+    `<div class="card empty">${dino('hi')}<p>Цю тему ще наповнюємо.</p></div>`}`;
+  const b = $('.top .icon'); if (b) b.dataset.subj = t.subj;
 };
 SCREENS.theory = async p => {
   const t = TOP[p.code];
   view.innerHTML = `${topbar('Теорія', p.back ? 'resume' : 'topic')}<p class="muted">Завантаження…</p>`;
-  if (!p.back) $('.top .icon').dataset.code = p.code;
   const pk = await pack(p.code);
+  if (R.name !== 'theory') return;
   const th = pk.theory;
   const rules = th.rules.filter(r => !p.sub || !r.subtopic || r.subtopic === p.sub);
-  view.innerHTML = `${topbar('Теорія · ' + SUBJ[t.subj].short, p.back ? 'resume' : 'topic')}
-    <p class="meta-line">${t.code}</p><h1 class="title">${esc(th.title)}</h1>
-    ${th.intro ? talk(t.subj, '', helperOf(t.subj).name, `<span>${esc(th.intro)}</span>`) : ''}
-    ${rules.map(r => `<section class="card rule ${p.sub && r.subtopic === p.sub ? 'hl' : ''}"><h3>${esc(r.title)}</h3>${ruleHtml(r.text)}</section>`).join('')}
-    ${p.sub ? `<button class="link" data-go="theory" data-code="${t.code}">Уся теорія теми</button>` : ''}
-    <button class="btn primary wide" data-act="${p.back ? 'resume' : 'trainTopic'}" data-code="${t.code}">${p.back ? 'Повернутися до завдань' : 'До завдань'}</button>`;
-  if (!p.back) $('.top .icon').dataset.code = p.code;
+  const sp = p.sub && th.simple ? th.simple[p.sub] : null;
+  view.innerHTML = `${topbar(p.sub ? esc(shortTitle(SUB[p.sub].title)) : 'Теорія', p.back ? 'resume' : 'topic')}
+    <h1 class="title">${esc(p.sub ? SUB[p.sub].title : th.title)}</h1>
+    ${sp ? simpleCard(sp) : th.intro ? `<p class="muted">${esc(th.intro)}</p>` : ''}
+    ${rules.map((r, i) => sp || i ? fold(esc(r.title), ruleHtml(r.text), 'rule') : `<section class="card rule"><h3>${esc(r.title)}</h3>${ruleHtml(r.text)}</section>`).join('')}
+    ${!p.sub && th.simple ? fold('Простими словами', t.subs.filter(s => th.simple[s.code]).map(s => simpleCard(th.simple[s.code], s.title)).join(''), 'rule') : ''}
+    <button class="btn primary wide big" data-act="${p.back ? 'resume' : 'trainTopic'}" data-code="${t.code}">${p.back ? 'До завдання' : 'До завдань'}</button>`;
+  const b = $('.top .icon'); if (b) b.dataset.code = p.code;
 };
 
-// ---------- mistakes ----------
+function simpleCard(sp, title) {
+  return `<section class="card rule simple"><h3>${title ? esc(title) : 'Простими словами'}</h3><p>${esc(sp.text)}</p>${sp.ex.length ? fold('Приклад', ruleHtml(sp.ex.join(' ;; '))) : ''}</section>`;
+}
+
+// ---------- mistakes: одразу видно, де помилки, і одна велика кнопка ----------
 SCREENS.mistakes = () => {
-  const due = dueIds(), wrong = wrongIds();
-  const gaps = Object.values(SUB).filter(s => s.ids.length && isGap(s.code));
-  const later = Object.keys(S.t).filter(id => S.t[id][4] > TD()).length;
+  const ids = fixIds();
+  const by = {};
+  ids.forEach(id => { const c = subOfId(id); (by[c] = by[c] || []).push(id); });
+  const rows = Object.entries(by).sort((a, b) => b[1].length - a[1].length);
+  const gaps = Object.values(SUB).filter(s => s.ids.length && isGap(s.code) && !by[s.code]);
   view.innerHTML = `${brand()}<h1 class="title">Помилки</h1>
-  <section class="card"><div class="between"><h2 style="font-size:20px">Повторення на сьогодні</h2><span class="pill ${due.length ? 'peach' : 'mint'}">${due.length}</span></div>
-    <p class="muted small" style="margin:8px 0 0">Завдання, де ви помилилися, повертаються через 1, 3, 7 і 14 днів. Помилка на повторенні – знову через день.${later ? ` Ще ${tasksTxt(later)} чекають своєї черги.` : ''}</p>
-    ${due.length ? `<button class="btn primary wide" data-act="trainIds" data-kind="due">Повторити ${tasksTxt(due.length)}</button>` : ''}</section>
-  <h2 class="h">Прогалини</h2>
-  ${gaps.length ? `<div class="card">${gaps.map(s => `<div class="subrow"><div><p>${esc(s.title)}</p><span class="state gap">${SUBJ[s.subj].short} · ${subStat(s.code).pct}% правильних</span></div><button class="btn primary" data-act="trainSub" data-code="${s.code}">Підтягнути</button></div>`).join('')}</div>`
-    : `<div class="card empty">${dino('hi')}<p>Прогалин немає. Прогалина з'являється, коли в підтемі менше 60 % правильних або дві помилки з останніх п'яти.</p></div>`}
-  ${wrong.length ? `<button class="btn quiet wide" data-act="trainIds" data-kind="wrong">Усі завдання з останньою помилкою (${wrong.length})</button>` : ''}`;
+  ${ids.length ? `<button class="btn primary wide big" data-act="trainIds" data-kind="fix">Виправити помилки (${ids.length})</button>
+    <div class="card list" style="margin-top:14px">${rows.map(([c, l]) => `<button class="lrow" data-act="trainIds" data-kind="fix" data-sub="${c}"><span class="grow">${esc(focusLabel(SUB[c]))}<span class="muted small">${SUBJ[SUB[c].subj].short}</span></span><span class="pill peach">${l.length}</span><span class="chev">›</span></button>`).join('')}</div>`
+  : `<div class="card empty">${dino('yay')}<p><b>Помилок немає!</b></p></div>`}
+  ${gaps.length ? `<h2 class="h">Варто підтягнути</h2><div class="card list">${gaps.map(s => `<button class="lrow" data-act="trainSub" data-code="${s.code}"><span class="grow">${esc(focusLabel(s))}<span class="muted small">${SUBJ[s.subj].short} · ${subStat(s.code).pct}% правильних</span></span><span class="chev">›</span></button>`).join('')}</div>` : ''}
+  ${fold('Як це працює?', '<p class="small">Завдання, де ти помилився, повертаються через 1, 3, 7 і 14 днів, поки не запам’ятаються. «Варто підтягнути» – теми, де менше 60 % правильних відповідей.</p>')}`;
 };
 
 // ---------- stats ----------
 function cheapest() {
   const rows = [];
   for (const s of Object.values(SUB)) {
-    if (!s.ids.length || !studied(s.code)) continue;
-    const t = TOP[s.topic];
-    const ss = subStat(s.code);
-    rows.push({s, t, ss, score: (s.v || s.l || 0.05) / MAXPTS[s.subj] * (1 - mastery(s.code))});
+    if (!s.ids.length || !studied(s.code) || !mySubj().includes(s.subj)) continue;
+    rows.push({s, ss: subStat(s.code), score: (s.v || s.l || 0.05) / MAXPTS[s.subj] * (1 - mastery(s.code))});
   }
-  return rows.filter(r => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 5);
+  return rows.filter(r => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
 }
-const freqTxt = s => { if (s.b) return 'база 5–6 класу'; const p = Math.round((s.p != null ? s.p : 1 - Math.exp(-(s.l || 0.05))) * 100); return p >= 85 ? 'трапляється майже в кожному тесті' : `трапляється приблизно в ${Math.max(5, Math.round(p / 5) * 5)} % тестів`; };
 SCREENS.stats = () => {
   const ids = Object.keys(S.t);
   const att = ids.reduce((a, id) => a + S.t[id][0], 0), ok = ids.reduce((a, id) => a + S.t[id][1], 0);
@@ -494,55 +632,61 @@ SCREENS.stats = () => {
   const days = Array.from({length: 14}, (_, i) => td - 13 + i);
   const mx = Math.max(5, ...days.map(d => (S.days[d] || [0])[0]));
   const cheap = cheapest();
-  const subjBlock = subj => {
-    const topics = CAT.subjects[subj].topics.filter(t => t.n);
-    const total = topics.reduce((a, t) => a + t.n, 0);
-    const solved = topics.reduce((a, t) => a + topicStat(t).solved, 0);
-    const tried = topics.map(t => ({t, st: topicStat(t)})).filter(x => x.st.pct !== null).sort((a, b) => a.st.pct - b.st.pct);
-    return `<section class="card"><div class="between"><h2 style="font-size:18px">${SUBJ[subj].name}</h2><span class="muted small">${solved} з ${total}</span></div>
-      <div class="bar mint" style="margin:10px 0 6px"><i style="width:${total ? Math.round(solved / total * 100) : 0}%"></i></div>
-      ${tried.length ? tried.map(x => `<div class="mrow2"><span style="text-align:left;font-weight:400">${esc(x.t.title)}</span><span>${x.st.pct}%</span><div class="bar"><i style="width:${x.st.pct}%"></i></div></div>`).join('') : '<p class="muted small" style="margin:6px 0 0">Тут з\'явиться точність за темами, щойно ви розв\'яжете перші завдання.</p>'}</section>`;
+  const subjRow = subj => {
+    const pr = subjProg(subj);
+    const tried = CAT.subjects[subj].topics.filter(t => t.n).map(t => ({t, st: topicStat(t)})).filter(x => x.st.pct !== null).sort((a, b) => a.st.pct - b.st.pct);
+    const head = `<span class="grow"><b>${SUBJ[subj].name}</b><span class="bar"><i style="width:${pr.pct}%"></i></span></span><span class="pct">${pr.pct}%</span>`;
+    return tried.length ? `<details class="srow"><summary>${head}</summary><div>${tried.map(x => `<div class="between small"><span>${esc(x.t.title)}</span><b>${x.st.pct}%</b></div>`).join('')}<p class="muted tiny">Відсоток правильних відповідей у темі</p></div></details>` : `<div class="srow"><div class="sum">${head}</div></div>`;
   };
-  const sims = S.sims.slice(-5).reverse();
+  const sims = S.sims.slice(-3).reverse();
   view.innerHTML = `${brand()}<h1 class="title">Статистика</h1>
-  <div class="kpis">
-    <div class="kpi"><b>${fmt(att)}</b><span>відповідей усього</span></div>
+  <div class="kpis three">
+    <div class="kpi"><b>${fmt(att)}</b><span>відповідей</span></div>
     <div class="kpi"><b>${att ? Math.round(ok / att * 100) : 0}%</b><span>правильних</span></div>
-    <div class="kpi"><b>${solvedCount(ids)}</b><span>${plural(solvedCount(ids), 'завдання розв\'язано', 'завдання розв\'язано', 'завдань розв\'язано')}</span></div>
-    <div class="kpi"><b>${S.lastDay >= td - 1 ? S.streak : 0}</b><span>${plural(S.streak, 'день', 'дні', 'днів')} поспіль</span></div>
+    <div class="kpi"><b>${S.lastDay >= td - 1 ? S.streak : 0}</b><span>${plural(S.lastDay >= td - 1 ? S.streak : 0, 'день', 'дні', 'днів')} поспіль</span></div>
   </div>
-  <section class="card" style="margin-top:12px"><b>Активність за 2 тижні</b>
-    <div class="days">${days.map(d => { const v = (S.days[d] || [0])[0]; return `<div class="${v ? '' : 'zero'}" style="height:${v ? Math.max(6, Math.round(v / mx * 100)) : 3}%" title="${dayLabel(d)}: ${v}"></div>`; }).join('')}</div>
-    <div class="daylbl"><span>${dayLabel(days[0])}</span><span>сьогодні</span></div></section>
-  <h2 class="h">Де найдешевше взяти бали</h2>
-  <section class="card">${cheap.map((r, i) => `<div class="cheap"><span class="n">${i + 1}</span><div><p><b>${esc(r.s.title)}</b></p>
-      <p class="muted small">${SUBJ[r.s.subj].short} · ${freqTxt(r.s)} · ${r.ss.n >= 3 ? `ваша точність ${r.ss.pct}%` : 'ще не пробували'}</p>
-      <button class="link" data-act="trainSub" data-code="${r.s.code}">Тренувати</button></div></div>`).join('') || '<p class="muted">Розв\'яжіть кілька завдань, і тут з\'явиться список.</p>'}
-    <p class="muted tiny" style="margin:8px 0 0">Рахуємо, скільки балів підтема в середньому дає на НМТ (як часто трапляється і скільки балів коштує завдання) і наскільки впевнено ви її знаєте.</p></section>
-  ${mySubj().map(subjBlock).join('')}
-  ${sims.length ? `<h2 class="h">Симулятори</h2><section class="card">${sims.map(x => `<div class="between" style="padding:6px 0"><span>${SUBJ[x.subj].short} · ${dayLabel(x.d)}</span><b>${x.score} з ${x.max}</b></div>`).join('')}</section>` : ''}`;
+  <section class="card" style="margin-top:12px"><div class="days">${days.map(d => { const v = (S.days[d] || [0])[0]; return `<div class="${v ? '' : 'zero'}" style="height:${v ? Math.max(6, Math.round(v / mx * 100)) : 3}%" title="${dayLabel(d)}: ${v}"></div>`; }).join('')}</div>
+    <div class="daylbl"><span>2 тижні тому</span><span>сьогодні</span></div></section>
+  <h2 class="h">Пройдено</h2>
+  <section class="card list">${mySubj().map(subjRow).join('')}</section>
+  ${cheap.length ? `<h2 class="h">Де найлегше додати бали</h2><section class="card list">${cheap.map(r => `<button class="lrow" data-act="trainSub" data-code="${r.s.code}"><span class="grow">${esc(focusLabel(r.s))}<span class="muted small">${SUBJ[r.s.subj].short}${r.ss.n >= 3 ? ` · ${r.ss.pct}%` : ''}</span></span><span class="chev">›</span></button>`).join('')}</section>
+    ${fold('Як ми це рахуємо?', '<p class="small">Це підтеми, які часто трапляються на НМТ і дають багато балів, а ти поки знаєш їх не дуже впевнено.</p>')}` : ''}
+  ${sims.length ? `<h2 class="h">Симулятори</h2><section class="card">${sims.map(x => `<div class="between" style="padding:4px 0"><span>${SUBJ[x.subj].short} · ${dayLabel(x.d)}</span><b>${x.score} з ${x.max}</b></div>`).join('')}</section>` : ''}`;
 };
 
 // ---------- profile ----------
+function syncNote() {
+  if (sync.mode === 'sheet' && USER) return `<section class="card"><p style="margin:0">Профіль <b>${esc(USER.nick)}</b>${USER.grp ? ` · група ${esc(USER.grp)}` : ''}</p>
+    <p class="muted small">Щоб продовжити на іншому пристрої, увійди там із цим ніком і PIN.</p>
+    <button class="link" data-act="logout">Вийти з профілю</button></section>`;
+  if (BETA && SYNC_URL) return `<section class="card"><p class="muted small" style="margin-top:0">Прогрес зберігається лише в цьому браузері.</p>
+    <button class="btn quiet" data-act="acct">Створити профіль або увійти</button></section>`;
+  return `<p class="muted small">${sync.on ? 'Прогрес зберігається у вашому акаунті Claude.' : 'Прогрес зберігається в цьому браузері.'}</p>`;
+}
 SCREENS.profile = () => {
   const lv = level();
-  view.innerHTML = `${brand()}<div class="res" style="padding-top:0">${dino('hi')}<h1 class="title" style="text-align:center;margin-bottom:4px">${lv.name}</h1>
-    <p class="muted">${bonesTxt(S.points)}${lv.left ? ` · ще ${lv.left} до рівня «${lv.next}»` : ''}</p>
-    <div class="bar" style="margin:8px 0 4px"><i style="width:${lv.pct}%"></i></div></div>
-  <h2 class="h">Ваш аватар</h2>
-  ${avaPick()}
+  const items = [{id: '', name: 'Без нічого', lvl: 0}, ...OUTFITS];
+  view.innerHTML = `${brand()}<div class="res" style="padding-top:0">${dino('hi')}<h1 class="title" style="text-align:center;margin-bottom:6px">${lv.name}</h1>
+    <div class="bar" style="margin:4px 0"><i style="width:${lv.pct}%"></i></div>
+    <p class="muted small">${lv.left ? `До рівня «${lv.next}» ще ${bonesTxt(lv.left)}` : 'Найвищий рівень!'}</p></div>
+  <div class="between"><h2 class="h" style="margin:18px 0 8px">Аватари</h2><span class="bones">${BONE}${fmt(wallet())}</span></div>
+  ${avaPick(true)}
+  <p class="muted tiny" style="margin:0 0 4px">Кісточки даємо за правильні відповіді. За них можна купити нового аватара.</p>
   <h2 class="h">Гардероб Тямозавра</h2>
-  <div class="wardrobe">${[{id: '', name: 'Без нічого', lvl: 0}, ...OUTFITS].map(o => `<button class="item ${S.outfit === o.id ? 'on' : ''}" data-outfit="${o.id}" ${lv.i < o.lvl ? 'disabled' : ''}><b>${o.name}</b><span class="muted small">${lv.i < o.lvl ? 'з рівня «' + LEVELS[o.lvl][1] + '»' : S.outfit === o.id ? 'одягнено' : 'одягнути'}</span></button>`).join('')}</div>
-  <h2 class="h">Налаштування</h2>
+  <div class="wardrobe">${items.map(o => `<button class="item ${S.outfit === o.id ? 'on' : ''}" data-outfit="${o.id}" ${lv.i < o.lvl ? 'disabled' : ''}><b>${o.name}</b><span class="muted small">${lv.i < o.lvl ? 'рівень «' + LEVELS[o.lvl][1] + '»' : S.outfit === o.id ? 'одягнено' : 'одягнути'}</span></button>`).join('')}</div>
+  <button class="rowbtn" data-go="settings" style="margin-top:18px"><span class="ic pri">${ICON.user}</span><span><b>Налаштування</b><span class="muted small">завдань на день, клас, предмет${BETA && SYNC_URL ? ', профіль' : ''}</span></span><span class="chev">›</span></button>`;
+};
+SCREENS.settings = () => {
+  view.innerHTML = `${topbar('Налаштування', 'profile')}
   <section class="card">
     <div class="setting"><span>Завдань на день</span><div class="goalpick">${[10, 20, 30, 40].map(n => `<button data-goal="${n}" class="${S.goal === n ? 'on' : ''}">${n}</button>`).join('')}</div></div>
-    <div class="setting col"><span>Звертання</span>${sexPick()}</div>
     <div class="setting col"><span>Клас</span>${gradePick()}</div>
     <div class="setting col"><span>Предмет на вибір</span>${electPick()}</div>
+    <div class="setting col"><span>Звертання</span>${sexPick()}</div>
     <div class="setting"><span>Анімації</span><button class="toggle ${S.set.anim ? 'on' : ''}" data-toggle="anim" aria-label="Анімації" aria-pressed="${S.set.anim}"></button></div>
     <div class="setting"><span>Жарти Тямозавра</span><button class="toggle ${S.set.jokes ? 'on' : ''}" data-toggle="jokes" aria-label="Жарти" aria-pressed="${S.set.jokes}"></button></div>
   </section>
-  <p class="muted small">${sync.on ? 'Прогрес зберігається у вашому акаунті Claude, тож однаковий на телефоні й комп\'ютері.' : 'Прогрес зберігається в цьому браузері.'}</p>
+  ${syncNote()}
   <button class="link" data-act="reset">Почати все спочатку</button>`;
 };
 
@@ -651,19 +795,6 @@ function answerText(t) {
   if (t.type === 'sequence') return t.answer.map(k => txt(t.items, k)).join(' → ');
   return Object.entries(t.answer).map(([l, k]) => txt(t.left, l) + ' – ' + txt(t.right, k)).join('; ');
 }
-function gptUrl(t) {
-  if (t.type === 'set') {
-    const body = (t.passage ? t.passage.join('\n') : t.items.map(it => it.n + ') ' + it.text).join('\n')).slice(0, 1800);
-    const opts = t.shared ? 'Варіанти: ' + t.shared.map(o => o.key + ') ' + o.text).join('; ') : t.items.map(it => it.n + ': ' + it.options.map(o => o.key + ') ' + o.text).join('; ')).join('\n');
-    const q = `Я готуюся до НМТ з англійської. Поясни українською, чому правильні саме ці відповіді, і дай кілька порад.\n\n${t.prompt || ''}\n${body}\n${opts}\nПравильні відповіді: ${answerText(t)}`;
-    return 'https://chatgpt.com/?q=' + encodeURIComponent(q);
-  }
-  const list = t.type === 'short' ? 'Відповідь треба записати числом.' : t.type === 'matching'
-    ? 'Перелік 1: ' + t.left.map(o => o.key + ') ' + o.text).join('; ') + '\nПерелік 2: ' + t.right.map(o => o.key + ') ' + o.text).join('; ')
-    : 'Варіанти: ' + (t.options || t.items).map(o => o.key + ') ' + o.text).join('; ');
-  const q = `Я готуюся до НМТ. Поясни мені простими словами це завдання, ніби я ${sx('пропустив', 'пропустила', 'пропустив(-ла)')} тему, і дай ще один схожий приклад.\n\nЗавдання: ${t.prompt}${t.source_text ? '\n' + t.source_text : ''}\n${list}\nПравильна відповідь: ${answerText(t)}\nПояснення з тренажера: ${t.explanation_full}`;
-  return 'https://chatgpt.com/?q=' + encodeURIComponent(q);
-}
 
 // ---------- choosing tasks ----------
 const neverTried = id => !S.t[id];
@@ -741,6 +872,7 @@ function startPlan() {
   const pl = planToday();
   sess = {ids: [], i: 0, ok: 0, earned: 0, wrong: [], inRow: 0, miss: {}, kind: 'plan', subj: planSubj(), title: '', lvl: level().i, levelUp: false, planDone: false,
     goalAt: pl.done < S.goal ? S.goal : pl.done + BLK_MAX, blk: null, last: null, skip: [], rev: null, revI: 0, intro: null};
+  if (R.name !== 'train') pushNav('train');
   R = {name: 'train', p: {}}; tabsEl.hidden = true; document.querySelector('.app').classList.add('full');
   planAdvance();
 }
@@ -766,17 +898,16 @@ function planAdvance() {
       if (!id) { b.mDone = true; id = matchInBlock(b); }
     }
     if (id) return serve(id);
+    if (!b.served.length) sess.skip.push(b.code);   // у підтемі немає що дати – не крутимося на ній
+    else if (learned(b.code) && !b.won) { b.won = true; setTimeout(confetti, 200); toast(`Тему «${focusLabel(SUB[b.code])}» засвоєно!`); }
     sess.last = b; sess.blk = null;
   }
   const left = sess.goalAt - planToday().done;
   if (left > 0 && (left >= 3 || !sess.ids.length)) {
     const code = nextBlockCode(sess.subj, sess.last && sess.last.code, sess.skip);
-    if (code) return planIntro(code);
+    if (code) { sess.blk = newBlock(code); return planAdvance(); }
   }
-  if (sess.rev === null) {
-    sess.rev = shuffle(dueIds().filter(id => SUB[subOfId(id)].subj === sess.subj && !sess.ids.includes(id))).slice(0, 3);
-    if (sess.rev.length) return planIntro('rev');
-  }
+  if (sess.rev === null) sess.rev = shuffle(dueIds().filter(id => SUB[subOfId(id)].subj === sess.subj && !sess.ids.includes(id))).slice(0, 3);
   if (sess.revI < sess.rev.length) return serve(sess.rev[sess.revI++]);
   if (!sess.ids.length) { sess = null; go('today'); toast('Тут усе засвоєно. Спробуйте симулятор НМТ'); return; }
   resultScreen();
@@ -831,9 +962,12 @@ function blkSkip() {
 // наступна тема плану – для підказки на головному екрані
 const nextFocus = () => { const c = nextBlockCode(planSubj()); return c ? SUB[c] : null; };
 function subQueue(code, n = 10) {
-  const ids = SUB[code].ids;
+  const s = SUB[code], mf = new Set(s.mf || []), ids = s.ids.filter(id => !mf.has(id));
   const a = ids.filter(neverTried), b = ids.filter(id => S.t[id] && !S.t[id][2]), c = shuffle(ids.filter(id => S.t[id] && S.t[id][2]));
-  return [...a, ...b, ...c].slice(0, n);
+  const q = [...a, ...b, ...c].slice(0, mf.size ? n - 1 : n);
+  // наприкінці – одне завдання на відповідність, як у плані дня і на НМТ
+  const m = (s.mf || []).filter(neverTried)[0] || shuffle(s.mf || [])[0];
+  return m ? [...q, m] : q;
 }
 function topicQueue(code, n = 12) {
   const lists = TOP[code].subs.map(s => subQueue(s.code, n));
@@ -848,6 +982,7 @@ async function startSession(ids, kind, title, parent = null) {
   if (!ids.length) { toast('Тут поки немає завдань'); return; }
   sess = {ids, i: 0, ok: 0, earned: 0, wrong: [], inRow: 0, miss: {}, kind, title, lvl: level().i, levelUp: false, planDone: false, parent};
   view.innerHTML = `<p class="muted" style="padding-top:40px;text-align:center">Завантаження…</p>`;
+  if (R.name !== 'train' || parent) pushNav('train', parent ? {sub: 1} : {});
   R = {name: 'train', p: {}}; tabsEl.hidden = true; document.querySelector('.app').classList.add('full');
   await ensure(ids);
   sess.ids = ids.filter(id => TASK[id]);
@@ -888,13 +1023,14 @@ async function repairIntro() {
 }
 function showTask() {
   const t = TASK[sess.ids[sess.i]];
-  sess.pick = emptyPick(t); sess.checked = false;
+  sess.pick = emptyPick(t); sess.checked = false; sess.t0 = Date.now();
   const plan = sess.kind === 'plan';
   R = {name: 'train', p: {}};
   view.innerHTML = `<div class="top"><button class="icon" data-act="quit" aria-label="Вийти">${ICON.back}</button>
     <div class="bar thin"><i style="width:${plan ? Math.min(100, planToday().done / sess.goalAt * 100) : sess.i / sess.ids.length * 100}%"></i></div>
     <span class="bones">${BONE}<span id="pts">${fmt(S.points)}</span></span></div>
-  <p class="meta-line">${SUBJ[t.subject].short} · ${plan ? esc(focusLabel(SUB[t.subtopics[0]])) : `${sess.i + 1} з ${sess.ids.length}`} · ${typeName(t)}</p>
+  <div class="taskhead"><p class="meta-line">${sess.sim === t.id ? '<b>Схоже завдання</b>' : plan && sess.blk && sess.blk.served[0] === t.id ? `<b>Нова тема:</b> ${esc(focusLabel(SUB[t.subtopics[0]]))}` : plan ? esc(focusLabel(SUB[t.subtopics[0]])) : `${sess.i + 1} з ${sess.ids.length} · ${esc(focusLabel(SUB[t.subtopics[0]]))}`}${t.type === 'single' ? '' : ` · ${typeName(t)}`}</p>
+    ${TOP[t.topic] && TOP[t.topic].theory ? `<button class="chipbtn" data-go="theory" data-code="${t.topic}" data-sub="${t.subtopics[0]}" data-back="1">${ICON.book}Правило</button>` : ''}</div>
   <h1 class="q${t.type === 'set' ? ' instr' : ''}">${esc(t.prompt || '')}</h1>
   ${srcBlock(t)}
   ${taskBody(t)}
@@ -916,7 +1052,7 @@ function check() {
   sess.checked = true;
   const sc0 = scoreOf(t, p), ok = t.type === 'set' ? sc0 >= maxOf(t) - 1 : sc0 === maxOf(t);
   const sc = t.subtopics[0];
-  let gain = record(t, ok), bonus = '';
+  let gain = record(t, ok, {mode: sess.sim === t.id ? 'similar' : sess.kind, sec: sess.t0 ? Math.round((Date.now() - sess.t0) / 1000) : null}), bonus = '';
   if (ok) {
     sess.ok++; sess.inRow++; sess.miss[sc] = 0;
     if (sess.inRow % 5 === 0 && gain) { gain += 20; S.points += 20; bonus = '5 поспіль!'; }
@@ -943,36 +1079,59 @@ function check() {
   $('#pts').textContent = fmt(S.points);
   const dg = ok ? null : diagOf(t, p);
   const rs = dg && dg.r && SUB[dg.r] && SUB[dg.r].ids.length && sess.kind !== 'repair' ? SUB[dg.r] : null;
+  const sp = ok ? null : simpleOf(t), sim = ok ? null : similarTo(t);
+  const rule = !ok && (sess.miss[sc] || 0) >= 2 && TOP[t.topic] && TOP[t.topic].theory;
+  const main = dg ? esc(dg.d) : esc(t.explanation_short);
+  const deeper = [dg && t.explanation_short ? `<p>${esc(t.explanation_short)}</p>` : '', t.explanation_full && t.explanation_full !== t.explanation_short ? `<p>${esc(t.explanation_full)}</p>` : '',
+    t.mnemonic ? `<p class="memo"><b>Як запам’ятати.</b> ${esc(t.mnemonic)}</p>` : '',
+    sp ? `<section class="card rule simple"><h3>Простими словами</h3><p>${esc(sp.text)}</p>${sp.ex.length ? `<p class="small muted">Приклад</p>${ruleHtml(sp.ex.join(' ;; '))}` : ''}</section>` : '',
+    sim ? `<button class="btn accent wide" data-act="similar" data-id="${sim}">Спробувати схоже завдання</button>` : ''].join('');
   $('#fb').innerHTML = `<div class="fb ${ok ? 'good' : 'bad'}">
     <div class="fb-head">${dino(ok ? 'yay' : 'oops', react)}
-      <div><p class="fb-title">${t.type === 'set' ? `${sc0} з ${maxOf(t)}. ${ok ? praise() : sc0 ? 'Розберімо помилки' : 'Не біда, розберімося'}` : ok ? praise() : sc0 ? 'Майже! Розберімося' : 'Не біда, розберімося'}${streak ? `<span class="streak">${streak} поспіль</span>` : ''}</p>${gain ? `<p class="gain">+${bonesTxt(gain)}${bonus ? ' · ' + bonus : ''}</p>` : ''}</div></div>
+      <div><p class="fb-title">${t.type === 'set' ? `${sc0} з ${maxOf(t)}. ${ok ? praise() : 'Розберімо'}` : ok ? praise() : sc0 ? 'Майже!' : 'Не біда!'}${streak ? `<span class="streak">${streak} поспіль</span>` : ''}</p>${gain ? `<p class="gain">+${bonesTxt(gain)}${bonus ? ' · ' + bonus : ''}</p>` : ''}</div></div>
     ${!ok && t.type === 'short' ? `<p>Правильна відповідь: <b>${esc(t.answer)}</b></p>` : ''}
-    ${dg ? `<p class="diag"><b>Що, схоже, сталося.</b> ${esc(dg.d)}</p>` : ''}
-    <p>${esc(t.explanation_short)}</p>
+    ${ok ? '' : `<p class="fbtext">${main}</p>`}
     ${rs ? `<div class="repair"><p class="small">Ця помилка – з 5–6 класу. Кілька коротких вправ, і повернемося сюди.</p><button class="btn accent wide" data-act="repair" data-code="${rs.code}">Підтягнути: ${esc(rs.title.toLowerCase())}</button></div>` : ''}
-    ${ok && t.mnemonic ? `<p class="memo"><b>Як запам’ятати.</b> ${esc(t.mnemonic)}</p>` : ''}
+    ${ok && t.mnemonic ? fold('Як запам’ятати', `<p>${esc(t.mnemonic)}</p>`) : ''}
     ${joke ? `<p class="joke">${esc(joke)}</p>` : ''}
-    <div id="more"></div>
-    <div class="row">${ok ? '' : '<button class="btn quiet" data-act="more">Не зрозуміло</button>'}<button class="btn primary" data-act="next">Далі</button></div>
+    ${!ok && deeper ? `<details class="more" id="moredet"><summary>Пояснити детальніше</summary><div>${deeper}</div></details>` : ''}
+    <div class="row">${rule ? `<button class="btn quiet" data-go="theory" data-code="${t.topic}" data-sub="${sc}" data-back="1">Правило</button>` : ''}<button class="btn primary" data-act="next">Далі</button></div>
   </div>`;
+  const det = $('#moredet');
+  if (det) det.addEventListener('toggle', () => { if (det.open) { S.nz[t.id] = (S.nz[t.id] || 0) + 1; save(); } }, {once: true});
   $('#fb').scrollIntoView({behavior: reduceMotion || !S.set.anim ? 'auto' : 'smooth', block: 'nearest'});
 }
-function more() {
-  const t = TASK[sess.ids[sess.i]];
-  S.nz[t.id] = (S.nz[t.id] || 0) + 1; save();
-  const b = $('[data-act="more"]'); if (b) b.remove();
-  const h = helperOf(t.subject);
-  $('#more').innerHTML = `<div class="detail">${talk(t.subject, `${h.voc}, поясни, будь ласка, детальніше.`, '', `<span>${esc(t.explanation_full)}</span>`)}
-    ${t.mnemonic ? `<p class="memo"><b>Як запам’ятати.</b> ${esc(t.mnemonic)}</p>` : ''}
-    <p class="hint">Все одно незрозуміло? ChatGPT пояснить ще простіше і дасть схожий приклад.</p>
-    <a class="btn accent wide" href="${gptUrl(t)}" target="_blank" rel="noopener">Пояснити в ChatGPT</a></div>`;
+// «Не зрозуміло»: детальне пояснення → правило простими словами з прикладом → схоже, легше завдання.
+// Усе всередині тренажера: учень не йде на інші сайти.
+function simpleOf(t) {
+  const pk = PACK[idTopic(t.id)], code = t.subtopics[0];
+  return pk && pk.theory && pk.theory.simple ? pk.theory.simple[code] || null : null;
+}
+function similarTo(t) {
+  const s = SUB[t.subtopics[0]];
+  if (!s || !sess || sess.kind === 'sim') return null;
+  const lv = id => +((s.dd || '')[s.ids.indexOf(id)] || 2), cur = lv(t.id);
+  const used = new Set(sess.ids);
+  const c = s.ids.filter(id => id !== t.id && !used.has(id) && TASK[id] && lv(id) <= cur);
+  if (!c.length) return null;
+  // спершу ті, яких учень ще не бачив, потім найлегші
+  c.sort((a, b) => ((S.t[a] ? 1 : 0) - (S.t[b] ? 1 : 0)) || (lv(a) - lv(b)) || (hashN(a) - hashN(b)));
+  return c[0];
+}
+function more() { const d = $('#moredet'); if (d) d.open = true; }
+function similar(id) {
+  if (!sess || !TASK[id]) return;
+  sess.ids.splice(sess.i + 1, 0, id);
+  sess.sim = id;
+  sess.i++;
+  showTask();
 }
 function next() {
   const t = TASK[sess.ids[sess.i]];
   const sc = t.subtopics[0];
   sess.i++;
   if (sess.levelUp) { sess.levelUp = false; return levelUpScreen(); }
-  if ((sess.miss[sc] || 0) >= 2 && TOP[t.topic].theory) { sess.miss[sc] = 0; return hintScreen(t.topic, sc); }
+  if ((sess.miss[sc] || 0) >= 2) sess.miss[sc] = 0;
   resume();
 }
 function resume() {
@@ -1030,12 +1189,11 @@ SCREENS.simStart = async p => {
   const lacks = FORMAT[subj].filter(([ty, n]) => all.filter(t => t.type === ty).length < n);
   const fmtTxt = FMT_TXT[subj];
   view.innerHTML = `${topbar('Симулятор НМТ')}
-  <div class="seg">${mySubj().filter(s => FORMAT[s]).map(s => `<button data-go="simStart" data-subj="${s}" class="${s === subj ? 'on' : ''}">${SUBJ[s].short}</button>`).join('')}</div>
+  <div class="chips-row">${mySubj().filter(s => FORMAT[s]).map(s => `<button data-go="simStart" data-subj="${s}" class="${s === subj ? 'on' : ''}" aria-pressed="${s === subj}">${SUBJ[s].short}</button>`).join('')}</div>
   <div class="res" style="padding-top:0">${dino('hi')}<h1 class="title" style="text-align:center">${SUBJ[subj].name}</h1></div>
-  <section class="card"><p style="margin:0">${subj === 'en' ? '32 завдання в шести текстах' : '30 завдань'} як на НМТ: ${fmtTxt}. На все – 60 хвилин. Відповіді можна змінювати, а результат і пояснення побачите в кінці.</p>
-  ${subj === 'history' && S.grade === 10 ? '<p class="muted small">На справжньому НМТ є й історія з 1945 року, яку проходять в 11 класі, тож у симуляторі вона теж трапиться.</p>' : ''}
-  ${lacks.length || all.length < (subj === 'en' ? 6 : 30) ? `<p class="muted small">Поки база наповнюється, симулятор збирає тест з наявних тем (${tasksTxt(all.length)}). Деяких форматів може бракувати.</p>` : ''}
-  <button class="btn primary wide" data-act="simGo" data-subj="${subj}" ${all.length < (subj === 'en' ? 3 : 10) ? 'disabled' : ''}>Почати тест</button></section>`;
+  <section class="card"><p style="margin:0" class="big">${subj === 'en' ? '32 завдання' : '30 завдань'} · 60 хвилин</p>
+  ${fold('Як це влаштовано', `<p class="small">${subj === 'en' ? '32 завдання в шести текстах' : '30 завдань'} як на НМТ: ${fmtTxt}. Відповіді можна змінювати, а результат і пояснення побачите в кінці.</p>${subj === 'history' && S.grade === 10 ? '<p class="muted small">На справжньому НМТ є й історія з 1945 року, тож у симуляторі вона теж трапиться.</p>' : ''}${lacks.length || all.length < (subj === 'en' ? 6 : 30) ? `<p class="muted small">Поки база наповнюється, тест збираємо з наявних тем.</p>` : ''}`)}
+  <button class="btn primary wide big" data-act="simGo" data-subj="${subj}" ${all.length < (subj === 'en' ? 3 : 10) ? 'disabled' : ''}>Почати тест</button></section>`;
 };
 // зважений випадковий порядок: частіші на НМТ теми й підтеми потрапляють у симулятор частіше
 const wkey = w => Math.pow(Math.random(), 1 / Math.max(w, 0.02));
@@ -1065,6 +1223,7 @@ async function buildSim(subj) {
 async function simGo(subj) {
   const ids = await buildSim(subj);
   SIM = {subj, ids, i: 0, picks: {}, start: Date.now(), dur: 60 * 60 * 1000, confirm: false};
+  if (R.name !== 'sim') pushNav('sim');
   clearInterval(simGo.timer);
   simGo.timer = setInterval(tick, 1000);
   simShow();
@@ -1110,7 +1269,7 @@ function simFinish() {
     const has = p != null && p !== '' && (Array.isArray(p) ? p.length : typeof p === 'object' ? Object.keys(p).length : true);
     const s = has ? scoreOf(t, p) : 0;
     score += s; max += maxOf(t);
-    if (has) { answered++; record(t, s === maxOf(t), {award: false}); }
+    if (has) { answered++; record(t, s === maxOf(t), {award: false, mode: 'sim'}); }
     return {id, s, has};
   });
   SIM.score = score; SIM.max = max;
@@ -1146,7 +1305,7 @@ function simResult() {
     ${srcBlock(t)}
     <p class="small">Ваша відповідь: <b>${esc(pickText(t, SIM.picks[r.id]))}</b><br>Правильна: <b>${esc(answerText(t))}</b></p>
     <p class="small">${esc(t.explanation_short)}</p>
-    ${r.s < mx ? `<p class="small" style="margin:6px 0 0">${esc(t.explanation_full)}</p><a class="link" href="${gptUrl(t)}" target="_blank" rel="noopener">Пояснити в ChatGPT</a>` : ''}</details>`; }).join('')}</section>
+    ${r.s < mx ? `<p class="small" style="margin:6px 0 0">${esc(t.explanation_full)}</p>${simpleOf(t) ? `<p class="small" style="margin:6px 0 0"><b>Простими словами.</b> ${esc(simpleOf(t).text)}</p>` : ''}` : ''}</details>`; }).join('')}</section>
   ${SIM.levelUp ? `<button class="btn primary wide" data-go="profile">Новий рівень! Подивитися гардероб</button>` : ''}
   <button class="btn primary wide" data-go="stats">Найдешевші бали</button>
   <button class="btn quiet wide" data-go="today">На головну</button>`;
@@ -1181,6 +1340,7 @@ function tlRound() {
   let a, b, guard = 0;
   do { a = rnd(pool); b = rnd(pool); guard++; } while ((Math.abs(a.s - b.s) < 1 || a === b) && guard < 200);
   TLG.cur = [a, b]; TLG.answered = false;
+  if (R.name !== 'tlgame') pushNav('tlgame');
   R = {name: 'tlgame', p: {}}; tabsEl.hidden = true; document.querySelector('.app').classList.add('full');
   view.innerHTML = `${topbar('Що було раніше?', 'timeline')}
   <p class="meta-line">Раунд ${TLG.round + 1} з 10 · правильно ${TLG.ok}</p>
@@ -1255,14 +1415,21 @@ const ACT = {
   psubj: el => { S.psubj = el.dataset.s; save(); go('today', {keepScroll: true}); },
   trainTopic: el => startSession(topicQueue(el.dataset.code), 'topic'),
   trainSub: el => startSession(subQueue(el.dataset.code), 'sub'),
-  trainIds: el => startSession(shuffle(el.dataset.kind === 'due' ? dueIds() : wrongIds()).slice(0, 20), el.dataset.kind),
+  trainIds: el => {
+    const k = el.dataset.kind;
+    let ids = k === 'fix' ? fixIds() : k === 'due' ? dueIds() : wrongIds();
+    if (el.dataset.sub) ids = ids.filter(id => subOfId(id) === el.dataset.sub);
+    startSession(shuffle(ids).slice(0, 20), k === 'fix' ? 'due' : k);
+  },
+  back: el => { const p = Object.assign({}, el.dataset); delete p.act; delete p.fb; if (el.dataset.fb === 'resume' && DEPTH === 0) return resume(); back(el.dataset.fb || 'today', p); },
   opt: el => R.name === 'sim' ? simPick(el) : trainPick(el),
   chip: el => R.name === 'sim' ? simPick(el) : trainPick(el),
   spick: el => R.name === 'sim' ? simPick(el) : trainPick(el),
   check: () => { const t = TASK[sess.ids[sess.i]]; if (complete(t, sess.pick)) check(); },
-  more, next,
+  more, next, similar: el => similar(el.dataset.id),
   resume: () => resume(),
-  quit: () => { if (sess && sess.parent) { sess = sess.parent; return resume(); } sess = null; go('today'); },
+  // вихід із заняття – як «Назад»: на екран, з якого почали (із ремонту навички – до основного заняття)
+  quit: () => { if (DEPTH > 0) return history.back(); if (sess && sess.parent) { sess = sess.parent; return resume(); } sess = null; go('today'); },
   repair: el => repair(el.dataset.code),
   pm: el => {
     const i = el.parentElement.querySelector('.numans'); if (!i || i.disabled) return;
@@ -1290,7 +1457,7 @@ document.addEventListener('click', e => {
   if (!el || el.disabled) return;
   if (el.dataset.act) { if (ACT[el.dataset.act]) ACT[el.dataset.act](el); return; }
   if (el.dataset.go) { const p = Object.assign({}, el.dataset); delete p.go; if (el.dataset.go === 'resume') return resume(); return go(el.dataset.go, p); }
-  if (el.dataset.ava !== undefined) { S.ava = S.ava === el.dataset.ava ? '' : el.dataset.ava; save(); return go(R.name, {keepScroll: true}); }
+  if (el.dataset.ava !== undefined) return pickAva(el);
   if (el.dataset.sex || el.dataset.grade || el.dataset.elect) {
     const was = !!(S.sex && S.grade && S.elect);
     if (el.dataset.sex) S.sex = el.dataset.sex; else if (el.dataset.grade) S.grade = +el.dataset.grade; else S.elect = el.dataset.elect;
@@ -1300,8 +1467,8 @@ document.addEventListener('click', e => {
     return;
   }
   if (el.dataset.goal) { S.goal = +el.dataset.goal; save(); return go(R.name, {keepScroll: true}); }
-  if (el.dataset.toggle) { const k = el.dataset.toggle; S.set[k] = !S.set[k]; document.body.classList.toggle('calm', !S.set.anim); save(); return go('profile', {keepScroll: true}); }
-  if (el.dataset.outfit !== undefined) { S.outfit = el.dataset.outfit; save(); if (el.dataset.then === 'resume') { toast('Тямозаврові личить!'); return resume(); } return go('profile', {keepScroll: true}); }
+  if (el.dataset.toggle) { const k = el.dataset.toggle; S.set[k] = !S.set[k]; document.body.classList.toggle('calm', !S.set.anim); save(); return go(R.name, {keepScroll: true}); }
+  if (el.dataset.outfit !== undefined) { S.outfit = el.dataset.outfit; save(); if (el.dataset.then === 'resume') { toast('Тямозаврові личить!'); return resume(); } return go(R.name, {keepScroll: true}); }
 });
 document.addEventListener('input', e => {
   if (R.name === 'calc' && e.target.closest('.form')) calcUpdate();
@@ -1328,7 +1495,31 @@ document.addEventListener('keydown', e => {
     if (t && t.type === 'single' && !sess.checked && k in map && $('.opt')) { sess.pick = t.options[map[k]].key; check(); }
   }
 });
-window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (MAIN.includes(h) && h !== R.name && S.onb && R.name !== 'train' && R.name !== 'sim') go(h); });
+// аватар: свій – обираємо, чужий – купуємо за кісточки (друге натискання підтверджує покупку)
+function pickAva(el) {
+  const id = el.dataset.ava, price = AVA_PRICE[id];
+  if (owns(id)) { S.ava = id; save(); return go(R.name, {keepScroll: true}); }
+  if (R.name !== 'profile') return toast('Цього аватара можна купити за кісточки в профілі');
+  if (wallet() < price) return toast(`Потрібно ще ${bonesTxt(price - wallet())}`);
+  if (!el.dataset.sure) { document.querySelectorAll('.avapick [data-sure]').forEach(b => { delete b.dataset.sure; }); el.dataset.sure = '1'; el.querySelector('span').textContent = 'Купити?'; return; }
+  S.spent = (S.spent || 0) + price; S.owned = [...(S.owned || []), id]; S.ava = id; save();
+  setTimeout(confetti, 100); toast('Новий аватар твій!');
+  go(R.name, {keepScroll: true});
+}
+// системна кнопка «Назад» (і history.back() зі стрілки в застосунку)
+window.addEventListener('popstate', e => {
+  const h = location.hash.slice(1);
+  if (!e.state && MAIN.includes(h)) { if (h !== R.name && !sess && R.name !== 'sim' && S.onb) go(h, {pop: true}); return; }   // посилання …#mistakes
+  DEPTH = Math.max(0, DEPTH - 1);
+  const st = e.state || {tz: S.onb ? 'today' : 'onboarding', p: {}};
+  if (R.name === 'sim' && SIM && !SIM.done) { pushNav('sim'); return ACT.simAsk(); }   // з тесту не виходимо випадково
+  if (sess) {
+    if (st.tz === 'train') { if (sess.parent && !(st.p && st.p.sub)) sess = sess.parent; return resume(); }
+    sess = null;
+  }
+  if (st.tz === 'train' || st.tz === 'sim' || !SCREENS[st.tz]) return DEPTH > 0 ? history.back() : go('today', {pop: true});
+  go(st.tz, Object.assign({}, st.p, {pop: true}));
+});
 
 // ---------- закрита бета: код доступу (один раз на пристрої; можна передати посиланням …/#k=КОД) ----------
 async function betaGate() {
@@ -1352,14 +1543,83 @@ async function betaGate() {
   });
 }
 
+// ---------- закрита бета: профіль учня (нік + PIN), щоб прогрес був на всіх пристроях, а вчитель бачив статистику ----------
+const ACCT_ERR = {
+  nick: 'Нік – від 2 до 20 символів: українські чи латинські літери, цифри, пробіл, крапка, дефіс. Починається з літери чи цифри.',
+  pin: 'PIN – це 4 цифри.',
+  taken: 'Такий нік уже зайнятий. Якщо це ваш профіль, перейдіть на «Уже маю профіль».',
+  nouser: 'Профілю з таким ніком немає. Перевірте написання або створіть новий.',
+  gate: 'Код бети застарів. Оновіть сторінку й введіть новий код від учителя.',
+};
+function accountGate() {
+  return new Promise(res => {
+    let tab = 'new';
+    const draw = () => {
+      view.innerHTML = `<div class="card gate acct"><h1>Ваш профіль</h1>
+        <p>Профіль зберігає прогрес: його видно на будь-якому пристрої, а вчитель бачить, які теми вже вивчено.</p>
+        <div class="seg" role="tablist"><button role="tab" data-t="new" class="${tab === 'new' ? 'on' : ''}" aria-selected="${tab === 'new'}">Я тут уперше</button><button role="tab" data-t="old" class="${tab === 'old' ? 'on' : ''}" aria-selected="${tab === 'old'}">Уже маю профіль</button></div>
+        <label class="fld"><span>Нік</span><input id="anick" class="gatein" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+        ${tab === 'new' ? '<p class="muted small">Придумайте нік, за яким вас упізнає вчитель. Прізвища не пишіть.</p>' : ''}
+        <label class="fld"><span>PIN (4 цифри)</span><input id="apin" class="gatein" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="${tab === 'new' ? 'new-password' : 'current-password'}"></label>
+        ${tab === 'new' ? '<label class="fld"><span>Код групи, якщо дав учитель</span><input id="agrp" class="gatein" maxlength="30" autocomplete="off"></label>' : ''}
+        <button class="btn primary" id="ago">${tab === 'new' ? 'Створити профіль' : 'Увійти'}</button>
+        <p id="aerr" class="muted" role="alert"></p>
+        <p class="muted small">${tab === 'new' ? 'Зберігаємо лише нік, код групи, клас і відповіді в тренажері. Жодних імен, телефонів чи пошти. PIN запам\'ятайте: він знадобиться на іншому пристрої.' : 'Забули PIN? Попросіть учителя його скинути.'}</p>
+        <button class="link" id="askip" hidden>Продовжити без профілю</button></div>`;
+      view.querySelectorAll('[data-t]').forEach(b => { b.onclick = () => { tab = b.dataset.t; draw(); }; });
+      $('#ago').onclick = submit;
+      view.querySelectorAll('input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); submit(); } }));
+      $('#askip').onclick = () => { try { localStorage.setItem('tz_user_skip', '1'); } catch (e) {} res(); };
+      $('#anick').focus();
+    };
+    const submit = async () => {
+      const nick = $('#anick').value.trim().replace(/\s+/g, ' '), pin = $('#apin').value.trim(), grp = tab === 'new' ? $('#agrp').value.trim() : '';
+      const err = m => { $('#aerr').textContent = m; $('#ago').disabled = false; };
+      if (nick.length < 2) return err(ACCT_ERR.nick);
+      if (!/^\d{4}$/.test(pin)) return err(ACCT_ERR.pin);
+      $('#ago').disabled = true; $('#aerr').textContent = tab === 'new' ? 'Створюю профіль…' : 'Перевіряю…';
+      let r;
+      try { r = await api(tab === 'new' ? 'reg' : 'login', {nick, pin, grp, grade: S.grade}); }
+      catch (e) { $('#askip').hidden = false; return err('Немає зв\'язку із сервером. Перевірте інтернет і спробуйте ще раз.'); }
+      if (r.err === 'pin' && tab === 'old') return err(`Неправильний PIN. Залишилося спроб: ${r.left}.`);
+      if (r.err === 'locked') return err(`Забагато спроб. Спробуйте через ${r.mins} хв або попросіть учителя скинути PIN.`);
+      if (!r.ok) { if (r.err === 'busy' || r.err === 'server') $('#askip').hidden = false; return err(ACCT_ERR[r.err] || 'Щось пішло не так. Спробуйте ще раз за хвилину.'); }
+      USER = {id: r.id, token: r.token, nick: r.nick, grp: r.grp, ver: r.ver || 0, at: 0};
+      if (r.state) { S = Object.assign(fresh(), JSON.parse(r.state)); saveLocal(); USER.at = S.upd; }
+      else if (tab === 'old') USER.at = 0;
+      saveUser();
+      try { localStorage.removeItem('tz_user_skip'); } catch (e) {}
+      document.body.classList.toggle('calm', !S.set.anim);
+      toast(tab === 'new' ? 'Профіль створено' : `Вітаємо, ${r.nick}!`);
+      res();
+    };
+    draw();
+  });
+}
+async function logout(el) {
+  if (!el.dataset.sure) { el.dataset.sure = '1'; el.textContent = 'Натисніть ще раз, щоб вийти з профілю на цьому пристрої'; return; }
+  el.textContent = 'Зберігаю прогрес…';
+  const ok = await sync.flush();
+  if (!ok || EVQ.length) { el.textContent = 'Немає зв\'язку: прогрес ще не збережено. Спробуйте пізніше.'; delete el.dataset.sure; return; }
+  try { [UKEY, EVKEY, KEY, 'tz_user_skip'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  location.reload();
+}
+Object.assign(ACT, {
+  logout: el => logout(el),
+  acct: () => { try { localStorage.removeItem('tz_user_skip'); } catch (e) {} location.reload(); },
+});
+
 // ---------- start ----------
 (async () => {
   document.body.classList.toggle('calm', !S.set.anim);
   if (BETA) await betaGate();
+  let skip = false; try { skip = !!localStorage.getItem('tz_user_skip'); } catch (e) {}
+  if (BETA && SYNC_URL && !USER && !skip) await accountGate();
   try { await loadCatalog(); loadJokes(); }
   catch (e) { view.innerHTML = '<div class="empty"><p>Не вдалося завантажити завдання. Перевірте з\'єднання й оновіть сторінку.</p></div>'; return; }
-  const h = location.hash.slice(1);
-  go(!S.onb ? 'onboarding' : MAIN.includes(h) ? h : 'today');
+  const h = location.hash.slice(1), first = !S.onb ? 'onboarding' : MAIN.includes(h) ? h : 'today';
+  try { history.replaceState({tz: first, p: {}}, '', MAIN.includes(first) ? '#' + first : location.hash); } catch (e) {}
+  go(first, {pop: true});
   sync.init(() => { if (MAIN.includes(R.name) || R.name === 'onboarding') { document.body.classList.toggle('calm', !S.set.anim); go(S.onb ? R.name === 'onboarding' ? 'today' : R.name : 'onboarding', {keepScroll: true}); } });
 })();
 
