@@ -63,9 +63,10 @@ const sx = (m, f, n) => S.sex === 'm' ? m : S.sex === 'f' ? f : n;
 const gtxt = s => s.replace(/\{([^|{}]*)\|([^|{}]*)\}/g, (_, m, f) => S.sex === 'f' ? f : m);
 const praise = () => rnd(PRAISE.concat(sx(['Ти впорався!', 'Так тримати, друже!'], ['Ти впоралася!', 'Так тримати, подруго!'], [])));
 // клас: історію з 1945 року (ІУ-26 і далі) проходять в 11 класі, тож учням 10 класу і молодшим план її не дає.
+// Математика: комбінаторика, логарифми, інтеграл, многогранники, тіла обертання і координати в просторі – теж 11 клас.
 // Мову до НМТ вивчають до 9 класу включно, тож вона не обмежується.
 // S.grade: 10 (10 клас або молодший), 11, 12 (школу закінчено), 0 – не вказано
-const gradeOf = code => /^ІУ-(2[6-9]|3\d)/.test(String(code)) ? 11 : 0;
+const gradeOf = code => /^(ІУ-(2[6-9]|3\d)|МА-(10|13|15|21|22|23))/.test(String(code)) ? 11 : 0;
 const studied = code => S.grade !== 10 || gradeOf(code) < 11;
 const GRADES = [[10, '10 клас або молодший'], [11, '11 клас'], [12, 'Школу вже закінчено']];
 const JOKES = [
@@ -485,8 +486,8 @@ const attempts = () => Object.values(S.t).reduce((a, r) => a + r[0], 0);
 // питаємо не одразу: після першого заняття (≈10 відповідей) або коли учень береться за план з історії, а клас невідомий
 function meetCard() {
   if ((S.sex && S.grade && S.elect) || S.meet === TD()) return '';
-  const early = attempts() < 10;   // до першого заняття питаємо лише клас і лише для історії
-  if (early && !(planSubj() === 'history' && !S.grade)) return '';
+  const early = attempts() < 10;   // до першого заняття питаємо лише клас і лише для історії та математики
+  if (early && !(['history', 'math'].includes(planSubj()) && !S.grade)) return '';
   return `<section class="card meet"><div class="meet-head">${pal('tyamka')}<b>Познайомимося ближче?</b></div>
     ${S.sex || early ? '' : `<p class="lbl">Як до тебе звертатися?</p>${sexPick()}`}
     ${S.grade ? '' : `<p class="lbl">У якому ти класі?</p>${gradePick()}`}
@@ -1176,32 +1177,36 @@ function resultScreen() {
 }
 
 // ---------- simulator ----------
-const FORMAT = {uk_lang: [['single', 25], ['matching', 5]], history: [['single', 20], ['matching', 4], ['sequence', 3], ['multi3', 3]], geo: [['single', 20], ['short', 4], ['multi3', 6]], en: [['set', 6]]};
-const FMT_TXT = {en: 'читання (4 тексти, 22 завдання) і використання мови (2 тексти з пропусками, 10 завдань), максимум 32 бали', uk_lang: '25 завдань з однією правильною відповіддю і 5 на відповідність, максимум 45 балів', history: '20 завдань з однією відповіддю, 4 на відповідність, 3 на послідовність і 3 «три із семи», максимум 54 бали', geo: '20 завдань з однією відповіддю, 4 задачі з короткою відповіддю числом і 6 «три із семи», максимум 46 балів'};
+const FORMAT = {uk_lang: [['single', 25], ['matching', 5]], math: [['single', 15], ['matching', 3], ['short', 4]], history: [['single', 20], ['matching', 4], ['sequence', 3], ['multi3', 3]], geo: [['single', 20], ['short', 4], ['multi3', 6]], en: [['set', 6]]};
+const FMT_TXT = {en: 'читання (4 тексти, 22 завдання) і використання мови (2 тексти з пропусками, 10 завдань), максимум 32 бали', uk_lang: '25 завдань з однією правильною відповіддю і 5 на відповідність, максимум 45 балів', history: '20 завдань з однією відповіддю, 4 на відповідність, 3 на послідовність і 3 «три із семи», максимум 54 бали', geo: '20 завдань з однією відповіддю, 4 задачі з короткою відповіддю числом і 6 «три із семи», максимум 46 балів', math: '15 завдань з однією правильною відповіддю, 3 на відповідність і 4 з короткою відповіддю числом, максимум 32 бали'};
+// скільки завдань у тесті: англійська – 32 у шести текстах, решта – за форматом
+const SIMN = s => s === 'en' ? 32 : FORMAT[s].reduce((a, x) => a + x[1], 0);
+const zavd = n => (n % 10 === 1 && n % 100 !== 11) || (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'завдання' : 'завдань';
 let SIM = null;
 SCREENS.simStart = async p => {
-  // математика поки лише в тренуванні (пілотна тема), симулятора з неї ще немає
   const subj = FORMAT[p.subj] ? p.subj : FORMAT[SCREENS.simStart.last] ? SCREENS.simStart.last : 'uk_lang';
   SCREENS.simStart.last = subj;
   view.innerHTML = `${topbar('Симулятор НМТ')}<p class="muted">Завантаження…</p>`;
   await ensureSubject(subj);
-  const all = Object.values(TASK).filter(t => t.subject === subj);
+  const all = simPool(subj);
   const lacks = FORMAT[subj].filter(([ty, n]) => all.filter(t => t.type === ty).length < n);
   const fmtTxt = FMT_TXT[subj];
   view.innerHTML = `${topbar('Симулятор НМТ')}
   <div class="chips-row">${mySubj().filter(s => FORMAT[s]).map(s => `<button data-go="simStart" data-subj="${s}" class="${s === subj ? 'on' : ''}" aria-pressed="${s === subj}">${SUBJ[s].short}</button>`).join('')}</div>
   <div class="res" style="padding-top:0">${dino('hi')}<h1 class="title" style="text-align:center">${SUBJ[subj].name}</h1></div>
-  <section class="card"><p style="margin:0" class="big">${subj === 'en' ? '32 завдання' : '30 завдань'} · 60 хвилин</p>
-  ${fold('Як це влаштовано', `<p class="small">${subj === 'en' ? '32 завдання в шести текстах' : '30 завдань'} як на НМТ: ${fmtTxt}. Відповіді можна змінювати, а результат і пояснення побачите в кінці.</p>${subj === 'history' && S.grade === 10 ? '<p class="muted small">На справжньому НМТ є й історія з 1945 року, тож у симуляторі вона теж трапиться.</p>' : ''}${lacks.length || all.length < (subj === 'en' ? 6 : 30) ? `<p class="muted small">Поки база наповнюється, тест збираємо з наявних тем.</p>` : ''}`)}
+  <section class="card"><p style="margin:0" class="big">${SIMN(subj)} ${zavd(SIMN(subj))} · 60 хвилин</p>
+  ${fold('Як це влаштовано', `<p class="small">${subj === 'en' ? '32 завдання в шести текстах' : `${SIMN(subj)} ${zavd(SIMN(subj))}`} як на НМТ: ${fmtTxt}. Відповіді можна змінювати, а результат і пояснення побачите в кінці.</p>${subj === 'history' && S.grade === 10 ? '<p class="muted small">На справжньому НМТ є й історія з 1945 року, тож у симуляторі вона теж трапиться.</p>' : ''}${subj === 'math' && S.grade === 10 ? '<p class="muted small">На справжньому НМТ є й теми 11 класу (логарифми, інтеграл, комбінаторика, многогранники, тіла обертання), тож у симуляторі вони теж трапляться.</p>' : ''}${lacks.length || all.length < (subj === 'en' ? 6 : SIMN(subj)) ? `<p class="muted small">Поки база наповнюється, тест збираємо з наявних тем.</p>` : ''}`)}
   <button class="btn primary wide big" data-act="simGo" data-subj="${subj}" ${all.length < (subj === 'en' ? 3 : 10) ? 'disabled' : ''}>Почати тест</button></section>`;
 };
 // зважений випадковий порядок: частіші на НМТ теми й підтеми потрапляють у симулятор частіше
 const wkey = w => Math.pow(Math.random(), 1 / Math.max(w, 0.02));
 // англійська: шість наборів у порядку НМТ (1–5, 6–10, 11–16, 17–22, 23–27, 28–32)
 const EN_SIM = [['АН-01.1'], ['АН-02.1'], ['АН-03.1'], ['АН-04.1'], ['АН-05.1', 'АН-05.2'], ['АН-06.1']];
+// фундамент 5–7 класу (теми з позначкою b) – лише для підтягування, у тест НМТ він не потрапляє
+const simPool = subj => Object.values(TASK).filter(t => t.subject === subj && !(TOP[t.topic] || {}).b);
 async function buildSim(subj) {
   await ensureSubject(subj);
-  const all = Object.values(TASK).filter(t => t.subject === subj);
+  const all = simPool(subj);
   const recent = new Set(S.sims.slice(-3).flatMap(s => s.ids || []));
   if (subj === 'en') return EN_SIM.map(codes => {
     const c = shuffle(all.filter(t => t.type === 'set' && codes.includes(t.subtopics[0])));
@@ -1217,8 +1222,9 @@ async function buildSim(subj) {
     pick.sort((a, b) => a.topic.localeCompare(b.topic));
     out.push(...pick);
   }
-  if (out.length < 30) { const used = new Set(out.map(t => t.id)); out.push(...shuffle(all.filter(t => !used.has(t.id) && t.type === 'single')).slice(0, 30 - out.length)); }
-  return out.slice(0, 30).map(t => t.id);
+  const N = SIMN(subj);
+  if (out.length < N) { const used = new Set(out.map(t => t.id)); out.push(...shuffle(all.filter(t => !used.has(t.id) && t.type === 'single')).slice(0, N - out.length)); }
+  return out.slice(0, N).map(t => t.id);
 }
 async function simGo(subj) {
   const ids = await buildSim(subj);

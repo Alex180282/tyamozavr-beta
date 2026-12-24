@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" role="img"><rect width="460" height="330" fill="#FFFFFF"/>
+<text x="5.4" y="17.6" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#4B5563" text-anchor="start">Кількість учнів</text>
+<rect x="269.0" y="10.6" width="14.1" height="14.1" fill="#257DE0" stroke="#257DE0" stroke-width="0"/>
+<text x="291.0" y="18.6" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="start">хлопці</text>
+<rect x="363.8" y="10.6" width="14.1" height="14.1" fill="#F47230" stroke="#F47230" stroke-width="0"/>
+<text x="385.8" y="18.6" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="start">дівчата</text>
+<line x1="35.0" y1="300.1" x2="449.2" y2="300.1" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="300.1" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">0</text>
+<line x1="35.0" y1="286.0" x2="449.2" y2="286.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="35.0" y1="271.8" x2="449.2" y2="271.8" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="271.8" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">2</text>
+<line x1="35.0" y1="257.7" x2="449.2" y2="257.7" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="35.0" y1="243.6" x2="449.2" y2="243.6" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="243.6" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">4</text>
+<line x1="35.0" y1="229.4" x2="449.2" y2="229.4" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="35.0" y1="215.3" x2="449.2" y2="215.3" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="215.3" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">6</text>
+<line x1="35.0" y1="201.2" x2="449.2" y2="201.2" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="35.0" y1="187.0" x2="449.2" y2="187.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="187.0" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">8</text>
+<line x1="35.0" y1="172.9" x2="449.2" y2="172.9" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="35.0" y1="158.8" x2="449.2" y2="158.8" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="158.8" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">10</text>
+<line x1="35.0" y1="144.7" x2="449.2" y2="144.7" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="35.0" y1="130.5" x2="449.2" y2="130.5" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="130.5" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">12</text>
+<line x1="35.0" y1="116.4" x2="449.2" y2="116.4" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="35.0" y1="102.3" x2="449.2" y2="102.3" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="102.3" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">14</text>
+<line x1="35.0" y1="88.1" x2="449.2" y2="88.1" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="35.0" y1="74.0" x2="449.2" y2="74.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="74.0" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">16</text>
+<line x1="35.0" y1="59.9" x2="449.2" y2="59.9" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="35.0" y1="45.8" x2="449.2" y2="45.8" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="45.8" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">18</text>
+<path d="M50.0,300.1 L50.0,78.0 Q50.0,74.0 54.0,74.0 L81.3,74.0 Q85.3,74.0 85.3,78.0 L85.3,300.1 Z" fill="#257DE0"/>
+<path d="M88.3,300.1 L88.3,162.8 Q88.3,158.8 92.3,158.8 L119.6,158.8 Q123.6,158.8 123.6,162.8 L123.6,300.1 Z" fill="#F47230"/>
+<text x="86.8" y="316.8" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="middle">10-А</text>
+<path d="M153.5,300.1 L153.5,162.8 Q153.5,158.8 157.5,158.8 L184.8,158.8 Q188.8,158.8 188.8,162.8 L188.8,300.1 Z" fill="#257DE0"/>
+<path d="M191.8,300.1 L191.8,63.9 Q191.8,59.9 195.8,59.9 L223.1,59.9 Q227.1,59.9 227.1,63.9 L227.1,300.1 Z" fill="#F47230"/>
+<text x="190.3" y="316.8" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="middle">10-Б</text>
+<path d="M257.1,300.1 L257.1,106.3 Q257.1,102.3 261.1,102.3 L288.4,102.3 Q292.4,102.3 292.4,106.3 L292.4,300.1 Z" fill="#257DE0"/>
+<path d="M295.4,300.1 L295.4,106.3 Q295.4,102.3 299.4,102.3 L326.7,102.3 Q330.7,102.3 330.7,106.3 L330.7,300.1 Z" fill="#F47230"/>
+<text x="293.9" y="316.8" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="middle">11-А</text>
+<path d="M360.6,300.1 L360.6,120.4 Q360.6,116.4 364.6,116.4 L391.9,116.4 Q395.9,116.4 395.9,120.4 L395.9,300.1 Z" fill="#257DE0"/>
+<path d="M398.9,300.1 L398.9,134.5 Q398.9,130.5 402.9,130.5 L430.2,130.5 Q434.2,130.5 434.2,134.5 L434.2,300.1 Z" fill="#F47230"/>
+<text x="397.4" y="316.8" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="middle">11-Б</text>
+<line x1="35.0" y1="300.1" x2="449.2" y2="300.1" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="35.0" y1="35.8" x2="35.0" y2="300.1" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

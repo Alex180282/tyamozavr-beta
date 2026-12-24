@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" role="img"><rect width="480" height="330" fill="#FFFFFF"/>
+<path d="M240.0,165.0 L240.0,61.0 A104,104 0 0 1 240.0,269.0 Z" fill="#9DC8F7" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M240.0,165.0 L240.0,269.0 A104,104 0 0 1 136.0,165.0 Z" fill="#F9B48A" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M240.0,165.0 L136.0,165.0 A104,104 0 0 1 188.0,74.9 Z" fill="#7ED9C4" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M240.0,165.0 L188.0,74.9 A104,104 0 0 1 240.0,61.0 Z" fill="#F6D27A" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="240.0" cy="165.0" r="104.0" fill="none" stroke="#1F2937" stroke-width="1.4"/>
+<text x="352.5" y="165.0" font-family="Arial, Helvetica, sans-serif" font-size="18.4" fill="#1F2937" text-anchor="start">Пішки</text>
+<polyline points="240.0,180.0 225.0,180.0 225.0,165.0" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="160.5" y="249.1" font-family="Arial, Helvetica, sans-serif" font-size="18.4" fill="#1F2937" text-anchor="end">Автобус</text>
+<path d="M218.0,165.0 A22,22 0 0 1 229.0,145.9" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="177.0" y="129.6" font-family="Arial, Helvetica, sans-serif" font-size="19.8" fill="#1F2937" text-anchor="middle" font-weight="700">60°</text>
+<text x="142.6" y="108.7" font-family="Arial, Helvetica, sans-serif" font-size="18.4" fill="#1F2937" text-anchor="end">Автомобіль</text>
+<path d="M223.5,136.4 A33,33 0 0 1 240.0,132.0" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="220.1" y="91.7" font-family="Arial, Helvetica, sans-serif" font-size="19.8" fill="#1F2937" text-anchor="middle" font-weight="700">30°</text>
+<text x="210.9" y="46.0" font-family="Arial, Helvetica, sans-serif" font-size="18.4" fill="#1F2937" text-anchor="end">Велосипед</text>
+</svg>

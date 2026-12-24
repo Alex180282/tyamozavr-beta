@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" role="img"><rect width="420" height="340" fill="#FFFFFF"/>
+<rect x="95.0" y="45.0" width="160.0" height="160.0" fill="#DBEAFE" stroke="#1F2937" stroke-width="0"/>
+<rect x="255.0" y="45.0" width="100.0" height="160.0" fill="#FEF3C7" stroke="#1F2937" stroke-width="0"/>
+<rect x="95.0" y="205.0" width="160.0" height="100.0" fill="#FEF3C7" stroke="#1F2937" stroke-width="0"/>
+<rect x="255.0" y="205.0" width="100.0" height="100.0" fill="#FFEDD5" stroke="#1F2937" stroke-width="0"/>
+<line x1="255.0" y1="45.0" x2="255.0" y2="305.0" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+<line x1="95.0" y1="205.0" x2="355.0" y2="205.0" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+<rect x="95.0" y="45.0" width="260.0" height="260.0" fill="none" stroke="#1F2937" stroke-width="2.5"/>
+<line x1="95.0" y1="38.0" x2="95.0" y2="52.0" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+<line x1="255.0" y1="38.0" x2="255.0" y2="52.0" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+<line x1="355.0" y1="38.0" x2="355.0" y2="52.0" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+<line x1="88.0" y1="45.0" x2="102.0" y2="45.0" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+<line x1="88.0" y1="205.0" x2="102.0" y2="205.0" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+<line x1="88.0" y1="305.0" x2="102.0" y2="305.0" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+<text x="175.0" y="25.0" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#1F2937" text-anchor="middle" font-style="italic">a</text>
+<text x="305.0" y="25.0" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#1F2937" text-anchor="middle" font-style="italic">b</text>
+<text x="73.0" y="125.0" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#1F2937" text-anchor="middle" font-style="italic">a</text>
+<text x="73.0" y="255.0" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#1F2937" text-anchor="middle" font-style="italic">b</text>
+</svg>

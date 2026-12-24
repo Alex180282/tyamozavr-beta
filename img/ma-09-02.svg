@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 330" role="img"><rect width="490" height="330" fill="#FFFFFF"/>
+<text x="5.8" y="18.7" font-family="Arial, Helvetica, sans-serif" font-size="18.7" fill="#4B5563" text-anchor="start">Кількість учнів</text>
+<line x1="37.3" y1="298.2" x2="478.5" y2="298.2" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="28.7" y="298.2" font-family="Arial, Helvetica, sans-serif" font-size="18.0" fill="#4B5563" text-anchor="end">0</text>
+<line x1="37.3" y1="262.6" x2="478.5" y2="262.6" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="28.7" y="262.6" font-family="Arial, Helvetica, sans-serif" font-size="18.0" fill="#4B5563" text-anchor="end">10</text>
+<line x1="37.3" y1="226.9" x2="478.5" y2="226.9" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="28.7" y="226.9" font-family="Arial, Helvetica, sans-serif" font-size="18.0" fill="#4B5563" text-anchor="end">20</text>
+<line x1="37.3" y1="191.2" x2="478.5" y2="191.2" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="28.7" y="191.2" font-family="Arial, Helvetica, sans-serif" font-size="18.0" fill="#4B5563" text-anchor="end">30</text>
+<line x1="37.3" y1="155.6" x2="478.5" y2="155.6" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="28.7" y="155.6" font-family="Arial, Helvetica, sans-serif" font-size="18.0" fill="#4B5563" text-anchor="end">40</text>
+<line x1="37.3" y1="119.9" x2="478.5" y2="119.9" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="28.7" y="119.9" font-family="Arial, Helvetica, sans-serif" font-size="18.0" fill="#4B5563" text-anchor="end">50</text>
+<line x1="37.3" y1="84.3" x2="478.5" y2="84.3" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="28.7" y="84.3" font-family="Arial, Helvetica, sans-serif" font-size="18.0" fill="#4B5563" text-anchor="end">60</text>
+<line x1="37.3" y1="48.6" x2="478.5" y2="48.6" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="28.7" y="48.6" font-family="Arial, Helvetica, sans-serif" font-size="18.0" fill="#4B5563" text-anchor="end">70</text>
+<path d="M56.7,298.2 L56.7,88.3 Q56.7,84.3 60.7,84.3 L102.1,84.3 Q106.1,84.3 106.1,88.3 L106.1,298.2 Z" fill="#257DE0"/>
+<text x="81.4" y="316.0" font-family="Arial, Helvetica, sans-serif" font-size="18.7" fill="#1F2937" text-anchor="middle">Футбол</text>
+<path d="M145.0,298.2 L145.0,195.2 Q145.0,191.2 149.0,191.2 L190.4,191.2 Q194.4,191.2 194.4,195.2 L194.4,298.2 Z" fill="#257DE0"/>
+<text x="169.7" y="316.0" font-family="Arial, Helvetica, sans-serif" font-size="18.7" fill="#1F2937" text-anchor="middle">Шахи</text>
+<path d="M233.2,298.2 L233.2,123.9 Q233.2,119.9 237.2,119.9 L278.6,119.9 Q282.6,119.9 282.6,123.9 L282.6,298.2 Z" fill="#257DE0"/>
+<text x="257.9" y="316.0" font-family="Arial, Helvetica, sans-serif" font-size="18.7" fill="#1F2937" text-anchor="middle">Малювання</text>
+<path d="M321.4,298.2 L321.4,230.9 Q321.4,226.9 325.4,226.9 L366.9,226.9 Q370.9,226.9 370.9,230.9 L370.9,298.2 Z" fill="#257DE0"/>
+<text x="346.1" y="316.0" font-family="Arial, Helvetica, sans-serif" font-size="18.7" fill="#1F2937" text-anchor="middle">Хор</text>
+<path d="M409.7,298.2 L409.7,159.6 Q409.7,155.6 413.7,155.6 L455.1,155.6 Q459.1,155.6 459.1,159.6 L459.1,298.2 Z" fill="#257DE0"/>
+<text x="434.4" y="316.0" font-family="Arial, Helvetica, sans-serif" font-size="18.7" fill="#1F2937" text-anchor="middle">Танці</text>
+<line x1="37.3" y1="298.2" x2="478.5" y2="298.2" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="37.3" y1="38.6" x2="37.3" y2="298.2" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

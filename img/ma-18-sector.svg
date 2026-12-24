@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 352" role="img"><rect width="360" height="352" fill="#FFFFFF"/>
+<circle cx="180.0" cy="176.0" r="140.0" fill="none" stroke="#1F2937" stroke-width="2.5"/>
+<polygon points="180.0,176.0 315.2,139.8 314.2,136.2 313.1,132.7 312.0,129.3 310.7,125.8 309.3,122.4 307.9,119.1 306.4,115.7 304.7,112.4 303.0,109.2 301.2,106.0 299.4,102.9 297.4,99.8 295.4,96.7 293.3,93.7 291.1,90.8 288.8,87.9 286.5,85.1 284.0,82.3 281.6,79.6 279.0,77.0 276.4,74.4 273.7,72.0 270.9,69.5 268.1,67.2 265.2,64.9 262.3,62.7 259.3,60.6 256.2,58.6 253.1,56.6 250.0,54.8 246.8,53.0 243.6,51.3 240.3,49.6 236.9,48.1 233.6,46.7 230.2,45.3 226.7,44.0 223.3,42.9 219.8,41.8 216.2,40.8 212.7,39.9 209.1,39.1 205.5,38.3 201.9,37.7 198.3,37.2 194.6,36.8 191.0,36.4 187.3,36.2 183.7,36.0 180.0,36.0 176.3,36.0 172.7,36.2 169.0,36.4 165.4,36.8 161.7,37.2 158.1,37.7 154.5,38.3 150.9,39.1 147.3,39.9 143.8,40.8 140.2,41.8 136.7,42.9 133.3,44.0 129.8,45.3 126.4,46.7 123.1,48.1 119.7,49.6 116.4,51.3 113.2,53.0 110.0,54.8 106.9,56.6 103.8,58.6 100.7,60.6 97.7,62.7 94.8,64.9 91.9,67.2 89.1,69.5 86.3,72.0 83.6,74.4 81.0,77.0 78.4,79.6 76.0,82.3 73.5,85.1 71.2,87.9 68.9,90.8 66.7,93.7 64.6,96.7 62.6,99.8 60.6,102.9 58.8,106.0 57.0,109.2 55.3,112.4 53.6,115.7 52.1,119.1 50.7,122.4 49.3,125.8 48.0,129.3 46.9,132.7 45.8,136.2 44.8,139.8" fill="#FBE3D6" stroke="none"/>
+<circle cx="180.0" cy="176.0" r="140.0" fill="none" stroke="#1F2937" stroke-width="2.5"/>
+<line x1="180.0" y1="176.0" x2="315.2" y2="139.8" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="180.0" y1="176.0" x2="44.8" y2="139.8" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="180.0" cy="176.0" r="4.5" fill="#1F2937"/>
+<path d="M158.5,170.2 A22.285714285714285,22.285714285714285 0 0 1 201.5,170.2" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="184.9" y="146.9" font-family="Arial, Helvetica, sans-serif" font-size="15.4" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">150°</text>
+<text x="251.0" y="176.2" font-family="Arial, Helvetica, sans-serif" font-size="15.4" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">6</text>
+<text x="180.0" y="196.2" font-family="Arial, Helvetica, sans-serif" font-size="16.4" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">O</text>
+</svg>

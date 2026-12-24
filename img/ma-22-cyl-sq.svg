@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img"><rect width="400" height="400" fill="#FFFFFF"/>
+<polygon points="69.2,330.8 69.2,69.2 330.8,69.2 330.8,330.8" fill="#FCE5D6" stroke="none"/>
+<path d="M69.2,330.8 A130.8,39.2 0 0 0 330.8,330.8" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M69.2,330.8 A130.8,39.2 0 0 1 330.8,330.8" fill="none" stroke="#1F2937" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M69.2,69.2 A130.8,39.2 0 0 0 330.8,69.2" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M69.2,69.2 A130.8,39.2 0 0 1 330.8,69.2" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="69.2" y1="330.8" x2="69.2" y2="69.2" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="330.8" y1="330.8" x2="330.8" y2="69.2" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="69.2" y1="330.8" x2="330.8" y2="330.8" stroke="#1F2937" stroke-width="1.9" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="69.2" y1="69.2" x2="330.8" y2="69.2" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<text x="57.9" y="340.3" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">A</text>
+<text x="57.9" y="72.7" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">B</text>
+<text x="342.1" y="72.7" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">C</text>
+<text x="342.1" y="340.3" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">D</text>
+</svg>

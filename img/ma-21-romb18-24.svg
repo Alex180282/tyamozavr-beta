@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210" role="img"><rect width="400" height="210" fill="#FFFFFF"/>
+<line x1="364.0" y1="132.2" x2="243.5" y2="88.7" stroke="#1F2937" stroke-width="1.7" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="36.0" y1="132.2" x2="243.5" y2="88.7" stroke="#1F2937" stroke-width="1.7" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="243.5" y1="88.7" x2="243.5" y2="34.0" stroke="#1F2937" stroke-width="1.7" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="36.0" y1="132.2" x2="156.5" y2="175.6" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="156.5" y1="175.6" x2="364.0" y2="132.2" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="36.0" y1="77.5" x2="156.5" y2="121.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="156.5" y1="121.0" x2="364.0" y2="77.5" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="364.0" y1="77.5" x2="243.5" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="36.0" y1="77.5" x2="243.5" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="156.5" y1="175.6" x2="156.5" y2="121.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="36.0" y1="132.2" x2="36.0" y2="77.5" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="364.0" y1="132.2" x2="364.0" y2="77.5" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="36.0" y1="77.5" x2="364.0" y2="77.5" stroke="#1F2937" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="156.5" y1="121.0" x2="243.5" y2="34.0" stroke="#1F2937" stroke-width="2.3" stroke-linecap="round"/>
+<text x="25.9" y="110.9" font-family="Arial, Helvetica, sans-serif" font-size="17.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">4</text>
+<rect x="110.3" y="65.8" width="28.5" height="23.4" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="124.6" y="83.6" font-family="Arial, Helvetica, sans-serif" font-size="17.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">24</text>
+<rect x="205.4" y="48.4" width="24.1" height="23.4" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="217.4" y="66.2" font-family="Arial, Helvetica, sans-serif" font-size="17.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">18</text>
+</svg>

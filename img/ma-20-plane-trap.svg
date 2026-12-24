@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 182" role="img"><rect width="400" height="182" fill="#FFFFFF"/>
+<polygon points="34.0,149.4 273.1,149.4 366.0,91.3 126.9,91.3" fill="#EEF2F7" stroke="#94A3B8" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="126.7" y1="130.8" x2="270.7" y2="117.8" stroke="#1F2937" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="103.4" y1="84.6" x2="227.5" y2="32.0" stroke="#1F2937" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="103.4" y1="84.6" x2="126.7" y2="130.8" stroke="#1F2937" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="165.5" y1="58.3" x2="198.7" y2="124.3" stroke="#C2410C" stroke-width="3.4" stroke-linecap="round"/>
+<line x1="227.5" y1="32.0" x2="270.7" y2="117.8" stroke="#1F2937" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="103.4" cy="84.6" r="4.2" fill="#1F2937"/>
+<circle cx="227.5" cy="32.0" r="4.2" fill="#1F2937"/>
+<circle cx="165.5" cy="58.3" r="4.2" fill="#1F2937"/>
+<circle cx="126.7" cy="130.8" r="4.2" fill="#1F2937"/>
+<circle cx="270.7" cy="117.8" r="4.2" fill="#1F2937"/>
+<circle cx="198.7" cy="124.3" r="4.2" fill="#1F2937"/>
+<text x="88.8" y="85.7" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">A</text>
+<text x="233.1" y="23.3" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">B</text>
+<text x="159.1" y="49.7" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">M</text>
+<text x="108.3" y="142.5" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">A₁</text>
+<text x="288.1" y="123.9" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">B₁</text>
+<text x="214.0" y="143.5" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">M₁</text>
+<text x="319.0" y="109.5" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#475569" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">α</text>
+</svg>

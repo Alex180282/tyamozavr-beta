@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" role="img"><rect width="460" height="330" fill="#FFFFFF"/>
+<text x="5.4" y="17.6" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#4B5563" text-anchor="start">Кількість піц</text>
+<line x1="35.0" y1="300.1" x2="449.2" y2="300.1" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="300.1" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">0</text>
+<line x1="35.0" y1="271.8" x2="449.2" y2="271.8" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="271.8" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">10</text>
+<line x1="35.0" y1="243.6" x2="449.2" y2="243.6" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="243.6" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">20</text>
+<line x1="35.0" y1="215.3" x2="449.2" y2="215.3" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="215.3" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">30</text>
+<line x1="35.0" y1="187.0" x2="449.2" y2="187.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="187.0" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">40</text>
+<line x1="35.0" y1="158.8" x2="449.2" y2="158.8" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="158.8" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">50</text>
+<line x1="35.0" y1="130.5" x2="449.2" y2="130.5" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="130.5" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">60</text>
+<line x1="35.0" y1="102.3" x2="449.2" y2="102.3" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="102.3" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">70</text>
+<line x1="35.0" y1="74.0" x2="449.2" y2="74.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="74.0" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">80</text>
+<line x1="35.0" y1="45.8" x2="449.2" y2="45.8" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<text x="26.9" y="45.8" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#4B5563" text-anchor="end">90</text>
+<path d="M48.0,300.1 L48.0,219.3 Q48.0,215.3 52.0,215.3 L77.1,215.3 Q81.1,215.3 81.1,219.3 L81.1,300.1 Z" fill="#257DE0"/>
+<text x="64.6" y="316.8" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="middle">Пн</text>
+<path d="M107.2,300.1 L107.2,247.6 Q107.2,243.6 111.2,243.6 L136.3,243.6 Q140.3,243.6 140.3,247.6 L140.3,300.1 Z" fill="#257DE0"/>
+<text x="123.8" y="316.8" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="middle">Вт</text>
+<path d="M166.4,300.1 L166.4,191.0 Q166.4,187.0 170.4,187.0 L195.5,187.0 Q199.5,187.0 199.5,191.0 L199.5,300.1 Z" fill="#257DE0"/>
+<text x="182.9" y="316.8" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="middle">Ср</text>
+<path d="M225.5,300.1 L225.5,191.0 Q225.5,187.0 229.5,187.0 L254.7,187.0 Q258.7,187.0 258.7,191.0 L258.7,300.1 Z" fill="#257DE0"/>
+<text x="242.1" y="316.8" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="middle">Чт</text>
+<path d="M284.7,300.1 L284.7,134.5 Q284.7,130.5 288.7,130.5 L313.8,130.5 Q317.8,130.5 317.8,134.5 L317.8,300.1 Z" fill="#257DE0"/>
+<text x="301.3" y="316.8" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="middle">Пт</text>
+<path d="M343.9,300.1 L343.9,78.0 Q343.9,74.0 347.9,74.0 L373.0,74.0 Q377.0,74.0 377.0,78.0 L377.0,300.1 Z" fill="#257DE0"/>
+<text x="360.4" y="316.8" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="middle">Сб</text>
+<path d="M403.0,300.1 L403.0,106.3 Q403.0,102.3 407.0,102.3 L432.2,102.3 Q436.2,102.3 436.2,106.3 L436.2,300.1 Z" fill="#257DE0"/>
+<text x="419.6" y="316.8" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="middle">Нд</text>
+<line x1="35.0" y1="300.1" x2="449.2" y2="300.1" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="35.0" y1="35.8" x2="35.0" y2="300.1" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

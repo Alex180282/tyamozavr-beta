@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 344" role="img"><rect width="380" height="344" fill="#FFFFFF"/>
+<path d="M110.0,197.7 A80.0,24.0 0 0 0 270.0,197.7 L266.6,190.8 A80.0,24.0 0 0 0 113.4,190.8 Z" fill="#FCE5D6" stroke="none"/>
+<path d="M70.0,279.6 A120.0,36.0 0 0 0 310.0,279.6" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M75.0,269.3 A120.0,36.0 0 0 1 305.0,269.3" fill="none" stroke="#1F2937" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<line x1="190.0" y1="34.0" x2="70.0" y2="279.6" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="190.0" y1="34.0" x2="310.0" y2="279.6" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M110.0,197.7 A80.0,24.0 0 0 0 270.0,197.7" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M113.4,190.8 A80.0,24.0 0 0 1 266.6,190.8" fill="none" stroke="#C2410C" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<line x1="190.0" y1="34.0" x2="190.0" y2="197.7" stroke="#1F2937" stroke-width="1.9" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="190.0" y1="197.7" x2="190.0" y2="279.6" stroke="#1F2937" stroke-width="1.9" stroke-dasharray="6 5" stroke-linecap="round"/>
+<circle cx="190.0" cy="197.7" r="4.0" fill="#1F2937"/>
+<circle cx="190.0" cy="279.6" r="4.0" fill="#1F2937"/>
+<text x="199.8" y="121.5" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">4</text>
+<text x="199.8" y="237.7" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">2</text>
+<text x="190.0" y="29.8" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">S</text>
+<text x="176.7" y="210.1" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">O₁</text>
+<text x="181.4" y="291.8" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">O</text>
+</svg>

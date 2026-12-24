@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img"><rect width="480" height="300" fill="#FFFFFF"/>
+<polygon points="95.0,245.0 95.0,64.9 365.2,64.9 365.2,245.0" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="95.0,231.0 109.0,231.0 109.0,245.0" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="95.0,78.9 109.0,78.9 109.0,64.9" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="351.2,64.9 351.2,78.9 365.2,78.9" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="351.2,245.0 351.2,231.0 365.2,231.0" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="79.0" y="261.0" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#1F2937" text-anchor="middle">A</text>
+<text x="79.0" y="50.9" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#1F2937" text-anchor="middle">B</text>
+<text x="381.2" y="50.9" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#1F2937" text-anchor="middle">C</text>
+<text x="381.2" y="261.0" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#1F2937" text-anchor="middle">D</text>
+<text x="81.0" y="154.9" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="end">√12</text>
+<text x="230.1" y="271.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle">√27</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 400" role="img"><rect width="340" height="400" fill="#FFFFFF"/>
+<line x1="237.2" y1="366.0" x2="211.1" y2="324.9" stroke="#1F2937" stroke-width="1.7" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="102.8" y1="366.0" x2="211.1" y2="324.9" stroke="#1F2937" stroke-width="1.7" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="211.1" y1="324.9" x2="211.1" y2="34.0" stroke="#1F2937" stroke-width="1.7" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="102.8" y1="366.0" x2="237.2" y2="366.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="102.8" y1="75.1" x2="237.2" y2="75.1" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="237.2" y1="75.1" x2="211.1" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="102.8" y1="75.1" x2="211.1" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="237.2" y1="366.0" x2="237.2" y2="75.1" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="102.8" y1="366.0" x2="102.8" y2="75.1" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<text x="170.0" y="381.7" font-family="Arial, Helvetica, sans-serif" font-size="14.5" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">4</text>
+<text x="84.8" y="225.7" font-family="Arial, Helvetica, sans-serif" font-size="14.5" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">5√3</text>
+</svg>

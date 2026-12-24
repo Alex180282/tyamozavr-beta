@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 342" role="img"><rect width="360" height="342" fill="#FFFFFF"/>
+<line x1="317.0" y1="236.4" x2="114.6" y2="236.4" stroke="#1F2937" stroke-width="1.7" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="43.0" y1="308.0" x2="114.6" y2="236.4" stroke="#1F2937" stroke-width="1.7" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="114.6" y1="236.4" x2="114.6" y2="34.0" stroke="#1F2937" stroke-width="1.7" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="43.0" y1="308.0" x2="245.4" y2="308.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="245.4" y1="308.0" x2="317.0" y2="236.4" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="43.0" y1="105.6" x2="245.4" y2="105.6" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="245.4" y1="105.6" x2="317.0" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="317.0" y1="34.0" x2="114.6" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="43.0" y1="105.6" x2="114.6" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="245.4" y1="308.0" x2="245.4" y2="105.6" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="43.0" y1="308.0" x2="43.0" y2="105.6" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="317.0" y1="236.4" x2="317.0" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="245.4" y1="308.0" x2="114.6" y2="34.0" stroke="#1F2937" stroke-width="1.7" stroke-dasharray="6 5" stroke-linecap="round"/>
+<text x="177.8" y="143.9" font-family="Arial, Helvetica, sans-serif" font-size="15.4" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">9</text>
+</svg>

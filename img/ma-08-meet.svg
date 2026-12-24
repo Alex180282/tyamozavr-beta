@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 380" role="img"><rect width="440" height="380" fill="#FFFFFF"/>
+<line x1="94.5" y1="335.0" x2="94.5" y2="55.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="137.0" y1="335.0" x2="137.0" y2="55.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="179.5" y1="335.0" x2="179.5" y2="55.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="222.0" y1="335.0" x2="222.0" y2="55.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="264.5" y1="335.0" x2="264.5" y2="55.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="307.0" y1="335.0" x2="307.0" y2="55.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="349.5" y1="335.0" x2="349.5" y2="55.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="392.0" y1="335.0" x2="392.0" y2="55.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="52.0" y1="307.0" x2="392.0" y2="307.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="52.0" y1="279.0" x2="392.0" y2="279.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="52.0" y1="251.0" x2="392.0" y2="251.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="52.0" y1="223.0" x2="392.0" y2="223.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="52.0" y1="195.0" x2="392.0" y2="195.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="52.0" y1="167.0" x2="392.0" y2="167.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="52.0" y1="139.0" x2="392.0" y2="139.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="52.0" y1="111.0" x2="392.0" y2="111.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="52.0" y1="83.0" x2="392.0" y2="83.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="52.0" y1="55.0" x2="392.0" y2="55.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="52.0" y1="335.0" x2="418.0" y2="335.0" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="52.0" y1="335.0" x2="52.0" y2="29.0" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="418.0,335.0 407.0,330.0 407.0,340.0" fill="#1F2937" stroke="#1F2937" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="52.0,29.0 47.0,40.0 57.0,40.0" fill="#1F2937" stroke="#1F2937" stroke-width="1" stroke-linejoin="round"/>
+<text x="42.0" y="350.1" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle">0</text>
+<text x="137.0" y="350.1" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle">0,5</text>
+<text x="222.0" y="350.1" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle">1</text>
+<text x="307.0" y="350.1" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle">1,5</text>
+<text x="392.0" y="350.1" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle">2</text>
+<text x="44.0" y="307.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">2</text>
+<text x="44.0" y="279.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">4</text>
+<text x="44.0" y="251.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">6</text>
+<text x="44.0" y="223.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">8</text>
+<text x="44.0" y="195.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">10</text>
+<text x="44.0" y="167.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">12</text>
+<text x="44.0" y="139.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">14</text>
+<text x="44.0" y="111.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">16</text>
+<text x="44.0" y="83.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">18</text>
+<text x="44.0" y="55.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">20</text>
+<text x="420.0" y="318.2" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end"><tspan font-style="italic">t</tspan>, год</text>
+<text x="62.0" y="33.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="start"><tspan font-style="italic">s</tspan>, км</text>
+<polyline points="52.0,335.0 392.0,223.0" fill="none" stroke="#2563EB" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="52.0,55.0 264.5,335.0" fill="none" stroke="#C2410C" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="222.0" cy="279.0" r="5" fill="#1F2937"/>
+<rect x="294.5" y="275.6" width="72.7" height="23.5" fill="#FFFFFF" opacity="0.9"/>
+<text x="298.5" y="287.4" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#2563EB" text-anchor="start">пішохід</text>
+<rect x="104.1" y="93.6" width="118.9" height="23.5" fill="#FFFFFF" opacity="0.9"/>
+<text x="108.1" y="105.4" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#C2410C" text-anchor="start">велосипедист</text>
+</svg>

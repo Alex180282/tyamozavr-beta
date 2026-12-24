@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 212" role="img"><rect width="400" height="212" fill="#FFFFFF"/>
+<line x1="364.0" y1="80.6" x2="103.3" y2="88.4" stroke="#1F2937" stroke-width="1.7" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="36.0" y1="177.8" x2="296.7" y2="170.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="296.7" y1="170.0" x2="364.0" y2="80.6" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="36.0" y1="177.8" x2="103.3" y2="88.4" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="296.7" y1="170.0" x2="200.0" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="36.0" y1="177.8" x2="200.0" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="364.0" y1="80.6" x2="200.0" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="103.3" y1="88.4" x2="200.0" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="200.0" y1="34.0" x2="200.0" y2="129.2" stroke="#1F2937" stroke-width="1.7" stroke-dasharray="6 5" stroke-linecap="round"/>
+<circle cx="200.0" cy="129.2" r="4.2" fill="#1F2937"/>
+<text x="198.2" y="25.6" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">S</text>
+<text x="21.7" y="191.7" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">A</text>
+<text x="304.3" y="191.2" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">B</text>
+<text x="378.6" y="82.1" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">C</text>
+<text x="92.2" y="82.1" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">D</text>
+<text x="200.0" y="149.8" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">O</text>
+<text x="166.7" y="191.8" font-family="Arial, Helvetica, sans-serif" font-size="17.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">8</text>
+<text x="210.1" y="107.7" font-family="Arial, Helvetica, sans-serif" font-size="17.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">3</text>
+</svg>

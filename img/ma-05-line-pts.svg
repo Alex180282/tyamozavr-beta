@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 130" role="img"><rect width="700" height="130" fill="#FFFFFF"/>
+<line x1="20.0" y1="70.0" x2="682.0" y2="70.0" stroke="#1F2937" stroke-width="2.869720215917757" stroke-linecap="round"/>
+<polygon points="692.0,70.0 673.5,61.8 673.5,78.2" fill="#1F2937" stroke="#1F2937" stroke-width="1" stroke-linejoin="round"/>
+<line x1="48.0" y1="59.7" x2="48.0" y2="80.3" stroke="#1F2937" stroke-width="2.869720215917757" stroke-linecap="round"/>
+<text x="48.0" y="99.6" font-family="Arial, Helvetica, sans-serif" font-size="25.7" fill="#1F2937" text-anchor="middle">0</text>
+<line x1="108.0" y1="59.7" x2="108.0" y2="80.3" stroke="#1F2937" stroke-width="2.869720215917757" stroke-linecap="round"/>
+<text x="108.0" y="99.6" font-family="Arial, Helvetica, sans-serif" font-size="25.7" fill="#1F2937" text-anchor="middle">1</text>
+<line x1="168.0" y1="59.7" x2="168.0" y2="80.3" stroke="#1F2937" stroke-width="2.869720215917757" stroke-linecap="round"/>
+<text x="168.0" y="99.6" font-family="Arial, Helvetica, sans-serif" font-size="25.7" fill="#1F2937" text-anchor="middle">2</text>
+<line x1="228.0" y1="59.7" x2="228.0" y2="80.3" stroke="#1F2937" stroke-width="2.869720215917757" stroke-linecap="round"/>
+<text x="228.0" y="99.6" font-family="Arial, Helvetica, sans-serif" font-size="25.7" fill="#1F2937" text-anchor="middle">3</text>
+<line x1="288.0" y1="59.7" x2="288.0" y2="80.3" stroke="#1F2937" stroke-width="2.869720215917757" stroke-linecap="round"/>
+<text x="288.0" y="99.6" font-family="Arial, Helvetica, sans-serif" font-size="25.7" fill="#1F2937" text-anchor="middle">4</text>
+<line x1="348.0" y1="59.7" x2="348.0" y2="80.3" stroke="#1F2937" stroke-width="2.869720215917757" stroke-linecap="round"/>
+<text x="348.0" y="99.6" font-family="Arial, Helvetica, sans-serif" font-size="25.7" fill="#1F2937" text-anchor="middle">5</text>
+<line x1="408.0" y1="59.7" x2="408.0" y2="80.3" stroke="#1F2937" stroke-width="2.869720215917757" stroke-linecap="round"/>
+<text x="408.0" y="99.6" font-family="Arial, Helvetica, sans-serif" font-size="25.7" fill="#1F2937" text-anchor="middle">6</text>
+<line x1="468.0" y1="59.7" x2="468.0" y2="80.3" stroke="#1F2937" stroke-width="2.869720215917757" stroke-linecap="round"/>
+<text x="468.0" y="99.6" font-family="Arial, Helvetica, sans-serif" font-size="25.7" fill="#1F2937" text-anchor="middle">7</text>
+<line x1="528.0" y1="59.7" x2="528.0" y2="80.3" stroke="#1F2937" stroke-width="2.869720215917757" stroke-linecap="round"/>
+<text x="528.0" y="99.6" font-family="Arial, Helvetica, sans-serif" font-size="25.7" fill="#1F2937" text-anchor="middle">8</text>
+<line x1="588.0" y1="59.7" x2="588.0" y2="80.3" stroke="#1F2937" stroke-width="2.869720215917757" stroke-linecap="round"/>
+<text x="588.0" y="99.6" font-family="Arial, Helvetica, sans-serif" font-size="25.7" fill="#1F2937" text-anchor="middle">9</text>
+<line x1="648.0" y1="59.7" x2="648.0" y2="80.3" stroke="#1F2937" stroke-width="2.869720215917757" stroke-linecap="round"/>
+<text x="648.0" y="99.6" font-family="Arial, Helvetica, sans-serif" font-size="25.7" fill="#1F2937" text-anchor="middle">10</text>
+<circle cx="208.1" cy="70.0" r="7.411764705882352" fill="#C2410C"/>
+<text x="208.1" y="39.5" font-family="Arial, Helvetica, sans-serif" font-size="28.8" fill="#C2410C" text-anchor="middle" font-style="italic">K</text>
+<circle cx="309.5" cy="70.0" r="7.411764705882352" fill="#C2410C"/>
+<text x="309.5" y="39.5" font-family="Arial, Helvetica, sans-serif" font-size="28.8" fill="#C2410C" text-anchor="middle" font-style="italic">L</text>
+<circle cx="342.0" cy="70.0" r="7.411764705882352" fill="#C2410C"/>
+<text x="342.0" y="39.5" font-family="Arial, Helvetica, sans-serif" font-size="28.8" fill="#C2410C" text-anchor="middle" font-style="italic">M</text>
+<circle cx="384.0" cy="70.0" r="7.411764705882352" fill="#C2410C"/>
+<text x="384.0" y="39.5" font-family="Arial, Helvetica, sans-serif" font-size="28.8" fill="#C2410C" text-anchor="middle" font-style="italic">N</text>
+<circle cx="618.0" cy="70.0" r="7.411764705882352" fill="#C2410C"/>
+<text x="618.0" y="39.5" font-family="Arial, Helvetica, sans-serif" font-size="28.8" fill="#C2410C" text-anchor="middle" font-style="italic">P</text>
+</svg>

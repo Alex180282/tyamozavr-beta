@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 240" role="img"><rect width="460" height="240" fill="#FFFFFF"/>
+<path d="M62.0,166.0 Q115.1,63.5 230.0,52.0" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M62.0,166.0 Q146.0,109.0 230.0,52.0" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M62.0,166.0 Q176.9,154.5 230.0,52.0" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M230.0,52.0 Q330.8,84.2 398.0,166.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M230.0,52.0 Q297.2,133.8 398.0,166.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M62.0,166.0 Q230.0,206.0 398.0,166.0" fill="none" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M62.0,166.0 Q230.0,261.0 398.0,166.0" fill="none" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="62.0" cy="166.0" r="6" fill="#1F2937"/>
+<circle cx="230.0" cy="52.0" r="6" fill="#1F2937"/>
+<circle cx="398.0" cy="166.0" r="6" fill="#1F2937"/>
+<text x="38.0" y="166.0" font-family="Arial, Helvetica, sans-serif" font-size="21.6" fill="#1F2937" text-anchor="middle" font-style="italic">A</text>
+<text x="230.0" y="26.0" font-family="Arial, Helvetica, sans-serif" font-size="21.6" fill="#1F2937" text-anchor="middle" font-style="italic">B</text>
+<text x="422.0" y="166.0" font-family="Arial, Helvetica, sans-serif" font-size="21.6" fill="#1F2937" text-anchor="middle" font-style="italic">C</text>
+</svg>

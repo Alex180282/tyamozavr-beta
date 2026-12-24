@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" role="img"><rect width="360" height="380" fill="#FFFFFF"/>
+<path d="M45.8,316.2 A126.2,37.8 0 0 0 298.2,316.2" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M45.8,316.2 A126.2,37.8 0 0 1 298.2,316.2" fill="none" stroke="#1F2937" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M45.8,63.8 A126.2,37.8 0 0 0 298.2,63.8" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M45.8,63.8 A126.2,37.8 0 0 1 298.2,63.8" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="45.8" y1="316.2" x2="45.8" y2="63.8" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="298.2" y1="316.2" x2="298.2" y2="63.8" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="172.0" cy="190.0" r="126.2" fill="none" stroke="#C2410C" stroke-width="2.5"/>
+<path d="M45.8,190.0 A126.2,37.8 0 0 0 298.2,190.0" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M45.8,190.0 A126.2,37.8 0 0 1 298.2,190.0" fill="none" stroke="#C2410C" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<line x1="172.0" y1="190.0" x2="298.2" y2="190.0" stroke="#C2410C" stroke-width="1.9" stroke-dasharray="6 5" stroke-linecap="round"/>
+<circle cx="172.0" cy="190.0" r="4.0" fill="#C2410C"/>
+<text x="241.4" y="186.8" font-family="Arial, Helvetica, sans-serif" font-size="14.8" fill="#C2410C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">R</text>
+<text x="162.6" y="201.3" font-family="Arial, Helvetica, sans-serif" font-size="16.4" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">O</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380" role="img"><rect width="400" height="380" fill="#FFFFFF"/>
+<line x1="27.0" y1="190.0" x2="373.0" y2="190.0" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="200.0" y1="363.0" x2="200.0" y2="17.0" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="373.0,190.0 363.0,195.0 363.0,185.0" fill="#1F2937" stroke="#1F2937" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="200.0,17.0 205.0,27.0 195.0,27.0" fill="#1F2937" stroke="#1F2937" stroke-width="1" stroke-linejoin="round"/>
+<text x="367.0" y="208.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1F2937" text-anchor="middle" font-style="italic">x</text>
+<text x="216.0" y="23.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1F2937" text-anchor="middle" font-style="italic">y</text>
+<circle cx="200.0" cy="190.0" r="135.0" fill="none" stroke="#1F2937" stroke-width="2.5"/>
+<text x="213.0" y="176.0" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">O</text>
+<text x="345.0" y="205.0" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">1</text>
+<text x="50.0" y="205.0" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">−1</text>
+<text x="188.0" y="43.0" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">1</text>
+<text x="184.0" y="338.0" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">−1</text>
+<line x1="200.0" y1="190.0" x2="104.5" y2="94.5" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+<circle cx="104.5" cy="94.5" r="5" fill="#1F2937"/>
+<text x="90.5" y="82.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">M</text>
+<line x1="200.0" y1="190.0" x2="83.1" y2="257.5" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+<circle cx="83.1" cy="257.5" r="5" fill="#1F2937"/>
+<text x="65.1" y="267.5" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">N</text>
+<line x1="200.0" y1="190.0" x2="267.5" y2="306.9" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+<circle cx="267.5" cy="306.9" r="5" fill="#1F2937"/>
+<text x="279.5" y="320.9" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">K</text>
+<path d="M156.0,190.0 A44,44 0 0 1 168.9,158.9" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="140.9" y="165.5" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">45°</text>
+<path d="M149.8,219.0 A58,58 0 0 1 142.0,190.0" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="123.5" y="213.4" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">30°</text>
+<path d="M240.0,190.0 A40,40 0 0 1 220.0,224.6" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="253.7" y="221.0" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">60°</text>
+</svg>

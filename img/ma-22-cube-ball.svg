@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 362" role="img"><rect width="360" height="362" fill="#FFFFFF"/>
+<line x1="26.0" y1="322.3" x2="100.7" y2="259.3" stroke="#1F2937" stroke-width="1.9" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="26.0" y1="322.3" x2="26.0" y2="89.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="26.0" y1="322.3" x2="259.3" y2="322.3" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="100.7" y1="259.3" x2="100.7" y2="26.0" stroke="#1F2937" stroke-width="1.9" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="100.7" y1="259.3" x2="334.0" y2="259.3" stroke="#1F2937" stroke-width="1.9" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="26.0" y1="89.0" x2="100.7" y2="26.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="26.0" y1="89.0" x2="259.3" y2="89.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="100.7" y1="26.0" x2="334.0" y2="26.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="259.3" y1="322.3" x2="334.0" y2="259.3" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="259.3" y1="322.3" x2="259.3" y2="89.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="334.0" y1="259.3" x2="334.0" y2="26.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="259.3" y1="89.0" x2="334.0" y2="26.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="180.0" cy="174.2" r="116.7" fill="none" stroke="#C2410C" stroke-width="2.5"/>
+<path d="M63.3,174.2 A116.7,35.0 0 0 0 296.7,174.2" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M63.3,174.2 A116.7,35.0 0 0 1 296.7,174.2" fill="none" stroke="#C2410C" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<circle cx="180.0" cy="174.2" r="4.0" fill="#C2410C"/>
+<text x="142.7" y="338.1" font-family="Arial, Helvetica, sans-serif" font-size="14.8" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">4</text>
+</svg>

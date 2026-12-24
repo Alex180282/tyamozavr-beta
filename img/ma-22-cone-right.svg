@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 257" role="img"><rect width="380" height="257" fill="#FFFFFF"/>
+<polygon points="190.0,34.0 40.0,184.0 340.0,184.0" fill="#FCE5D6" stroke="none"/>
+<path d="M40.0,184.0 A150.0,45.0 0 0 0 340.0,184.0" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M64.8,159.2 A150.0,45.0 0 0 1 315.2,159.2" fill="none" stroke="#1F2937" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<line x1="190.0" y1="34.0" x2="40.0" y2="184.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="190.0" y1="34.0" x2="340.0" y2="184.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="190.0" y1="34.0" x2="190.0" y2="184.0" stroke="#1F2937" stroke-width="1.9" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="40.0" y1="184.0" x2="340.0" y2="184.0" stroke="#1F2937" stroke-width="1.9" stroke-dasharray="6 5" stroke-linecap="round"/>
+<circle cx="190.0" cy="184.0" r="4.0" fill="#1F2937"/>
+<polyline points="178.7,45.3 190.0,56.6 201.3,45.3" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="198.8" y="129.6" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">5</text>
+<text x="190.0" y="29.8" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">S</text>
+<text x="28.3" y="192.3" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">A</text>
+<text x="351.7" y="192.3" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">B</text>
+<text x="189.1" y="200.0" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">O</text>
+</svg>

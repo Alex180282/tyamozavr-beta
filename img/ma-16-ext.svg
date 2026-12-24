@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 223" role="img"><rect width="420" height="223" fill="#FFFFFF"/>
+<polygon points="44.0,182.7 247.8,40.0 273.0,182.7" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="273.0" y1="182.7" x2="376.0" y2="182.7" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M76.8,159.8 A40.0,40.0 0 0 1 84.0,182.7" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="110.5" y="168.1" font-family="Arial, Helvetica, sans-serif" font-size="17.9" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">35°</text>
+<path d="M252.3,65.6 A26.0,26.0 0 0 1 226.5,54.9" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="231.4" y="86.1" font-family="Arial, Helvetica, sans-serif" font-size="17.9" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">65°</text>
+<path d="M269.1,161.0 A22.0,22.0 0 0 1 295.0,182.7" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="28.2" y="194.7" font-family="Arial, Helvetica, sans-serif" font-size="19.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">A</text>
+<text x="257.4" y="31.4" font-family="Arial, Helvetica, sans-serif" font-size="19.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">B</text>
+<text x="286.0" y="202.2" font-family="Arial, Helvetica, sans-serif" font-size="19.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">C</text>
+<text x="376.0" y="205.1" font-family="Arial, Helvetica, sans-serif" font-size="19.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">D</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 598" role="img"><rect width="440" height="598" fill="#FFFFFF"/>
+<path d="M118.0,112.0 L118.0,36.0 A76,76 0 0 1 194.0,112.0 Z" fill="#9DC8F7" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M118.0,112.0 L194.0,112.0 A76,76 0 0 1 42.0,112.0 Z" fill="#F9B48A" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M118.0,112.0 L42.0,112.0 A76,76 0 0 1 94.5,39.7 Z" fill="#7ED9C4" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M118.0,112.0 L94.5,39.7 A76,76 0 0 1 118.0,36.0 Z" fill="#F6D27A" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="118.0" cy="112.0" r="76.0" fill="none" stroke="#1F2937" stroke-width="1.2"/>
+<text x="150.2" y="80.8" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">1</text>
+<text x="118.0" y="158.6" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">2</text>
+<text x="81.1" y="86.2" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">3</text>
+<text x="104.1" y="25.5" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">4</text>
+<text x="30.6" y="46.4" font-family="Arial, Helvetica, sans-serif" font-size="20.7" fill="#1F2937" text-anchor="middle" font-weight="700">А</text>
+<path d="M330.0,112.0 L330.0,36.0 A76,76 0 0 1 406.0,112.0 Z" fill="#9DC8F7" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M330.0,112.0 L406.0,112.0 A76,76 0 0 1 330.0,188.0 Z" fill="#F9B48A" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M330.0,112.0 L330.0,188.0 A76,76 0 0 1 254.0,112.0 Z" fill="#7ED9C4" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M330.0,112.0 L254.0,112.0 A76,76 0 0 1 330.0,36.0 Z" fill="#F6D27A" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="330.0" cy="112.0" r="76.0" fill="none" stroke="#1F2937" stroke-width="1.2"/>
+<text x="362.2" y="80.8" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">1</text>
+<text x="362.2" y="145.2" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">2</text>
+<text x="297.8" y="145.2" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">3</text>
+<text x="297.8" y="80.8" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">4</text>
+<text x="242.6" y="46.4" font-family="Arial, Helvetica, sans-serif" font-size="20.7" fill="#1F2937" text-anchor="middle" font-weight="700">Б</text>
+<path d="M118.0,306.0 L118.0,230.0 A76,76 0 0 1 162.7,367.5 Z" fill="#9DC8F7" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M118.0,306.0 L162.7,367.5 A76,76 0 0 1 45.7,329.5 Z" fill="#F9B48A" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M118.0,306.0 L45.7,329.5 A76,76 0 0 1 73.3,244.5 Z" fill="#7ED9C4" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M118.0,306.0 L73.3,244.5 A76,76 0 0 1 118.0,230.0 Z" fill="#F6D27A" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="118.0" cy="306.0" r="76.0" fill="none" stroke="#1F2937" stroke-width="1.2"/>
+<text x="161.4" y="292.9" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">1</text>
+<text x="103.9" y="350.4" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">2</text>
+<text x="74.6" y="292.9" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">3</text>
+<text x="90.6" y="222.7" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">4</text>
+<text x="30.6" y="240.3" font-family="Arial, Helvetica, sans-serif" font-size="20.7" fill="#1F2937" text-anchor="middle" font-weight="700">В</text>
+<path d="M330.0,306.0 L330.0,230.0 A76,76 0 0 1 330.0,382.0 Z" fill="#9DC8F7" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M330.0,306.0 L330.0,382.0 A76,76 0 0 1 254.0,306.0 Z" fill="#F9B48A" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M330.0,306.0 L254.0,306.0 A76,76 0 0 1 257.7,282.5 Z" fill="#7ED9C4" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M330.0,306.0 L257.7,282.5 A76,76 0 0 1 330.0,230.0 Z" fill="#F6D27A" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="330.0" cy="306.0" r="76.0" fill="none" stroke="#1F2937" stroke-width="1.2"/>
+<text x="375.6" y="307.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">1</text>
+<text x="297.8" y="339.2" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">2</text>
+<text x="242.5" y="293.1" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">3</text>
+<text x="303.2" y="270.1" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">4</text>
+<text x="242.6" y="240.3" font-family="Arial, Helvetica, sans-serif" font-size="20.7" fill="#1F2937" text-anchor="middle" font-weight="700">Г</text>
+<path d="M118.0,500.0 L118.0,424.0 A76,76 0 0 1 118.0,576.0 Z" fill="#9DC8F7" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M118.0,500.0 L118.0,576.0 A76,76 0 0 1 42.0,500.0 Z" fill="#F9B48A" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M118.0,500.0 L42.0,500.0 A76,76 0 0 1 94.5,427.7 Z" fill="#7ED9C4" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M118.0,500.0 L94.5,427.7 A76,76 0 0 1 118.0,424.0 Z" fill="#F6D27A" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="118.0" cy="500.0" r="76.0" fill="none" stroke="#1F2937" stroke-width="1.2"/>
+<text x="163.6" y="501.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">1</text>
+<text x="85.8" y="533.2" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">2</text>
+<text x="81.1" y="474.2" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">3</text>
+<text x="104.1" y="413.5" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">4</text>
+<text x="30.6" y="434.4" font-family="Arial, Helvetica, sans-serif" font-size="20.7" fill="#1F2937" text-anchor="middle" font-weight="700">Д</text>
+<rect x="236.0" y="450.4" width="18.5" height="18.5" fill="#9DC8F7" stroke="#1F2937" stroke-width="0"/>
+<text x="245.2" y="460.7" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">1</text>
+<text x="261.2" y="460.7" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="start">– футбол</text>
+<rect x="236.0" y="477.3" width="18.5" height="18.5" fill="#F9B48A" stroke="#1F2937" stroke-width="0"/>
+<text x="245.2" y="487.6" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">2</text>
+<text x="261.2" y="487.6" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="start">– баскетбол</text>
+<rect x="236.0" y="504.2" width="18.5" height="18.5" fill="#7ED9C4" stroke="#1F2937" stroke-width="0"/>
+<text x="245.2" y="514.4" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">3</text>
+<text x="261.2" y="514.4" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="start">– плавання</text>
+<rect x="236.0" y="531.1" width="18.5" height="18.5" fill="#F6D27A" stroke="#1F2937" stroke-width="0"/>
+<text x="245.2" y="541.3" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">4</text>
+<text x="261.2" y="541.3" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="start">– теніс</text>
+</svg>

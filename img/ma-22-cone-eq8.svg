@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 360" role="img"><rect width="380" height="360" fill="#FFFFFF"/>
+<polygon points="190.0,34.0 43.4,288.0 336.6,288.0" fill="#FCE5D6" stroke="none"/>
+<path d="M43.4,288.0 A146.6,44.0 0 0 0 336.6,288.0" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M51.9,273.2 A146.6,44.0 0 0 1 328.1,273.2" fill="none" stroke="#1F2937" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<line x1="190.0" y1="34.0" x2="43.4" y2="288.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="190.0" y1="34.0" x2="336.6" y2="288.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="43.4" y1="288.0" x2="336.6" y2="288.0" stroke="#1F2937" stroke-width="1.9" stroke-dasharray="6 5" stroke-linecap="round"/>
+<text x="266.4" y="147.9" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">8</text>
+<text x="190.0" y="29.8" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">S</text>
+<text x="31.6" y="296.3" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">A</text>
+<text x="348.4" y="296.3" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">B</text>
+</svg>

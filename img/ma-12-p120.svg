@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380" role="img"><rect width="400" height="380" fill="#FFFFFF"/>
+<line x1="27.0" y1="190.0" x2="373.0" y2="190.0" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="200.0" y1="363.0" x2="200.0" y2="17.0" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="373.0,190.0 363.0,195.0 363.0,185.0" fill="#1F2937" stroke="#1F2937" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="200.0,17.0 205.0,27.0 195.0,27.0" fill="#1F2937" stroke="#1F2937" stroke-width="1" stroke-linejoin="round"/>
+<text x="367.0" y="208.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1F2937" text-anchor="middle" font-style="italic">x</text>
+<text x="216.0" y="23.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1F2937" text-anchor="middle" font-style="italic">y</text>
+<circle cx="200.0" cy="190.0" r="135.0" fill="none" stroke="#1F2937" stroke-width="2.5"/>
+<text x="187.0" y="205.0" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">O</text>
+<text x="345.0" y="205.0" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">1</text>
+<text x="50.0" y="205.0" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">−1</text>
+<text x="188.0" y="43.0" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">1</text>
+<text x="184.0" y="338.0" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">−1</text>
+<line x1="200.0" y1="190.0" x2="132.5" y2="73.1" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M238.0,190.0 A38,38 0 0 0 181.0,157.1" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="181.0,157.1 186.5,148.7 191.0,156.5" fill="#1F2937" stroke="#1F2937" stroke-width="1" stroke-linejoin="round"/>
+<text x="229.0" y="139.8" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">120°</text>
+<circle cx="335.0" cy="190.0" r="5" fill="#1F2937"/>
+<circle cx="132.5" cy="73.1" r="5" fill="#1F2937"/>
+<text x="357.0" y="174.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">P₀</text>
+<text x="118.5" y="59.1" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">P</text>
+</svg>

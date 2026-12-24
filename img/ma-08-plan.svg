@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" role="img"><rect width="440" height="300" fill="#FFFFFF"/>
+<rect x="70.0" y="50.0" width="240.0" height="200.0" fill="#FEF3C7" stroke="#1F2937" stroke-width="4"/>
+<line x1="220.0" y1="250.0" x2="275.0" y2="250.0" stroke="#FEF3C7" stroke-width="6" stroke-linecap="round"/>
+<path d="M220,195 A55,55 0 0 1 275,250" fill="none" stroke="#1F2937" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<line x1="220.0" y1="250.0" x2="220.0" y2="195.0" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="70.0" y1="272.0" x2="310.0" y2="272.0" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="70.0" y1="265.0" x2="70.0" y2="279.0" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="310.0" y1="265.0" x2="310.0" y2="279.0" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round"/>
+<text x="190.0" y="288.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle">3 см</text>
+<line x1="332.0" y1="50.0" x2="332.0" y2="250.0" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="325.0" y1="50.0" x2="339.0" y2="50.0" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="325.0" y1="250.0" x2="339.0" y2="250.0" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round"/>
+<text x="344.0" y="150.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="start">2,5 см</text>
+<text x="190.0" y="24.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle" font-weight="700">Масштаб 1 : 200</text>
+</svg>

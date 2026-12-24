@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 275" role="img"><rect width="400" height="275" fill="#FFFFFF"/>
+<line x1="364.0" y1="155.2" x2="121.7" y2="155.2" stroke="#1F2937" stroke-width="1.7" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="36.0" y1="240.8" x2="121.7" y2="155.2" stroke="#1F2937" stroke-width="1.7" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="121.7" y1="155.2" x2="121.7" y2="34.0" stroke="#1F2937" stroke-width="1.7" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="36.0" y1="240.8" x2="278.3" y2="240.8" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="278.3" y1="240.8" x2="364.0" y2="155.2" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="36.0" y1="119.7" x2="278.3" y2="119.7" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="278.3" y1="119.7" x2="364.0" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="364.0" y1="34.0" x2="121.7" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="36.0" y1="119.7" x2="121.7" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="278.3" y1="240.8" x2="278.3" y2="119.7" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="36.0" y1="240.8" x2="36.0" y2="119.7" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="364.0" y1="155.2" x2="364.0" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<text x="157.2" y="258.6" font-family="Arial, Helvetica, sans-serif" font-size="17.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">4</text>
+<text x="330.9" y="213.8" font-family="Arial, Helvetica, sans-serif" font-size="17.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">4</text>
+<text x="25.9" y="186.3" font-family="Arial, Helvetica, sans-serif" font-size="17.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">2</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380" role="img"><rect width="400" height="380" fill="#FFFFFF"/>
+<line x1="338.6" y1="346.0" x2="271.8" y2="286.5" stroke="#1F2937" stroke-width="1.7" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="271.8" y1="286.5" x2="61.4" y2="286.5" stroke="#1F2937" stroke-width="1.7" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="271.8" y1="286.5" x2="271.8" y2="34.0" stroke="#1F2937" stroke-width="1.7" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="128.2" y1="346.0" x2="338.6" y2="346.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="128.2" y1="346.0" x2="61.4" y2="286.5" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="128.2" y1="93.5" x2="338.6" y2="93.5" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="338.6" y1="93.5" x2="271.8" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="271.8" y1="34.0" x2="61.4" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="128.2" y1="93.5" x2="61.4" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="338.6" y1="346.0" x2="338.6" y2="93.5" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="128.2" y1="346.0" x2="128.2" y2="93.5" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="61.4" y1="286.5" x2="61.4" y2="34.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="271.8" y1="34.0" x2="212.3" y2="93.5" stroke="#1F2937" stroke-width="2.3" stroke-linecap="round"/>
+<polyline points="216.9,88.9 229.9,88.9 225.3,93.5" fill="none" stroke="#1F2937" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="122.4" y="367.6" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">A</text>
+<text x="350.5" y="364.4" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">B</text>
+<text x="266.1" y="308.1" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">C</text>
+<text x="46.9" y="299.5" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">D</text>
+<text x="139.4" y="84.4" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">A₁</text>
+<text x="356.5" y="91.9" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">B₁</text>
+<text x="278.1" y="23.9" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">C₁</text>
+<text x="47.5" y="26.5" font-family="Arial, Helvetica, sans-serif" font-size="18.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">D₁</text>
+<text x="233.4" y="363.8" font-family="Arial, Helvetica, sans-serif" font-size="17.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">5</text>
+<text x="228.2" y="64.3" font-family="Arial, Helvetica, sans-serif" font-size="17.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">4</text>
+<text x="348.7" y="225.8" font-family="Arial, Helvetica, sans-serif" font-size="17.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">6</text>
+</svg>
