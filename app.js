@@ -14,7 +14,7 @@ function capHtml(im) {
 }
 function srcBlock(t) {
   let h = '';
-  if (t.image) h += `<figure class="src-img" data-act="zoom" role="button" tabindex="0" aria-label="Збільшити зображення"><img src="${esc(t.image.src)}?v=${CAT.version}" alt="${esc(t.image.alt || t.image.caption || 'Ілюстрація до завдання')}" loading="lazy">${t.image.caption ? `<figcaption>${capHtml(t.image)}</figcaption>` : ''}</figure>`;
+  if (t.image) h += `<figure class="src-img" data-act="zoom" role="button" tabindex="0" aria-label="Збільшити зображення"><img src="${esc(t.image.src)}${/^data:/.test(t.image.src) ? '' : '?v=' + CAT.version}" alt="${esc(t.image.alt || t.image.caption || 'Ілюстрація до завдання')}" loading="lazy">${t.image.caption ? `<figcaption>${capHtml(t.image)}</figcaption>` : ''}</figure>`;
   if (t.source_text) h += `<blockquote class="src">${esc(t.source_text)}${t.source_ref ? `<cite>${esc(t.source_ref)}</cite>` : ''}</blockquote>`;
   return h;
 }
