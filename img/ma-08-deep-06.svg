@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" role="img"><rect width="440" height="250" fill="#FFFFFF"/>
+<text x="25.0" y="36.0" font-family="Arial, Helvetica, sans-serif" font-size="17.5" fill="#1F2937" text-anchor="start">початок: локомотив в’їжджає</text>
+<line x1="17.0" y1="93.0" x2="425.0" y2="93.0" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="115.0" y="52.0" width="210.0" height="41.0" fill="#E5E7EB" stroke="#1F2937" stroke-width="1.8"/>
+<rect x="25.0" y="68.0" width="90.0" height="22.0" fill="#DBEAFE" stroke="#C2410C" stroke-width="2.2"/>
+<text x="220.0" y="79.1" font-family="Arial, Helvetica, sans-serif" font-size="17.5" fill="#1F2937" text-anchor="middle">тунель 700 м</text>
+<text x="70.0" y="85.1" font-family="Arial, Helvetica, sans-serif" font-size="17.5" fill="#C2410C" text-anchor="middle">300 м</text>
+<circle cx="115.0" cy="79.0" r="5" fill="#C2410C"/>
+<text x="25.0" y="136.0" font-family="Arial, Helvetica, sans-serif" font-size="17.5" fill="#1F2937" text-anchor="start">кінець: останній вагон виїхав</text>
+<line x1="17.0" y1="193.0" x2="425.0" y2="193.0" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="115.0" y="152.0" width="210.0" height="41.0" fill="#E5E7EB" stroke="#1F2937" stroke-width="1.8"/>
+<rect x="325.0" y="168.0" width="90.0" height="22.0" fill="#DBEAFE" stroke="#C2410C" stroke-width="2.2"/>
+<text x="220.0" y="179.1" font-family="Arial, Helvetica, sans-serif" font-size="17.5" fill="#1F2937" text-anchor="middle">тунель 700 м</text>
+<text x="370.0" y="185.1" font-family="Arial, Helvetica, sans-serif" font-size="17.5" fill="#C2410C" text-anchor="middle">300 м</text>
+<circle cx="415.0" cy="179.0" r="5" fill="#C2410C"/>
+<line x1="115.0" y1="212.0" x2="415.0" y2="212.0" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<polygon points="115.0,212.0 124.0,207.0 124.0,217.0" fill="#C2410C" stroke="#C2410C" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="415.0,212.0 406.0,207.0 406.0,217.0" fill="#C2410C" stroke="#C2410C" stroke-width="1" stroke-linejoin="round"/>
+<text x="265.0" y="238.0" font-family="Arial, Helvetica, sans-serif" font-size="17.5" fill="#C2410C" text-anchor="middle" font-weight="700">локомотив проїхав 1000 м</text>
+</svg>

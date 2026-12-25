@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 150" role="img"><rect width="460" height="150" fill="#FFFFFF"/>
+<rect x="30.0" y="50.0" width="80.0" height="44.0" fill="#FDBA74" stroke="#1F2937" stroke-width="2"/>
+<text x="70.0" y="78.6" font-family="Arial, Helvetica, sans-serif" font-size="18.9" fill="#1F2937" text-anchor="middle">40</text>
+<text x="110.0" y="38.0" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#1F2937" text-anchor="middle">20 %</text>
+<rect x="110.0" y="50.0" width="80.0" height="44.0" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<text x="150.0" y="78.6" font-family="Arial, Helvetica, sans-serif" font-size="18.9" fill="#1F2937" text-anchor="middle">40</text>
+<text x="190.0" y="38.0" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#1F2937" text-anchor="middle">40 %</text>
+<rect x="190.0" y="50.0" width="80.0" height="44.0" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<text x="230.0" y="78.6" font-family="Arial, Helvetica, sans-serif" font-size="18.9" fill="#1F2937" text-anchor="middle">40</text>
+<text x="270.0" y="38.0" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#1F2937" text-anchor="middle">60 %</text>
+<rect x="270.0" y="50.0" width="80.0" height="44.0" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<text x="310.0" y="78.6" font-family="Arial, Helvetica, sans-serif" font-size="18.9" fill="#1F2937" text-anchor="middle">40</text>
+<text x="350.0" y="38.0" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#1F2937" text-anchor="middle">80 %</text>
+<rect x="350.0" y="50.0" width="80.0" height="44.0" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<text x="390.0" y="78.6" font-family="Arial, Helvetica, sans-serif" font-size="18.9" fill="#1F2937" text-anchor="middle">40</text>
+<text x="430.0" y="38.0" font-family="Arial, Helvetica, sans-serif" font-size="16.9" fill="#1F2937" text-anchor="middle">100 %</text>
+<text x="230.0" y="130.0" font-family="Arial, Helvetica, sans-serif" font-size="18.9" fill="#1F2937" text-anchor="middle">x – увесь прямокутник</text>
+</svg>

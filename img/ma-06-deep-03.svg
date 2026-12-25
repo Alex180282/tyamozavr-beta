@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 350" role="img"><rect width="420" height="350" fill="#FFFFFF"/>
+<rect x="95.0" y="45.0" width="140.0" height="100.0" fill="#FEF3C7" stroke="#1F2937" stroke-width="2"/>
+<rect x="95.0" y="145.0" width="240.0" height="140.0" fill="#DBEAFE" stroke="#1F2937" stroke-width="2"/>
+<polyline points="235.0,45.0 335.0,45.0 335.0,145.0" fill="none" stroke="#1F2937" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="165.0" y="102.3" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#1F2937" text-anchor="middle" font-weight="700">b(a − b)</text>
+<text x="215.0" y="222.3" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#1F2937" text-anchor="middle" font-weight="700">a(a − b)</text>
+<text x="165.0" y="31.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle" font-style="italic">a − b</text>
+<text x="285.0" y="31.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle" font-style="italic">b</text>
+<text x="75.0" y="102.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle" font-style="italic">b</text>
+<text x="55.0" y="222.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle" font-style="italic">a − b</text>
+<text x="215.0" y="317.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle" font-style="italic">a</text>
+</svg>

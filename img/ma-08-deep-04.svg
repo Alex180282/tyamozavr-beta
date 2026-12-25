@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 215" role="img"><rect width="440" height="215" fill="#FFFFFF"/>
+<line x1="40.0" y1="70.0" x2="268.0" y2="70.0" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+<line x1="268.0" y1="70.0" x2="382.0" y2="70.0" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+<circle cx="40.0" cy="70.0" r="5" fill="#1F2937"/>
+<circle cx="382.0" cy="70.0" r="6" fill="#1F2937"/>
+<text x="40.0" y="36.0" font-family="Arial, Helvetica, sans-serif" font-size="17.5" fill="#2563EB" text-anchor="start" font-weight="700">пішохід, 4 км/год</text>
+<line x1="40.0" y1="160.0" x2="382.0" y2="160.0" stroke="#C2410C" stroke-width="4" stroke-linecap="round"/>
+<circle cx="40.0" cy="160.0" r="5" fill="#1F2937"/>
+<circle cx="382.0" cy="160.0" r="6" fill="#1F2937"/>
+<text x="40.0" y="126.0" font-family="Arial, Helvetica, sans-serif" font-size="17.5" fill="#C2410C" text-anchor="start" font-weight="700">велосипедист, 12 км/год</text>
+<circle cx="268.0" cy="70.0" r="6" fill="#2563EB"/>
+<text x="154.0" y="92.0" font-family="Arial, Helvetica, sans-serif" font-size="17.5" fill="#1F2937" text-anchor="middle">6 км за 1,5 год</text>
+<text x="325.0" y="92.0" font-family="Arial, Helvetica, sans-serif" font-size="17.5" fill="#1F2937" text-anchor="middle">ще 3 км</text>
+<text x="211.0" y="182.0" font-family="Arial, Helvetica, sans-serif" font-size="17.5" fill="#1F2937" text-anchor="middle">9 км за 0,75 год</text>
+<line x1="382.0" y1="60.0" x2="382.0" y2="170.0" stroke="#1F2937" stroke-width="1.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+<text x="40.0" y="207.0" font-family="Arial, Helvetica, sans-serif" font-size="17.5" fill="#1F2937" text-anchor="middle">село</text>
+<text x="396.0" y="207.0" font-family="Arial, Helvetica, sans-serif" font-size="17.5" fill="#1F2937" text-anchor="end">зустріч</text>
+</svg>

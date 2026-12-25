@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 175" role="img"><rect width="420" height="175" fill="#FFFFFF"/>
+<text x="60.0" y="108.0" font-family="Arial, Helvetica, sans-serif" font-size="29.6" fill="#1F2937" text-anchor="middle">0</text>
+<text x="120.0" y="108.0" font-family="Arial, Helvetica, sans-serif" font-size="29.6" fill="#1F2937" text-anchor="middle">0</text>
+<text x="180.0" y="108.0" font-family="Arial, Helvetica, sans-serif" font-size="29.6" fill="#1F2937" text-anchor="middle">0</text>
+<text x="240.0" y="108.0" font-family="Arial, Helvetica, sans-serif" font-size="29.6" fill="#1F2937" text-anchor="middle">0</text>
+<text x="300.0" y="108.0" font-family="Arial, Helvetica, sans-serif" font-size="29.6" fill="#1F2937" text-anchor="middle">4</text>
+<text x="360.0" y="108.0" font-family="Arial, Helvetica, sans-serif" font-size="29.6" fill="#1F2937" text-anchor="middle">7</text>
+<text x="90.0" y="112.0" font-family="Arial, Helvetica, sans-serif" font-size="29.6" fill="#1F2937" text-anchor="middle" font-weight="700">,</text>
+<text x="330.0" y="112.0" font-family="Arial, Helvetica, sans-serif" font-size="29.6" fill="#C2410C" text-anchor="middle" font-weight="700">,</text>
+<path d="M90.0,78.4 Q120.0,44.4 150.0,78.4" fill="none" stroke="#C2410C" stroke-width="2" stroke-linejoin="round"/>
+<text x="120.0" y="52.4" font-family="Arial, Helvetica, sans-serif" font-size="15.4" fill="#C2410C" text-anchor="middle">1</text>
+<path d="M150.0,78.4 Q180.0,44.4 210.0,78.4" fill="none" stroke="#C2410C" stroke-width="2" stroke-linejoin="round"/>
+<text x="180.0" y="52.4" font-family="Arial, Helvetica, sans-serif" font-size="15.4" fill="#C2410C" text-anchor="middle">2</text>
+<path d="M210.0,78.4 Q240.0,44.4 270.0,78.4" fill="none" stroke="#C2410C" stroke-width="2" stroke-linejoin="round"/>
+<text x="240.0" y="52.4" font-family="Arial, Helvetica, sans-serif" font-size="15.4" fill="#C2410C" text-anchor="middle">3</text>
+<path d="M270.0,78.4 Q300.0,44.4 330.0,78.4" fill="none" stroke="#C2410C" stroke-width="2" stroke-linejoin="round"/>
+<text x="300.0" y="52.4" font-family="Arial, Helvetica, sans-serif" font-size="15.4" fill="#C2410C" text-anchor="middle">4</text>
+<polygon points="330.0,81.4 321.0,73.4 329.0,66.4" fill="#C2410C" stroke="#C2410C" stroke-width="1" stroke-linejoin="round"/>
+<text x="210.0" y="155.0" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#C2410C" text-anchor="middle">кома пройшла 4 позиції праворуч</text>
+</svg>

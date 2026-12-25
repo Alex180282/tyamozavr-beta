@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 210" role="img"><rect width="460" height="210" fill="#FFFFFF"/>
+<rect x="14.0" y="50.0" width="172.0" height="78.0" fill="#FEF3C7" stroke="#C2410C" stroke-width="3"/>
+<rect x="24.0" y="60.0" width="72.0" height="58.0" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<text x="60.0" y="95.3" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1F2937" text-anchor="middle">Оля</text>
+<rect x="103.0" y="60.0" width="72.0" height="58.0" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<text x="139.0" y="95.3" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1F2937" text-anchor="middle">Петро</text>
+<rect x="212.0" y="60.0" width="72.0" height="58.0" fill="#DBEAFE" stroke="#1F2937" stroke-width="2"/>
+<text x="248.0" y="95.3" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1F2937" text-anchor="middle">учень</text>
+<rect x="294.0" y="60.0" width="72.0" height="58.0" fill="#DBEAFE" stroke="#1F2937" stroke-width="2"/>
+<text x="330.0" y="95.3" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1F2937" text-anchor="middle">учень</text>
+<rect x="376.0" y="60.0" width="72.0" height="58.0" fill="#DBEAFE" stroke="#1F2937" stroke-width="2"/>
+<text x="412.0" y="95.3" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1F2937" text-anchor="middle">учень</text>
+<text x="100.0" y="34.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#C2410C" text-anchor="middle" font-weight="700">блок: 2 способи</text>
+<text x="100.0" y="156.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle" font-weight="700">1</text>
+<text x="248.0" y="156.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle" font-weight="700">2</text>
+<text x="330.0" y="156.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle" font-weight="700">3</text>
+<text x="412.0" y="156.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle" font-weight="700">4</text>
+<text x="230.0" y="192.0" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#1F2937" text-anchor="middle" font-weight="700">4 елементи: 4! способів</text>
+</svg>

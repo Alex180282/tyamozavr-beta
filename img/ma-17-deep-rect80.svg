@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 328" role="img"><rect width="420" height="328" fill="#FFFFFF"/>
+<polygon points="54.6,294.2 210.0,163.8 365.4,294.2" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="54.6,294.2 54.6,33.4 365.4,33.4 365.4,294.2" fill="none" stroke="#1F2937" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="54.6" y1="294.2" x2="365.4" y2="33.4" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="54.6" y1="33.4" x2="365.4" y2="294.2" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="210.0" cy="163.8" r="4.2" fill="#1F2937"/>
+<text x="42.0" y="311.6" font-family="Arial, Helvetica, sans-serif" font-size="19.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">A</text>
+<text x="42.0" y="29.6" font-family="Arial, Helvetica, sans-serif" font-size="19.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">B</text>
+<text x="378.0" y="29.6" font-family="Arial, Helvetica, sans-serif" font-size="19.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">C</text>
+<text x="378.0" y="311.6" font-family="Arial, Helvetica, sans-serif" font-size="19.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">D</text>
+<text x="210.0" y="156.6" font-family="Arial, Helvetica, sans-serif" font-size="19.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">O</text>
+<path d="M190.1,180.5 A26,26 0 0 1 190.1,147.1" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="165.6" y="170.0" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">80°</text>
+<path d="M226.9,177.9 A22,22 0 0 1 193.1,177.9" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="210.0" y="202.4" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#2563EB" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">100°</text>
+<path d="M85.3,268.5 A40,40 0 0 1 94.6,294.2" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="110.7" y="280.0" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#C2410C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">40°</text>
+<path d="M325.4,294.2 A40,40 0 0 1 334.7,268.5" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="309.3" y="280.0" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#C2410C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">40°</text>
+<path d="M54.6,264.2 A30,30 0 0 1 77.6,274.9" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="74.0" y="258.8" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">50°</text>
+</svg>

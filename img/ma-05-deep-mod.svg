@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" role="img"><rect width="420" height="150" fill="#FFFFFF"/>
+<line x1="8.0" y1="88.0" x2="406.0" y2="88.0" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="414.0,88.0 403.0,83.0 403.0,93.0" fill="#1F2937" stroke="#1F2937" stroke-width="1" stroke-linejoin="round"/>
+<line x1="114.5" y1="82.0" x2="114.5" y2="94.0" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round"/>
+<text x="114.5" y="113.1" font-family="Arial, Helvetica, sans-serif" font-size="16.1" fill="#1F2937" text-anchor="middle">2</text>
+<line x1="340.7" y1="82.0" x2="340.7" y2="94.0" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round"/>
+<text x="340.7" y="113.1" font-family="Arial, Helvetica, sans-serif" font-size="16.1" fill="#1F2937" text-anchor="middle">3</text>
+<line x1="114.5" y1="88.0" x2="167.9" y2="88.0" stroke="#C2410C" stroke-width="6" stroke-linecap="round"/>
+<circle cx="114.5" cy="88.0" r="5" fill="#1F2937"/>
+<circle cx="167.9" cy="88.0" r="5" fill="#C2410C"/>
+<text x="171.9" y="113.1" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#C2410C" text-anchor="start">√5</text>
+<text x="141.7" y="52.0" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#C2410C" text-anchor="middle">√5 − 2</text>
+<line x1="141.7" y1="58.0" x2="141.7" y2="80.0" stroke="#C2410C" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

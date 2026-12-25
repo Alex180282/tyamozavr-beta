@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210" role="img"><rect width="420" height="210" fill="#FFFFFF"/>
+<rect x="18.0" y="20.0" width="70.0" height="56.0" fill="#DCFCE7" stroke="#1F2937" stroke-width="2"/>
+<text x="53.0" y="55.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle">1 і 2</text>
+<rect x="96.0" y="20.0" width="70.0" height="56.0" fill="#DCFCE7" stroke="#1F2937" stroke-width="2"/>
+<text x="131.0" y="55.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle">1 і 4</text>
+<rect x="174.0" y="20.0" width="70.0" height="56.0" fill="#DCFCE7" stroke="#1F2937" stroke-width="2"/>
+<text x="209.0" y="55.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle">2 і 3</text>
+<rect x="252.0" y="20.0" width="70.0" height="56.0" fill="#DCFCE7" stroke="#1F2937" stroke-width="2"/>
+<text x="287.0" y="55.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle">2 і 4</text>
+<rect x="330.0" y="20.0" width="70.0" height="56.0" fill="#DCFCE7" stroke="#1F2937" stroke-width="2"/>
+<text x="365.0" y="55.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle">2 і 5</text>
+<rect x="18.0" y="94.0" width="70.0" height="56.0" fill="#DCFCE7" stroke="#1F2937" stroke-width="2"/>
+<text x="53.0" y="129.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle">3 і 4</text>
+<rect x="96.0" y="94.0" width="70.0" height="56.0" fill="#DCFCE7" stroke="#1F2937" stroke-width="2"/>
+<text x="131.0" y="129.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle">4 і 5</text>
+<rect x="174.0" y="94.0" width="70.0" height="56.0" fill="#E5E7EB" stroke="#1F2937" stroke-width="2"/>
+<text x="209.0" y="129.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle">1 і 3</text>
+<rect x="252.0" y="94.0" width="70.0" height="56.0" fill="#E5E7EB" stroke="#1F2937" stroke-width="2"/>
+<text x="287.0" y="129.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle">1 і 5</text>
+<rect x="330.0" y="94.0" width="70.0" height="56.0" fill="#E5E7EB" stroke="#1F2937" stroke-width="2"/>
+<text x="365.0" y="129.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle">3 і 5</text>
+<text x="210.0" y="192.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1F2937" text-anchor="middle" font-weight="700">зелені – добуток парний (7 з 10)</text>
+</svg>

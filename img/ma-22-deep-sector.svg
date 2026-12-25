@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 360" role="img"><rect width="380" height="360" fill="#FFFFFF"/>
+<path d="M190,165 L311.2,235.0 A140,140 0 0 1 68.8,235.0 Z" fill="#FCE5D6" stroke="none"/>
+<path d="M311.2,235.0 A140,140 0 1 0 68.8,235.0" fill="none" stroke="#1F2937" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M311.2,235.0 A140,140 0 0 1 68.8,235.0" fill="none" stroke="#C2410C" stroke-width="3" stroke-linejoin="round"/>
+<line x1="190.0" y1="165.0" x2="311.2" y2="235.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="190.0" y1="165.0" x2="68.8" y2="235.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="190.0" cy="165.0" r="4" fill="#1F2937"/>
+<path d="M216.0,180.0 A30,30 0 0 1 164.0,180.0" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="190.0" y="222.6" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#2563EB" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">120°</text>
+<text x="258.6" y="190.6" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">9</text>
+<text x="190.0" y="330.6" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#C2410C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">дуга 6π</text>
+<text x="190.0" y="100.6" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">усе коло 18π</text>
+</svg>

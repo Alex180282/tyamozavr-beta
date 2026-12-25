@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 213" role="img"><rect width="420" height="213" fill="#FFFFFF"/>
+<polygon points="33.4,179.4 290.1,33.4 309.0,179.4" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="33.4,179.4 111.0,33.4 386.6,33.4 309.0,179.4" fill="none" stroke="#1F2937" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="33.4" y1="179.4" x2="290.1" y2="33.4" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="290.1" y1="33.4" x2="309.0" y2="179.4" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="290.1" y1="33.4" x2="212.5" y2="179.4" stroke="#C2410C" stroke-width="2.2" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="290.1" cy="33.4" r="4.2" fill="#1F2937"/>
+<text x="18.9" y="192.2" font-family="Arial, Helvetica, sans-serif" font-size="19.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">A</text>
+<text x="97.8" y="30.5" font-family="Arial, Helvetica, sans-serif" font-size="19.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">B</text>
+<text x="401.1" y="34.3" font-family="Arial, Helvetica, sans-serif" font-size="19.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">C</text>
+<text x="322.2" y="196.0" font-family="Arial, Helvetica, sans-serif" font-size="19.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">D</text>
+<text x="290.1" y="26.2" font-family="Arial, Helvetica, sans-serif" font-size="19.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">M</text>
+<text x="212.5" y="200.3" font-family="Arial, Helvetica, sans-serif" font-size="19.1" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">N</text>
+</svg>

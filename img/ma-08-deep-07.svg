@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 345" role="img"><rect width="440" height="345" fill="#FFFFFF"/>
+<line x1="116.0" y1="285.0" x2="116.0" y2="51.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="172.0" y1="285.0" x2="172.0" y2="51.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="228.0" y1="285.0" x2="228.0" y2="51.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="284.0" y1="285.0" x2="284.0" y2="51.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="340.0" y1="285.0" x2="340.0" y2="51.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="396.0" y1="285.0" x2="396.0" y2="51.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="60.0" y1="259.0" x2="396.0" y2="259.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="60.0" y1="233.0" x2="396.0" y2="233.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="60.0" y1="207.0" x2="396.0" y2="207.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="60.0" y1="181.0" x2="396.0" y2="181.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="60.0" y1="155.0" x2="396.0" y2="155.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="60.0" y1="129.0" x2="396.0" y2="129.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="60.0" y1="103.0" x2="396.0" y2="103.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="60.0" y1="77.0" x2="396.0" y2="77.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="60.0" y1="51.0" x2="396.0" y2="51.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="60.0" y1="285.0" x2="422.0" y2="285.0" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="60.0" y1="285.0" x2="60.0" y2="25.0" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="422.0,285.0 411.0,280.0 411.0,290.0" fill="#1F2937" stroke="#1F2937" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="60.0,25.0 55.0,36.0 65.0,36.0" fill="#1F2937" stroke="#1F2937" stroke-width="1" stroke-linejoin="round"/>
+<text x="48.0" y="304.3" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle">0</text>
+<text x="116.0" y="306.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle">1</text>
+<text x="172.0" y="306.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle">2</text>
+<text x="228.0" y="306.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle">3</text>
+<text x="284.0" y="306.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle">4</text>
+<text x="340.0" y="306.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle">5</text>
+<text x="396.0" y="306.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="middle">6</text>
+<text x="52.0" y="264.9" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">10</text>
+<text x="52.0" y="238.9" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">20</text>
+<text x="52.0" y="212.9" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">30</text>
+<text x="52.0" y="186.9" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">40</text>
+<text x="52.0" y="160.9" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">50</text>
+<text x="52.0" y="134.9" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">60</text>
+<text x="52.0" y="108.9" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">70</text>
+<text x="52.0" y="82.9" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">80</text>
+<text x="52.0" y="56.9" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">90</text>
+<text x="424.0" y="273.2" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="end">t, год</text>
+<text x="72.0" y="35.1" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" text-anchor="start">V, м³</text>
+<polyline points="60.0,285.0 228.0,207.0 340.0,77.0" fill="none" stroke="#2563EB" stroke-width="3.2" stroke-linejoin="round"/>
+<line x1="228.0" y1="207.0" x2="340.0" y2="207.0" stroke="#C2410C" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="340.0" y1="207.0" x2="340.0" y2="77.0" stroke="#C2410C" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="228.0" y1="285.0" x2="228.0" y2="207.0" stroke="#1F2937" stroke-width="1.8" stroke-dasharray="6 5" stroke-linecap="round"/>
+<circle cx="228.0" cy="207.0" r="4.5" fill="#2563EB"/>
+<circle cx="340.0" cy="77.0" r="4.5" fill="#2563EB"/>
+<rect x="255.5" y="212.9" width="57.0" height="24.5" fill="#FFFFFF" opacity="0.92"/>
+<text x="284.0" y="231.3" font-family="Arial, Helvetica, sans-serif" font-size="17.5" fill="#C2410C" text-anchor="middle" font-weight="700">2 год</text>
+<rect x="344.0" y="129.8" width="57.0" height="24.5" fill="#FFFFFF" opacity="0.92"/>
+<text x="348.0" y="148.1" font-family="Arial, Helvetica, sans-serif" font-size="17.5" fill="#C2410C" text-anchor="start" font-weight="700">50 м³</text>
+<rect x="75.6" y="155.8" width="106.0" height="24.5" fill="#FFFFFF" opacity="0.92"/>
+<text x="79.6" y="174.1" font-family="Arial, Helvetica, sans-serif" font-size="17.5" fill="#1F2937" text-anchor="start" font-weight="700">лише перша</text>
+<rect x="184.8" y="95.9" width="66.8" height="24.5" fill="#FFFFFF" opacity="0.92"/>
+<text x="188.8" y="114.3" font-family="Arial, Helvetica, sans-serif" font-size="17.5" fill="#1F2937" text-anchor="start" font-weight="700">обидві</text>
+</svg>

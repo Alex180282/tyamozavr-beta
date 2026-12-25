@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img"><rect width="480" height="300" fill="#FFFFFF"/>
+<text x="20.0" y="104.9" font-family="Arial, Helvetica, sans-serif" font-size="19.8" fill="#1F2937" text-anchor="start">другий</text>
+<text x="20.0" y="176.9" font-family="Arial, Helvetica, sans-serif" font-size="19.8" fill="#1F2937" text-anchor="start">перший</text>
+<rect x="110.0" y="78.0" width="260.0" height="40.0" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<rect x="110.0" y="150.0" width="104.0" height="40.0" fill="#FED7AA" stroke="#C2410C" stroke-width="2"/>
+<text x="378.0" y="104.9" font-family="Arial, Helvetica, sans-serif" font-size="19.8" fill="#1F2937" text-anchor="start">100 г</text>
+<text x="222.0" y="176.9" font-family="Arial, Helvetica, sans-serif" font-size="19.8" fill="#1F2937" text-anchor="start">40 г</text>
+<line x1="214.0" y1="150.0" x2="214.0" y2="78.0" stroke="#1F2937" stroke-width="1.8" stroke-dasharray="6 5" stroke-linecap="round"/>
+<path d="M214.0,74.0 L214.0,68.0 L370.0,68.0 L370.0,74.0" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="292.0" y="59.0" font-family="Arial, Helvetica, sans-serif" font-size="19.8" fill="#1F2937" text-anchor="middle">різниця 60 г</text>
+<text x="20.0" y="240.0" font-family="Arial, Helvetica, sans-serif" font-size="19.1" fill="#1F2937" text-anchor="start">60 : 100 = 0,6, тобто 60 % від другого</text>
+<text x="20.0" y="276.0" font-family="Arial, Helvetica, sans-serif" font-size="19.1" fill="#1F2937" text-anchor="start" font-weight="700">60 : 40 = 1,5, тобто 150 % від першого</text>
+</svg>

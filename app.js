@@ -1081,7 +1081,9 @@ function check() {
   const dg = ok ? null : diagOf(t, p);
   const rs = dg && dg.r && SUB[dg.r] && SUB[dg.r].ids.length && sess.kind !== 'repair' ? SUB[dg.r] : null;
   const sp = ok ? null : simpleOf(t), sim = ok ? null : similarTo(t);
-  const rule = !ok && (sess.miss[sc] || 0) >= 2 && TOP[t.topic] && TOP[t.topic].theory;
+  const dunnoOk = !ok && t.deep && t.deep.sol && sess.kind !== 'sim';
+  sess.fbPick = p;
+  const rule = !ok && !dunnoOk && (sess.miss[sc] || 0) >= 2 && TOP[t.topic] && TOP[t.topic].theory;
   const main = dg ? esc(dg.d) : esc(t.explanation_short);
   const deeper = [dg && t.explanation_short ? `<p>${esc(t.explanation_short)}</p>` : '', t.explanation_full && t.explanation_full !== t.explanation_short ? `<p>${esc(t.explanation_full)}</p>` : '',
     t.mnemonic ? `<p class="memo"><b>Як запам’ятати.</b> ${esc(t.mnemonic)}</p>` : '',
@@ -1095,12 +1097,54 @@ function check() {
     ${rs ? `<div class="repair"><p class="small">Ця помилка – з 5–6 класу. Кілька коротких вправ, і повернемося сюди.</p><button class="btn accent wide" data-act="repair" data-code="${rs.code}">Підтягнути: ${esc(rs.title.toLowerCase())}</button></div>` : ''}
     ${ok && t.mnemonic ? fold('Як запам’ятати', `<p>${esc(t.mnemonic)}</p>`) : ''}
     ${joke ? `<p class="joke">${esc(joke)}</p>` : ''}
-    ${!ok && deeper ? `<details class="more" id="moredet"><summary>Пояснити детальніше</summary><div>${deeper}</div></details>` : ''}
-    <div class="row">${rule ? `<button class="btn quiet" data-go="theory" data-code="${t.topic}" data-sub="${sc}" data-back="1">Правило</button>` : ''}<button class="btn primary" data-act="next">Далі</button></div>
+    ${!ok && deeper && !dunnoOk ? `<details class="more" id="moredet"><summary>Пояснити детальніше</summary><div>${deeper}</div></details>` : ''}
+    ${dunnoOk ? '<div id="deep" class="deep" hidden></div>' : ''}
+    <div class="row">${rule ? `<button class="btn quiet" data-go="theory" data-code="${t.topic}" data-sub="${sc}" data-back="1">Правило</button>` : ''}${dunnoOk ? '<button class="btn quiet" data-act="dunno">Не розумію</button>' : ''}<button class="btn primary" data-act="next">Далі</button></div>
   </div>`;
   const det = $('#moredet');
   if (det) det.addEventListener('toggle', () => { if (det.open) { S.nz[t.id] = (S.nz[t.id] || 0) + 1; save(); } }, {once: true});
   $('#fb').scrollIntoView({behavior: reduceMotion || !S.set.anim ? 'auto' : 'smooth', block: 'nearest'});
+}
+// «Не розумію» (математика): розбір саме того хибного ходу думки, що дав вибраний варіант,
+// розв’язання крок за кроком, правило простими словами – і наступним буде легше завдання з тієї ж підтеми.
+function deepWhy(t, p) {
+  if (t.type === 'single') { const o = (t.options || []).find(o => o.key === p); return o && o.w ? `<p>${esc(o.w)}</p>` : ''; }
+  if (t.type === 'short') {
+    const m = (t.miss || []).find(m => Math.abs(numOf(m.v) - numOf(p)) < 1e-9);
+    return m && m.w ? `<p>${esc(m.w)}</p>` : `<p>Ваша відповідь – <b>${esc(String(p))}</b>, а правильна – <b>${esc(t.answer)}</b>. Пройдіть розв’язання нижче крок за кроком і знайдіть місце, де у вас вийшло інакше.</p>`;
+  }
+  if (t.type === 'matching' && t.deep.rows) {
+    const bad = (t.left || []).filter(l => !p || p[l.key] !== t.answer[l.key]);
+    return bad.map(l => `<p><b>${esc(l.key)}. ${esc(l.text)}</b> – ${esc(t.deep.rows[l.key] || '')}</p>`).join('');
+  }
+  return '';
+}
+function easierThan(t) {
+  const s = SUB[t.subtopics[0]];
+  if (!s || !sess || sess.kind === 'sim') return null;
+  const lv = id => +((s.dd || '')[s.ids.indexOf(id)] || 2), cur = lv(t.id);
+  const used = new Set(sess.ids);
+  const pool = s.ids.filter(id => id !== t.id && !used.has(id) && TASK[id]);
+  const pick = mx => pool.filter(id => lv(id) <= mx)
+    .sort((a, b) => ((TASK[a].type === 'matching') - (TASK[b].type === 'matching')) || ((S.t[a] ? 1 : 0) - (S.t[b] ? 1 : 0)) || (lv(a) - lv(b)) || (hashN(a) - hashN(b)))[0];
+  return pick(cur - 1) || pick(cur) || null;
+}
+function dunno() {
+  const t = sess && TASK[sess.ids[sess.i]], el = $('#deep');
+  if (!t || !t.deep || !el) return;
+  const d = t.deep, why = deepWhy(t, sess.fbPick), sp = simpleOf(t);
+  sess.easyNext = easierThan(t);
+  el.innerHTML = `${why ? `<h3>Де саме помилка</h3>${why}` : ''}
+    <h3>Розв’язання крок за кроком</h3>
+    <ol class="steps">${d.sol.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    ${d.fig ? `<figure class="src-img" data-act="zoom" role="button" tabindex="0" aria-label="Збільшити зображення"><img src="${esc(d.fig.src)}${/^data:/.test(d.fig.src) ? '' : '?v=' + CAT.version}" alt="${esc(d.fig.alt || '')}" loading="lazy"></figure>` : ''}
+    ${t.mnemonic ? `<p class="memo"><b>Як запам’ятати.</b> ${esc(t.mnemonic)}</p>` : ''}
+    ${sp ? fold('Правило простими словами', `<p>${esc(sp.text)}</p>${sp.ex.length ? `<p class="small muted">Приклад</p>${ruleHtml(sp.ex.join(' ;; '))}` : ''}`) : ''}
+    ${sess.easyNext ? '<p class="small muted next-easy">Далі – схоже, але простіше завдання.</p>' : ''}`;
+  el.hidden = false;
+  const b = $('[data-act="dunno"]'); if (b) b.remove();
+  S.nz[t.id] = (S.nz[t.id] || 0) + 1; save();
+  el.scrollIntoView({behavior: reduceMotion || !S.set.anim ? 'auto' : 'smooth', block: 'start'});
 }
 // «Не зрозуміло»: детальне пояснення → правило простими словами з прикладом → схоже, легше завдання.
 // Усе всередині тренажера: учень не йде на інші сайти.
@@ -1131,6 +1175,7 @@ function next() {
   const t = TASK[sess.ids[sess.i]];
   const sc = t.subtopics[0];
   sess.i++;
+  if (sess.easyNext) { const e = sess.easyNext; sess.easyNext = null; if (TASK[e] && !sess.ids.includes(e)) { sess.ids.splice(sess.i, 0, e); sess.sim = e; } }
   if (sess.levelUp) { sess.levelUp = false; return levelUpScreen(); }
   if ((sess.miss[sc] || 0) >= 2) sess.miss[sc] = 0;
   resume();
@@ -1432,7 +1477,7 @@ const ACT = {
   chip: el => R.name === 'sim' ? simPick(el) : trainPick(el),
   spick: el => R.name === 'sim' ? simPick(el) : trainPick(el),
   check: () => { const t = TASK[sess.ids[sess.i]]; if (complete(t, sess.pick)) check(); },
-  more, next, similar: el => similar(el.dataset.id),
+  more, next, dunno, similar: el => similar(el.dataset.id),
   resume: () => resume(),
   // вихід із заняття – як «Назад»: на екран, з якого почали (із ремонту навички – до основного заняття)
   quit: () => { if (DEPTH > 0) return history.back(); if (sess && sess.parent) { sess = sess.parent; return resume(); } sess = null; go('today'); },

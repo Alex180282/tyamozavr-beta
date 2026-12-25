@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 310" role="img"><rect width="400" height="310" fill="#FFFFFF"/>
+<line x1="20.0" y1="268.0" x2="384.0" y2="268.0" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="170.0" cy="150.0" r="118.0" fill="none" stroke="#1F2937" stroke-width="2.4"/>
+<line x1="170.0" y1="150.0" x2="170.0" y2="268.0" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="170.0" y1="150.0" x2="272.2" y2="91.0" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="170.0" y1="150.0" x2="170.0" y2="32.0" stroke="#1F2937" stroke-width="1.6" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="170.0" y1="150.0" x2="344.0" y2="150.0" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="272.2" y1="91.0" x2="272.2" y2="268.0" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="272.2" y1="91.0" x2="170.0" y2="91.0" stroke="#1F2937" stroke-width="1.6" stroke-dasharray="6 5" stroke-linecap="round"/>
+<polyline points="170.0,102.0 181.0,102.0 181.0,91.0" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M170.0,120.0 A30,30 0 0 1 196.0,135.0" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="198.0" y="113.6" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">60°</text>
+<text x="162.0" y="126.1" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#C2410C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">10 м</text>
+<text x="294.2" y="126.6" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#2563EB" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">10 м</text>
+<text x="282.2" y="221.6" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#2563EB" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="start">20 м</text>
+<text x="162.0" y="215.6" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="end">20 м</text>
+<text x="232.0" y="137.6" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">20 м</text>
+<circle cx="170.0" cy="150.0" r="5" fill="#C2410C"/>
+<text x="155.0" y="159.9" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">O</text>
+<circle cx="170.0" cy="268.0" r="5" fill="#C2410C"/>
+<text x="185.0" y="259.9" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">A</text>
+<circle cx="272.2" cy="91.0" r="5" fill="#C2410C"/>
+<text x="287.2" y="83.0" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">B</text>
+<text x="340.0" y="291.6" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">земля</text>
+</svg>

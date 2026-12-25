@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 349" role="img"><rect width="400" height="349" fill="#FFFFFF"/>
+<path d="M20.0,134.8 A132.0,39.6 0 0 0 284.0,134.8 L284.0,95.2 A132.0,39.6 0 0 1 20.0,95.2 Z" fill="#FCE5D6" stroke="none"/>
+<path d="M20.0,293.2 A132.0,39.6 0 0 0 284.0,293.2" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M20.0,293.2 A132.0,39.6 0 0 1 284.0,293.2" fill="none" stroke="#1F2937" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M20.0,55.6 A132.0,39.6 0 0 0 284.0,55.6" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M20.0,55.6 A132.0,39.6 0 0 1 284.0,55.6" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="20.0" y1="293.2" x2="20.0" y2="55.6" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="284.0" y1="293.2" x2="284.0" y2="55.6" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M20.0,134.8 A132.0,39.6 0 0 0 284.0,134.8" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M20.0,95.2 A132.0,39.6 0 0 0 284.0,95.2" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="323.0" y="140.7" font-family="Arial, Helvetica, sans-serif" font-size="16.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">було 12</text>
+<text x="328.6" y="101.1" font-family="Arial, Helvetica, sans-serif" font-size="16.5" fill="#C2410C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">стало 15</text>
+<text x="152.0" y="160.5" font-family="Arial, Helvetica, sans-serif" font-size="16.5" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">+ 3 см</text>
+</svg>

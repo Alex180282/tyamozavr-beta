@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" role="img"><rect width="440" height="220" fill="#FFFFFF"/>
+<text x="40.0" y="30.0" font-family="Arial, Helvetica, sans-serif" font-size="18.1" fill="#1F2937" text-anchor="start">перша коробка – 5 частин</text>
+<rect x="40.0" y="42.0" width="62.0" height="32.0" fill="#DBEAFE" stroke="#1F2937" stroke-width="1.8"/>
+<rect x="102.0" y="42.0" width="62.0" height="32.0" fill="#DBEAFE" stroke="#1F2937" stroke-width="1.8"/>
+<rect x="164.0" y="42.0" width="62.0" height="32.0" fill="#DBEAFE" stroke="#1F2937" stroke-width="1.8"/>
+<rect x="226.0" y="42.0" width="62.0" height="32.0" fill="#DBEAFE" stroke="#1F2937" stroke-width="1.8"/>
+<rect x="288.0" y="42.0" width="62.0" height="32.0" fill="none" stroke="#C2410C" stroke-width="2"/>
+<text x="319.0" y="64.3" font-family="Arial, Helvetica, sans-serif" font-size="18.1" fill="#C2410C" text-anchor="middle" font-weight="700">6</text>
+<text x="40.0" y="128.0" font-family="Arial, Helvetica, sans-serif" font-size="18.1" fill="#1F2937" text-anchor="start">друга коробка – 3 частини</text>
+<rect x="40.0" y="140.0" width="62.0" height="32.0" fill="#FEF3C7" stroke="#1F2937" stroke-width="1.8"/>
+<rect x="102.0" y="140.0" width="62.0" height="32.0" fill="#FEF3C7" stroke="#1F2937" stroke-width="1.8"/>
+<rect x="164.0" y="140.0" width="62.0" height="32.0" fill="#FEF3C7" stroke="#1F2937" stroke-width="1.8"/>
+<polygon points="226.0,140.0 288.0,140.0 288.0,172.0 226.0,172.0" fill="none" stroke="#C2410C" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="257.0" y="162.3" font-family="Arial, Helvetica, sans-serif" font-size="18.1" fill="#C2410C" text-anchor="middle" font-weight="700">+6</text>
+<path d="M319.0,78 Q325.0,146 294,154" fill="none" stroke="#C2410C" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="294.0,154.0 305.0,148.0 304.0,159.0" fill="#C2410C" stroke="#C2410C" stroke-width="1" stroke-linejoin="round"/>
+<text x="220.0" y="206.0" font-family="Arial, Helvetica, sans-serif" font-size="18.1" fill="#1F2937" text-anchor="middle">стало порівну: по 4 частини</text>
+</svg>

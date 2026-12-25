@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 208" role="img"><rect width="420" height="208" fill="#FFFFFF"/>
+<polygon points="33.4,33.4 139.4,33.4 139.4,174.7" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="280.6,33.4 386.6,33.4 280.6,174.7" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="33.4,33.4 139.4,174.7 280.6,174.7 386.6,33.4" fill="none" stroke="#1F2937" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="139.4" y1="33.4" x2="139.4" y2="174.7" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="280.6" y1="33.4" x2="280.6" y2="174.7" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+<polyline points="124.4,33.4 124.4,48.4 139.4,48.4" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="295.6,33.4 295.6,48.4 280.6,48.4" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="86.4" y="28.2" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">3 м</text>
+<text x="210.0" y="28.2" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">4 м</text>
+<text x="333.6" y="28.2" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">3 м</text>
+<text x="70.3" y="122.3" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">5 м</text>
+<text x="349.7" y="122.3" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">5 м</text>
+<text x="210.0" y="192.3" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">4 м</text>
+<text x="158.5" y="110.2" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#C2410C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">4 м</text>
+<text x="261.5" y="110.2" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#C2410C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">4 м</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 330" role="img"><rect width="380" height="330" fill="#FFFFFF"/>
+<polygon points="45.0,290.0 335.0,290.0 190.0,38.9" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="190.0" y1="206.3" x2="335.0" y2="290.0" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+<line x1="190.0" y1="206.3" x2="190.0" y2="290.0" stroke="#C2410C" stroke-width="2.8" stroke-linecap="round"/>
+<circle cx="190.0" cy="206.3" r="4" fill="#1F2937"/>
+<circle cx="190.0" cy="290.0" r="4" fill="#1F2937"/>
+<polyline points="178.0,290.0 178.0,278.0 190.0,278.0" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="278.5" y="239.6" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#1F2937" text-anchor="middle">6</text>
+<text x="178.0" y="247.6" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#C2410C" text-anchor="middle">3</text>
+<text x="91.5" y="163.9" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#1F2937" text-anchor="middle">6√3</text>
+<text x="30.0" y="305.5" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#1F2937" text-anchor="middle" font-style="italic">A</text>
+<text x="351.0" y="305.5" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#1F2937" text-anchor="middle" font-style="italic">B</text>
+<text x="190.0" y="27.3" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#1F2937" text-anchor="middle" font-style="italic">C</text>
+<text x="186.0" y="193.7" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#1F2937" text-anchor="middle" font-style="italic">O</text>
+<text x="190.0" y="314.5" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#1F2937" text-anchor="middle" font-style="italic">M</text>
+</svg>

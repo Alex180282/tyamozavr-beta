@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 330" role="img"><rect width="420" height="330" fill="#FFFFFF"/>
+<rect x="75.0" y="30.0" width="270.0" height="270.0" fill="none" stroke="#1F2937" stroke-width="2"/>
+<rect x="75.0" y="30.0" width="45.0" height="45.0" fill="#E4E7EC" stroke="#1F2937" stroke-width="1.6"/>
+<text x="97.5" y="58.6" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" text-anchor="middle" font-style="italic">x</text>
+<rect x="75.0" y="255.0" width="45.0" height="45.0" fill="#E4E7EC" stroke="#1F2937" stroke-width="1.6"/>
+<text x="97.5" y="283.6" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" text-anchor="middle" font-style="italic">x</text>
+<rect x="300.0" y="30.0" width="45.0" height="45.0" fill="#E4E7EC" stroke="#1F2937" stroke-width="1.6"/>
+<text x="322.5" y="58.6" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" text-anchor="middle" font-style="italic">x</text>
+<rect x="300.0" y="255.0" width="45.0" height="45.0" fill="#E4E7EC" stroke="#1F2937" stroke-width="1.6"/>
+<text x="322.5" y="283.6" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" text-anchor="middle" font-style="italic">x</text>
+<polygon points="120.0,75.0 300.0,75.0 300.0,255.0 120.0,255.0" fill="none" stroke="#C2410C" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="210.0" y="157.1" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#C2410C" text-anchor="middle">дно</text>
+<text x="210.0" y="183.1" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#C2410C" text-anchor="middle">30 − 2x</text>
+<line x1="75.0" y1="314.0" x2="345.0" y2="314.0" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="75.0" y1="308.0" x2="75.0" y2="320.0" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="345.0" y1="308.0" x2="345.0" y2="320.0" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="176.0" y="304" width="68" height="22" fill="#FFFFFF"/>
+<text x="210.0" y="321.1" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" text-anchor="middle">30 см</text>
+</svg>

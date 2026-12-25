@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 382" role="img"><rect width="378" height="382" fill="#FFFFFF"/>
+<line x1="18.0" y1="360.0" x2="18.0" y2="24.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="46.0" y1="360.0" x2="46.0" y2="24.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="74.0" y1="360.0" x2="74.0" y2="24.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="102.0" y1="360.0" x2="102.0" y2="24.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="130.0" y1="360.0" x2="130.0" y2="24.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="158.0" y1="360.0" x2="158.0" y2="24.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="186.0" y1="360.0" x2="186.0" y2="24.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="214.0" y1="360.0" x2="214.0" y2="24.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="242.0" y1="360.0" x2="242.0" y2="24.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="270.0" y1="360.0" x2="270.0" y2="24.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="298.0" y1="360.0" x2="298.0" y2="24.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="326.0" y1="360.0" x2="326.0" y2="24.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="354.0" y1="360.0" x2="354.0" y2="24.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="18.0" y1="360.0" x2="354.0" y2="360.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="18.0" y1="332.0" x2="354.0" y2="332.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="18.0" y1="304.0" x2="354.0" y2="304.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="18.0" y1="276.0" x2="354.0" y2="276.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="18.0" y1="248.0" x2="354.0" y2="248.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="18.0" y1="220.0" x2="354.0" y2="220.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="18.0" y1="192.0" x2="354.0" y2="192.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="18.0" y1="164.0" x2="354.0" y2="164.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="18.0" y1="136.0" x2="354.0" y2="136.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="18.0" y1="108.0" x2="354.0" y2="108.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="18.0" y1="80.0" x2="354.0" y2="80.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="18.0" y1="52.0" x2="354.0" y2="52.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="18.0" y1="24.0" x2="354.0" y2="24.0" stroke="#D1D5DB" stroke-width="1" stroke-linecap="round"/>
+<line x1="18.0" y1="332.0" x2="354.0" y2="332.0" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="158.0" y1="360.0" x2="158.0" y2="24.0" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="354.0,332.0 344.0,327.0 344.0,337.0" fill="#1F2937" stroke="#1F2937" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="158.0,24.0 153.0,34.0 163.0,34.0" fill="#1F2937" stroke="#1F2937" stroke-width="1" stroke-linejoin="round"/>
+<text x="348.0" y="347.6" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#1F2937" text-anchor="middle" font-style="italic">x</text>
+<text x="170.5" y="30.0" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#1F2937" text-anchor="middle" font-style="italic">y</text>
+<circle cx="186.0" cy="192.0" r="140.0" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+<polygon points="102.0,304.0 270.0,304.0 270.0,80.0" fill="#FBE3D6" stroke="#1F2937" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="257.0,304.0 257.0,291.0 270.0,291.0" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="186.0" cy="192.0" r="5" fill="#2563EB"/>
+<circle cx="102.0" cy="304.0" r="4.5" fill="#1F2937"/>
+<circle cx="270.0" cy="304.0" r="4.5" fill="#1F2937"/>
+<circle cx="270.0" cy="80.0" r="4.5" fill="#1F2937"/>
+<text x="86.6" y="322.4" font-family="Arial, Helvetica, sans-serif" font-size="16.7" fill="#1F2937" stroke="#FFFFFF" stroke-width="4.7" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">A</text>
+<text x="285.4" y="322.4" font-family="Arial, Helvetica, sans-serif" font-size="16.7" fill="#1F2937" stroke="#FFFFFF" stroke-width="4.7" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">B</text>
+<text x="284.0" y="71.8" font-family="Arial, Helvetica, sans-serif" font-size="16.7" fill="#1F2937" stroke="#FFFFFF" stroke-width="4.7" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">C</text>
+<text x="170.6" y="181.0" font-family="Arial, Helvetica, sans-serif" font-size="16.7" fill="#2563EB" stroke="#FFFFFF" stroke-width="4.7" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-style="italic">O</text>
+<text x="226.6" y="292.7" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#1F2937" stroke="#FFFFFF" stroke-width="4.4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">6</text>
+<text x="256.0" y="208.7" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#1F2937" stroke="#FFFFFF" stroke-width="4.4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">8</text>
+<text x="46.0" y="350.1" font-family="Arial, Helvetica, sans-serif" font-size="13.9" fill="#1F2937" stroke="#FFFFFF" stroke-width="3.9" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">−4</text>
+<text x="102.0" y="350.1" font-family="Arial, Helvetica, sans-serif" font-size="13.9" fill="#1F2937" stroke="#FFFFFF" stroke-width="3.9" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">−2</text>
+<text x="214.0" y="350.1" font-family="Arial, Helvetica, sans-serif" font-size="13.9" fill="#1F2937" stroke="#FFFFFF" stroke-width="3.9" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">2</text>
+<text x="270.0" y="350.1" font-family="Arial, Helvetica, sans-serif" font-size="13.9" fill="#1F2937" stroke="#FFFFFF" stroke-width="3.9" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">4</text>
+<text x="326.0" y="350.1" font-family="Arial, Helvetica, sans-serif" font-size="13.9" fill="#1F2937" stroke="#FFFFFF" stroke-width="3.9" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">6</text>
+<text x="152.4" y="280.9" font-family="Arial, Helvetica, sans-serif" font-size="13.9" fill="#1F2937" stroke="#FFFFFF" stroke-width="3.9" stroke-linejoin="round" paint-order="stroke" text-anchor="end">2</text>
+<text x="152.4" y="224.9" font-family="Arial, Helvetica, sans-serif" font-size="13.9" fill="#1F2937" stroke="#FFFFFF" stroke-width="3.9" stroke-linejoin="round" paint-order="stroke" text-anchor="end">4</text>
+<text x="152.4" y="168.9" font-family="Arial, Helvetica, sans-serif" font-size="13.9" fill="#1F2937" stroke="#FFFFFF" stroke-width="3.9" stroke-linejoin="round" paint-order="stroke" text-anchor="end">6</text>
+<text x="152.4" y="112.9" font-family="Arial, Helvetica, sans-serif" font-size="13.9" fill="#1F2937" stroke="#FFFFFF" stroke-width="3.9" stroke-linejoin="round" paint-order="stroke" text-anchor="end">8</text>
+<text x="152.4" y="56.9" font-family="Arial, Helvetica, sans-serif" font-size="13.9" fill="#1F2937" stroke="#FFFFFF" stroke-width="3.9" stroke-linejoin="round" paint-order="stroke" text-anchor="end">10</text>
+<text x="151.1" y="350.1" font-family="Arial, Helvetica, sans-serif" font-size="13.9" fill="#1F2937" stroke="#FFFFFF" stroke-width="3.9" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">0</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 377" role="img"><rect width="380" height="377" fill="#FFFFFF"/>
+<polygon points="185.0,309.2 185.0,67.5 330.0,67.5 330.0,309.2" fill="#FCE5D6" stroke="none"/>
+<path d="M40.0,309.2 A145.0,43.5 0 0 0 330.0,309.2" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M40.0,309.2 A145.0,43.5 0 0 1 330.0,309.2" fill="none" stroke="#1F2937" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M40.0,67.5 A145.0,43.5 0 0 0 330.0,67.5" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M40.0,67.5 A145.0,43.5 0 0 1 330.0,67.5" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="40.0" y1="309.2" x2="40.0" y2="67.5" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="330.0" y1="309.2" x2="330.0" y2="67.5" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="185.0" y1="359.9" x2="185.0" y2="16.8" stroke="#2563EB" stroke-width="1.9" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="185.0" y1="309.2" x2="185.0" y2="67.5" stroke="#C2410C" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="185.0" y1="67.5" x2="330.0" y2="67.5" stroke="#C2410C" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="185.0" y1="309.2" x2="330.0" y2="309.2" stroke="#C2410C" stroke-width="1.9" stroke-dasharray="6 5" stroke-linecap="round"/>
+<text x="158.4" y="193.9" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#C2410C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">h = 5</text>
+<text x="257.5" y="304.0" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#C2410C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">r = 3</text>
+</svg>

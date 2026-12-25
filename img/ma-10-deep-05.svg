@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 370" role="img"><rect width="380" height="370" fill="#FFFFFF"/>
+<line x1="190.0" y1="42.0" x2="318.2" y2="116.0" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="190.0" y1="42.0" x2="338.0" y2="190.0" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="190.0" y1="42.0" x2="318.2" y2="264.0" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="190.0" y1="42.0" x2="264.0" y2="318.2" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="190.0" y1="42.0" x2="190.0" y2="338.0" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="190.0" y1="42.0" x2="116.0" y2="318.2" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="190.0" y1="42.0" x2="61.8" y2="264.0" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="190.0" y1="42.0" x2="42.0" y2="190.0" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="190.0" y1="42.0" x2="61.8" y2="116.0" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="190.0,42.0 264.0,61.8 318.2,116.0 338.0,190.0 318.2,264.0 264.0,318.2 190.0,338.0 116.0,318.2 61.8,264.0 42.0,190.0 61.8,116.0 116.0,61.8" fill="none" stroke="#1F2937" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="190.0" y1="42.0" x2="264.0" y2="61.8" stroke="#C2410C" stroke-width="5" stroke-linecap="round"/>
+<line x1="190.0" y1="42.0" x2="116.0" y2="61.8" stroke="#C2410C" stroke-width="5" stroke-linecap="round"/>
+<circle cx="190.0" cy="42.0" r="5" fill="#1F2937"/>
+<circle cx="264.0" cy="61.8" r="5" fill="#1F2937"/>
+<circle cx="318.2" cy="116.0" r="5" fill="#1F2937"/>
+<circle cx="338.0" cy="190.0" r="5" fill="#1F2937"/>
+<circle cx="318.2" cy="264.0" r="5" fill="#1F2937"/>
+<circle cx="264.0" cy="318.2" r="5" fill="#1F2937"/>
+<circle cx="190.0" cy="338.0" r="5" fill="#1F2937"/>
+<circle cx="116.0" cy="318.2" r="5" fill="#1F2937"/>
+<circle cx="61.8" cy="264.0" r="5" fill="#1F2937"/>
+<circle cx="42.0" cy="190.0" r="5" fill="#1F2937"/>
+<circle cx="61.8" cy="116.0" r="5" fill="#1F2937"/>
+<circle cx="116.0" cy="61.8" r="5" fill="#1F2937"/>
+<circle cx="190.0" cy="42.0" r="7" fill="#C2410C"/>
+<text x="190.0" y="28.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1F2937" text-anchor="middle" font-style="italic">A</text>
+</svg>

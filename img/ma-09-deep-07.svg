@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 400" role="img"><rect width="420" height="400" fill="#FFFFFF"/>
+<line x1="24.0" y1="218.0" x2="108.0" y2="130.0" stroke="#257DE0" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="24.0" y1="218.0" x2="108.0" y2="306.0" stroke="#257DE0" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="108.0" y1="130.0" x2="192.0" y2="86.0" stroke="#257DE0" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="108.0" y1="130.0" x2="192.0" y2="174.0" stroke="#257DE0" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="108.0" y1="306.0" x2="192.0" y2="262.0" stroke="#257DE0" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="108.0" y1="306.0" x2="192.0" y2="350.0" stroke="#9CA3AF" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="192.0" y1="86.0" x2="276.0" y2="64.0" stroke="#9CA3AF" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="192.0" y1="86.0" x2="276.0" y2="108.0" stroke="#257DE0" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="192.0" y1="174.0" x2="276.0" y2="152.0" stroke="#257DE0" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="192.0" y1="174.0" x2="276.0" y2="196.0" stroke="#9CA3AF" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="192.0" y1="262.0" x2="276.0" y2="240.0" stroke="#257DE0" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="192.0" y1="262.0" x2="276.0" y2="284.0" stroke="#9CA3AF" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="192.0" y1="350.0" x2="276.0" y2="328.0" stroke="#9CA3AF" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="192.0" y1="350.0" x2="276.0" y2="372.0" stroke="#9CA3AF" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="24.0" cy="218.0" r="5" fill="#1F2937"/>
+<text x="108.0" y="25.4" font-family="Arial, Helvetica, sans-serif" font-size="15.4" fill="#4B5563" text-anchor="middle">1-й раз</text>
+<circle cx="108.0" cy="130.0" r="14.0" fill="#F6D27A" stroke="#1F2937" stroke-width="1.6"/>
+<text x="108.0" y="135.6" font-family="Arial, Helvetica, sans-serif" font-size="16.1" fill="#1F2937" text-anchor="middle" font-weight="700">Г</text>
+<circle cx="108.0" cy="306.0" r="14.0" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/>
+<text x="108.0" y="311.6" font-family="Arial, Helvetica, sans-serif" font-size="16.1" fill="#1F2937" text-anchor="middle" font-weight="700">Ц</text>
+<text x="192.0" y="25.4" font-family="Arial, Helvetica, sans-serif" font-size="15.4" fill="#4B5563" text-anchor="middle">2-й раз</text>
+<circle cx="192.0" cy="86.0" r="14.0" fill="#F6D27A" stroke="#1F2937" stroke-width="1.6"/>
+<text x="192.0" y="91.6" font-family="Arial, Helvetica, sans-serif" font-size="16.1" fill="#1F2937" text-anchor="middle" font-weight="700">Г</text>
+<circle cx="192.0" cy="174.0" r="14.0" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/>
+<text x="192.0" y="179.6" font-family="Arial, Helvetica, sans-serif" font-size="16.1" fill="#1F2937" text-anchor="middle" font-weight="700">Ц</text>
+<circle cx="192.0" cy="262.0" r="14.0" fill="#F6D27A" stroke="#1F2937" stroke-width="1.6"/>
+<text x="192.0" y="267.6" font-family="Arial, Helvetica, sans-serif" font-size="16.1" fill="#1F2937" text-anchor="middle" font-weight="700">Г</text>
+<circle cx="192.0" cy="350.0" r="14.0" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/>
+<text x="192.0" y="355.6" font-family="Arial, Helvetica, sans-serif" font-size="16.1" fill="#1F2937" text-anchor="middle" font-weight="700">Ц</text>
+<text x="276.0" y="25.4" font-family="Arial, Helvetica, sans-serif" font-size="15.4" fill="#4B5563" text-anchor="middle">3-й раз</text>
+<circle cx="276.0" cy="64.0" r="14.0" fill="#F6D27A" stroke="#1F2937" stroke-width="1.6"/>
+<text x="276.0" y="69.6" font-family="Arial, Helvetica, sans-serif" font-size="16.1" fill="#1F2937" text-anchor="middle" font-weight="700">Г</text>
+<circle cx="276.0" cy="108.0" r="14.0" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/>
+<text x="276.0" y="113.6" font-family="Arial, Helvetica, sans-serif" font-size="16.1" fill="#1F2937" text-anchor="middle" font-weight="700">Ц</text>
+<circle cx="276.0" cy="152.0" r="14.0" fill="#F6D27A" stroke="#1F2937" stroke-width="1.6"/>
+<text x="276.0" y="157.6" font-family="Arial, Helvetica, sans-serif" font-size="16.1" fill="#1F2937" text-anchor="middle" font-weight="700">Г</text>
+<circle cx="276.0" cy="196.0" r="14.0" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/>
+<text x="276.0" y="201.6" font-family="Arial, Helvetica, sans-serif" font-size="16.1" fill="#1F2937" text-anchor="middle" font-weight="700">Ц</text>
+<circle cx="276.0" cy="240.0" r="14.0" fill="#F6D27A" stroke="#1F2937" stroke-width="1.6"/>
+<text x="276.0" y="245.6" font-family="Arial, Helvetica, sans-serif" font-size="16.1" fill="#1F2937" text-anchor="middle" font-weight="700">Г</text>
+<circle cx="276.0" cy="284.0" r="14.0" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/>
+<text x="276.0" y="289.6" font-family="Arial, Helvetica, sans-serif" font-size="16.1" fill="#1F2937" text-anchor="middle" font-weight="700">Ц</text>
+<circle cx="276.0" cy="328.0" r="14.0" fill="#F6D27A" stroke="#1F2937" stroke-width="1.6"/>
+<text x="276.0" y="333.6" font-family="Arial, Helvetica, sans-serif" font-size="16.1" fill="#1F2937" text-anchor="middle" font-weight="700">Г</text>
+<circle cx="276.0" cy="372.0" r="14.0" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/>
+<text x="276.0" y="377.6" font-family="Arial, Helvetica, sans-serif" font-size="16.1" fill="#1F2937" text-anchor="middle" font-weight="700">Ц</text>
+<text x="342.5" y="70.5" font-family="Arial, Helvetica, sans-serif" font-size="18.5" fill="#4B5563" text-anchor="middle">ГГГ</text>
+<rect x="310.0" y="91.0" width="65.0" height="34.0" fill="none" stroke="#257DE0" stroke-width="2.4"/>
+<text x="342.5" y="114.5" font-family="Arial, Helvetica, sans-serif" font-size="18.5" fill="#1F2937" text-anchor="middle" font-weight="700">ГГЦ</text>
+<rect x="310.0" y="135.0" width="65.0" height="34.0" fill="none" stroke="#257DE0" stroke-width="2.4"/>
+<text x="342.5" y="158.5" font-family="Arial, Helvetica, sans-serif" font-size="18.5" fill="#1F2937" text-anchor="middle" font-weight="700">ГЦГ</text>
+<text x="342.5" y="202.5" font-family="Arial, Helvetica, sans-serif" font-size="18.5" fill="#4B5563" text-anchor="middle">ГЦЦ</text>
+<rect x="310.0" y="223.0" width="65.0" height="34.0" fill="none" stroke="#257DE0" stroke-width="2.4"/>
+<text x="342.5" y="246.5" font-family="Arial, Helvetica, sans-serif" font-size="18.5" fill="#1F2937" text-anchor="middle" font-weight="700">ЦГГ</text>
+<text x="342.5" y="290.5" font-family="Arial, Helvetica, sans-serif" font-size="18.5" fill="#4B5563" text-anchor="middle">ЦГЦ</text>
+<text x="342.5" y="334.5" font-family="Arial, Helvetica, sans-serif" font-size="18.5" fill="#4B5563" text-anchor="middle">ЦЦГ</text>
+<text x="342.5" y="378.5" font-family="Arial, Helvetica, sans-serif" font-size="18.5" fill="#4B5563" text-anchor="middle">ЦЦЦ</text>
+</svg>

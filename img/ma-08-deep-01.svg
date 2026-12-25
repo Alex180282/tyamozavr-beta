@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" role="img"><rect width="440" height="210" fill="#FFFFFF"/>
+<text x="30.0" y="30.0" font-family="Arial, Helvetica, sans-serif" font-size="18.1" fill="#1F2937" text-anchor="start">перша – 7 частин</text>
+<rect x="30.0" y="42.0" width="54.0" height="30.0" fill="#DBEAFE" stroke="#1F2937" stroke-width="1.8"/>
+<rect x="84.0" y="42.0" width="54.0" height="30.0" fill="#DBEAFE" stroke="#1F2937" stroke-width="1.8"/>
+<rect x="138.0" y="42.0" width="54.0" height="30.0" fill="#DBEAFE" stroke="#1F2937" stroke-width="1.8"/>
+<rect x="192.0" y="42.0" width="54.0" height="30.0" fill="#DBEAFE" stroke="#1F2937" stroke-width="1.8"/>
+<rect x="246.0" y="42.0" width="54.0" height="30.0" fill="#DBEAFE" stroke="#1F2937" stroke-width="1.8"/>
+<rect x="300.0" y="42.0" width="54.0" height="30.0" fill="#DBEAFE" stroke="#1F2937" stroke-width="1.8"/>
+<rect x="354.0" y="42.0" width="54.0" height="30.0" fill="#DBEAFE" stroke="#1F2937" stroke-width="1.8"/>
+<text x="30.0" y="108.0" font-family="Arial, Helvetica, sans-serif" font-size="18.1" fill="#1F2937" text-anchor="start">друга – 4 частини</text>
+<rect x="30.0" y="120.0" width="54.0" height="30.0" fill="#FEF3C7" stroke="#1F2937" stroke-width="1.8"/>
+<rect x="84.0" y="120.0" width="54.0" height="30.0" fill="#FEF3C7" stroke="#1F2937" stroke-width="1.8"/>
+<rect x="138.0" y="120.0" width="54.0" height="30.0" fill="#FEF3C7" stroke="#1F2937" stroke-width="1.8"/>
+<rect x="192.0" y="120.0" width="54.0" height="30.0" fill="#FEF3C7" stroke="#1F2937" stroke-width="1.8"/>
+<line x1="246.0" y1="72.0" x2="246.0" y2="176.0" stroke="#C2410C" stroke-width="1.6" stroke-dasharray="5 5" stroke-linecap="round"/>
+<line x1="408.0" y1="72.0" x2="408.0" y2="176.0" stroke="#C2410C" stroke-width="1.6" stroke-dasharray="5 5" stroke-linecap="round"/>
+<line x1="246.0" y1="170.0" x2="408.0" y2="170.0" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<polygon points="246.0,170.0 255.0,165.0 255.0,175.0" fill="#C2410C" stroke="#C2410C" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="408.0,170.0 399.0,165.0 399.0,175.0" fill="#C2410C" stroke="#C2410C" stroke-width="1" stroke-linejoin="round"/>
+<text x="327.0" y="198.0" font-family="Arial, Helvetica, sans-serif" font-size="18.1" fill="#C2410C" text-anchor="middle" font-weight="700">3 частини = 9 м</text>
+</svg>

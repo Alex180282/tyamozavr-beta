@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 350" role="img"><rect width="380" height="350" fill="#FFFFFF"/>
+<circle cx="190.0" cy="160.0" r="135.0" fill="none" stroke="#1F2937" stroke-width="2.5"/>
+<polygon points="190.0,160.0 190.0,241.0 298.0,241.0" fill="#FCE5D6" stroke="#1F2937" stroke-width="1" stroke-linejoin="round"/>
+<line x1="82.0" y1="241.0" x2="298.0" y2="241.0" stroke="#C2410C" stroke-width="3" stroke-linecap="round"/>
+<line x1="190.0" y1="160.0" x2="190.0" y2="241.0" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="190.0" y1="160.0" x2="298.0" y2="241.0" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
+<polyline points="190.0,229.0 202.0,229.0 202.0,241.0" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="190.0" cy="160.0" r="4" fill="#1F2937"/>
+<text x="190.0" y="148.0" font-family="Arial, Helvetica, sans-serif" font-size="16.8" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">O₁</text>
+<text x="176.0" y="206.1" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#1F2937" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">3</text>
+<text x="258.0" y="194.1" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#2563EB" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">5</text>
+<text x="244.0" y="263.6" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#C2410C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">4</text>
+<text x="136.0" y="263.6" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#C2410C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">4</text>
+<text x="190.0" y="333.6" font-family="Arial, Helvetica, sans-serif" font-size="15.6" fill="#C2410C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">хорда 4 + 4 = 8</text>
+</svg>
