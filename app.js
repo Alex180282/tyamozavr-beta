@@ -65,10 +65,10 @@ const praise = () => rnd(PRAISE.concat(sx(['Ти впорався!', 'Так т�
 // клас: історію з 1945 року (ІУ-26 і далі) проходять в 11 класі, тож учням 10 класу і молодшим план її не дає.
 // Математика: комбінаторика, логарифми, інтеграл, многогранники, тіла обертання і координати в просторі – теж 11 клас.
 // Мову до НМТ вивчають до 9 класу включно, тож вона не обмежується.
-// S.grade: 10 (10 клас або молодший), 11, 12 (школу закінчено), 0 – не вказано
+// S.grade: 8, 9 (шкільний курс, див. COURSE), 10, 11, 12 (школу закінчено), 0 – не вказано
 const gradeOf = code => /^(ІУ-(2[6-9]|3\d)|МА-(10|13|15|21|22|23))/.test(String(code)) ? 11 : 0;
-const studied = code => S.grade !== 10 || gradeOf(code) < 11;
-const GRADES = [[10, '10 клас або молодший'], [11, '11 клас'], [12, 'Школу вже закінчено']];
+const studied = code => !S.grade || S.grade > 10 || gradeOf(code) < 11;
+const GRADES = [[8, '8 клас'], [9, '9 клас'], [10, '10 клас'], [11, '11 клас'], [12, 'Школу вже закінчено']];
 const JOKES = [
   'Ще кілька таких – і я вилуплюся вдруге.',
   'Ця відповідь смачніша за кісточку. Майже.',
@@ -347,6 +347,22 @@ async function getJSON(path, opts) {
 let CAT = null;
 const TOP = {}, SUB = {}, PACK = {}, LOADING = {}, TASK = {};
 const ORDER = {uk_lang: [], history: [], math: [], geo: [], en: []};
+// шкільний курс математики за класами: тема курсу – це добірка підтем (зі спільних з НМТ тем і з тем, що є лише в курсі – позначка s)
+const COURSE = {};
+const schoolG = () => COURSE[S.grade] ? S.grade : 0;
+const inNmt = s => !(TOP[s.topic] || {}).s;
+function loadCourses() {
+  for (const c of (CAT.subjects.math || {}).courses || []) {
+    const parts = c.parts.map((p, i) => ({title: p.title, topics: p.topics.map((t, j) => {
+      const subs = t.subs.map(x => SUB[x]).filter(Boolean), code = `К${c.g}-${i + 1}.${j + 1}`;
+      return TOP[code] = {code, title: t.title, subs, n: subs.reduce((a, s) => a + s.ids.length, 0), subj: 'math', course: c.g};
+    })}));
+    // у школі алгебру й геометрію вивчають паралельно, тож план чергує їхні теми
+    const mix = [], len = Math.max(...parts.map(p => p.topics.length));
+    for (let k = 0; k < len; k++) parts.forEach(p => { if (p.topics[k]) mix.push(...p.topics[k].subs); });
+    COURSE[c.g] = {parts, subs: mix};
+  }
+}
 async function loadCatalog() {
   CAT = await getJSON('data/catalog.json', {cache: 'no-cache'});
   for (const subj of Object.keys(SUBJ)) {
@@ -354,6 +370,7 @@ async function loadCatalog() {
     ts.forEach(t => { t.subj = subj; TOP[t.code] = t; t.subs.forEach(s => { s.topic = t.code; s.subj = subj; SUB[s.code] = s; }); });
     ORDER[subj] = ts.slice().sort((a, b) => a.prio - b.prio);
   }
+  loadCourses();
   // предмет, якого немає в каталозі (ще наповнюється), ховаємо повністю
   for (const subj of Object.keys(SUBJ)) if (!CAT.subjects[subj]) { delete SUBJ[subj]; const i = ELECTIVE.indexOf(subj); if (i >= 0) ELECTIVE.splice(i, 1); }
 }
@@ -536,10 +553,10 @@ const focusLabel = s => {
   return shortTitle(s.title);
 };
 const FQ_CLS = {'майже щоразу': 'fq3', 'часто': 'fq2', 'іноді': 'fq1', 'рідко': 'fq0'};
-const fqPill = s => s.ft ? `<span class="fq ${FQ_CLS[s.ft] || 'fq0'}" title="Як часто ця підтема трапляється на НМТ">${s.ft === 'майже щоразу' ? 'на НМТ майже щоразу' : s.ft === 'рідко' ? 'на НМТ рідко' : 'на НМТ ' + s.ft}</span>` : '';
+const fqPill = s => s.ft && inNmt(s) && !(s.subj === 'math' && schoolG()) ? `<span class="fq ${FQ_CLS[s.ft] || 'fq0'}" title="Як часто ця підтема трапляється на НМТ">${s.ft === 'майже щоразу' ? 'на НМТ майже щоразу' : s.ft === 'рідко' ? 'на НМТ рідко' : 'на НМТ ' + s.ft}</span>` : '';
 const pctOf = (a, b) => b ? Math.round(a / b * 100) : 0;
 const subjProg = subj => {
-  const topics = CAT.subjects[subj].topics.filter(t => t.n);
+  const topics = subj === 'math' && schoolG() ? COURSE[schoolG()].parts.flatMap(p => p.topics) : CAT.subjects[subj].topics.filter(t => t.n && !t.s);
   const total = topics.reduce((a, t) => a + t.n, 0), solved = topics.reduce((a, t) => a + topicStat(t).solved, 0);
   return {total, solved, pct: pctOf(solved, total)};
 };
@@ -553,33 +570,37 @@ SCREENS.subjects = () => {
 };
 SCREENS.subject = p => {
   const subj = CAT.subjects[p.subj] ? p.subj : 'uk_lang';
-  const topics = CAT.subjects[subj].topics;
-  view.innerHTML = `${topbar(SUBJ[subj].name, 'subjects')}
-  ${topics.map(t => {
+  const cs = subj === 'math' ? Object.keys(COURSE) : [];
+  const g = cs.length ? +(p.g ?? schoolG()) : 0;
+  const row = t => {
     const st = topicStat(t), off = !t.n, pr = st.total ? pctOf(st.solved, st.total) : 0;
     return `<button class="topic ${off ? 'off' : ''}" data-go="topic" data-code="${t.code}" ${off ? 'disabled' : ''}>
       <span><b>${esc(t.title)}</b>${st.gaps ? `<span class="state gap">є прогалини</span>` : ''}</span>
       <span class="pct">${off ? '<span class="pill line">скоро</span>' : `${pr}%`}</span>
       ${off ? '' : `<span class="bar"><i style="width:${pr}%"></i></span>`}
     </button>`;
-  }).join('')}`;
+  };
+  view.innerHTML = `${topbar(SUBJ[subj].name, 'subjects')}
+  ${cs.length ? `<div class="chips-row" role="group" aria-label="Програма">${[[0, 'НМТ'], ...cs.map(x => [+x, x + ' клас'])].map(([k, l]) => `<button data-go="subject" data-subj="${subj}" data-g="${k}" class="${k === g ? 'on' : ''}" aria-pressed="${k === g}">${l}</button>`).join('')}</div>` : ''}
+  ${g && COURSE[g] ? COURSE[g].parts.map(x => `<h2 class="h">${esc(x.title)}</h2>${x.topics.map(row).join('')}`).join('') : CAT.subjects[subj].topics.filter(t => !t.s).map(row).join('')}`;
 };
 SCREENS.topic = p => {
   const t = TOP[p.code];
   const st = topicStat(t);
   const subs = t.subs.filter(s => s.ids.length);
-  view.innerHTML = `${topbar(SUBJ[t.subj].short, 'subject')}
+  view.innerHTML = `${topbar(t.course ? `Математика · ${t.course} клас` : SUBJ[t.subj].short, 'subject')}
   <h1 class="title">${esc(t.title)}</h1>
   ${t.n ? `<section class="card"><div class="between"><span class="muted small">Розв'язано ${st.solved} з ${st.total}</span>${st.pct !== null ? `<span class="pill ${st.pct >= 80 ? 'mint' : st.pct < 60 ? 'peach' : 'butter'}">${st.pct}% правильних</span>` : ''}</div>
     <div class="bar" style="margin:10px 0 4px"><i style="width:${pctOf(st.solved, st.total)}%"></i></div>
     <button class="btn primary wide big" data-act="trainTopic" data-code="${t.code}">${st.solved ? 'Продовжити' : 'Почати'}</button>
-    ${t.theory ? `<button class="btn quiet wide" data-go="theory" data-code="${t.code}">Теорія</button>` : ''}</section>
+    ${t.theory ? `<button class="btn quiet wide" data-go="theory" data-code="${t.code}">Теорія</button>` : ''}
+    ${t.course ? fold('Теорія', `<div class="card list">${subs.map(s => `<button class="lrow" data-go="theory" data-code="${s.topic}" data-sub="${s.code}"><span class="grow">${esc(s.title)}</span><span class="chev">›</span></button>`).join('')}</div>`) : ''}</section>
   ${subs.length > 1 ? `<h2 class="h">Або окрема частина теми</h2><div class="card list">${subs.map(s => {
     const ss = subStat(s.code), gap = isGap(s.code);
     return `<button class="lrow" data-act="trainSub" data-code="${s.code}"><span class="grow">${esc(s.title)}</span>${gap ? '<span class="state gap">прогалина</span>' : ss.n ? `<span class="muted small">${ss.pct}%</span>` : ''}<span class="chev">›</span></button>`;
   }).join('')}</div>` : ''}` :
     `<div class="card empty">${dino('hi')}<p>Цю тему ще наповнюємо.</p></div>`}`;
-  const b = $('.top .icon'); if (b) b.dataset.subj = t.subj;
+  const b = $('.top .icon'); if (b) { b.dataset.subj = t.subj; if (t.course) b.dataset.g = t.course; }
 };
 SCREENS.theory = async p => {
   const t = TOP[p.code];
@@ -594,7 +615,7 @@ SCREENS.theory = async p => {
     ${sp ? simpleCard(sp) : th.intro ? `<p class="muted">${esc(th.intro)}</p>` : ''}
     ${rules.map((r, i) => sp || i ? fold(esc(r.title), ruleHtml(r.text), 'rule') : `<section class="card rule"><h3>${esc(r.title)}</h3>${ruleHtml(r.text)}</section>`).join('')}
     ${!p.sub && th.simple ? fold('Простими словами', t.subs.filter(s => th.simple[s.code]).map(s => simpleCard(th.simple[s.code], s.title)).join(''), 'rule') : ''}
-    <button class="btn primary wide big" data-act="${p.back ? 'resume' : 'trainTopic'}" data-code="${t.code}">${p.back ? 'До завдання' : 'До завдань'}</button>`;
+    <button class="btn primary wide big" data-act="${p.back ? 'resume' : p.sub ? 'trainSub' : 'trainTopic'}" data-code="${p.sub && !p.back ? p.sub : t.code}">${p.back ? 'До завдання' : 'До завдань'}</button>`;
   const b = $('.top .icon'); if (b) b.dataset.code = p.code;
 };
 
@@ -621,7 +642,7 @@ SCREENS.mistakes = () => {
 function cheapest() {
   const rows = [];
   for (const s of Object.values(SUB)) {
-    if (!s.ids.length || !studied(s.code) || !mySubj().includes(s.subj)) continue;
+    if (!s.ids.length || !studied(s.code) || !inNmt(s) || !mySubj().includes(s.subj)) continue;
     rows.push({s, ss: subStat(s.code), score: (s.v || s.l || 0.05) / MAXPTS[s.subj] * (1 - mastery(s.code))});
   }
   return rows.filter(r => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
@@ -814,7 +835,7 @@ function subValue(s) {
   return v * (1 - mastery(s.code)) / (1 + 0.35 * todayCount(s));
 }
 function rankedSubs(subj) {
-  return Object.values(SUB).filter(s => s.subj === subj && s.ids.length && studied(s.code)).map(s => [s, subValue(s)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  return Object.values(SUB).filter(s => s.subj === subj && s.ids.length && inNmt(s) && studied(s.code)).map(s => [s, subValue(s)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
 }
 const isDue = id => S.t[id] && S.t[id][4] && S.t[id][4] <= TD();
 
@@ -831,6 +852,8 @@ const ddOf = (s, id) => +((s.dd || '')[s.ids.indexOf(id)] || 2);
 const hasFresh = s => s.ids.some(id => !solved(id));
 function nextBlockCode(subj, prev = null, skip = []) {
   const ok = s => s.ids.length && hasFresh(s) && !learned(s.code) && s.code !== prev && !skip.includes(s.code);
+  // 8 і 9 клас: математика йде за шкільною програмою, а не за частотою на НМТ
+  if (subj === 'math' && schoolG()) return (COURSE[schoolG()].subs.find(ok) || {}).code || null;
   const ranked = rankedSubs(subj).filter(ok);
   if (!ranked.length) return null;
   const best = subValue(ranked[0]), worth = s => ok(s) && subValue(s) >= best * 0.4;
@@ -1240,7 +1263,7 @@ SCREENS.simStart = async p => {
   <div class="chips-row">${mySubj().filter(s => FORMAT[s]).map(s => `<button data-go="simStart" data-subj="${s}" class="${s === subj ? 'on' : ''}" aria-pressed="${s === subj}">${SUBJ[s].short}</button>`).join('')}</div>
   <div class="res" style="padding-top:0">${dino('hi')}<h1 class="title" style="text-align:center">${SUBJ[subj].name}</h1></div>
   <section class="card"><p style="margin:0" class="big">${SIMN(subj)} ${zavd(SIMN(subj))} · 60 хвилин</p>
-  ${fold('Як це влаштовано', `<p class="small">${subj === 'en' ? '32 завдання в шести текстах' : `${SIMN(subj)} ${zavd(SIMN(subj))}`} як на НМТ: ${fmtTxt}. Відповіді можна змінювати, а результат і пояснення побачите в кінці.</p>${subj === 'history' && S.grade === 10 ? '<p class="muted small">На справжньому НМТ є й історія з 1945 року, тож у симуляторі вона теж трапиться.</p>' : ''}${subj === 'math' && S.grade === 10 ? '<p class="muted small">На справжньому НМТ є й теми 11 класу (логарифми, інтеграл, комбінаторика, многогранники, тіла обертання), тож у симуляторі вони теж трапляться.</p>' : ''}${lacks.length || all.length < (subj === 'en' ? 6 : SIMN(subj)) ? `<p class="muted small">Поки база наповнюється, тест збираємо з наявних тем.</p>` : ''}`)}
+  ${fold('Як це влаштовано', `<p class="small">${subj === 'en' ? '32 завдання в шести текстах' : `${SIMN(subj)} ${zavd(SIMN(subj))}`} як на НМТ: ${fmtTxt}. Відповіді можна змінювати, а результат і пояснення побачите в кінці.</p>${subj === 'history' && S.grade && S.grade < 11 ? '<p class="muted small">На справжньому НМТ є й історія з 1945 року, тож у симуляторі вона теж трапиться.</p>' : ''}${subj === 'math' && S.grade === 10 ? '<p class="muted small">На справжньому НМТ є й теми 11 класу (логарифми, інтеграл, комбінаторика, многогранники, тіла обертання), тож у симуляторі вони теж трапляться.</p>' : ''}${lacks.length || all.length < (subj === 'en' ? 6 : SIMN(subj)) ? `<p class="muted small">Поки база наповнюється, тест збираємо з наявних тем.</p>` : ''}`)}
   <button class="btn primary wide big" data-act="simGo" data-subj="${subj}" ${all.length < (subj === 'en' ? 3 : 10) ? 'disabled' : ''}>Почати тест</button></section>`;
 };
 // зважений випадковий порядок: частіші на НМТ теми й підтеми потрапляють у симулятор частіше
@@ -1248,7 +1271,7 @@ const wkey = w => Math.pow(Math.random(), 1 / Math.max(w, 0.02));
 // англійська: шість наборів у порядку НМТ (1–5, 6–10, 11–16, 17–22, 23–27, 28–32)
 const EN_SIM = [['АН-01.1'], ['АН-02.1'], ['АН-03.1'], ['АН-04.1'], ['АН-05.1', 'АН-05.2'], ['АН-06.1']];
 // фундамент 5–7 класу (теми з позначкою b) – лише для підтягування, у тест НМТ він не потрапляє
-const simPool = subj => Object.values(TASK).filter(t => t.subject === subj && !(TOP[t.topic] || {}).b);
+const simPool = subj => Object.values(TASK).filter(t => t.subject === subj && !(TOP[t.topic] || {}).b && !(TOP[t.topic] || {}).s);
 async function buildSim(subj) {
   await ensureSubject(subj);
   const all = simPool(subj);
@@ -1464,7 +1487,9 @@ const ACT = {
   blkGo: () => blkGo(),
   blkSkip: () => blkSkip(),
   psubj: el => { S.psubj = el.dataset.s; save(); go('today', {keepScroll: true}); },
-  trainTopic: el => startSession(topicQueue(el.dataset.code), 'topic'),
+  // тема шкільного курсу йде по порядку: перша ще не засвоєна підтема; тема НМТ – потроху з усіх підтем
+  trainTopic: el => { const t = TOP[el.dataset.code], s = t.course && (t.subs.find(x => !learned(x.code)) || t.subs[0]);
+    return s ? startSession(subQueue(s.code), 'sub') : startSession(topicQueue(t.code), 'topic'); },
   trainSub: el => startSession(subQueue(el.dataset.code), 'sub'),
   trainIds: el => {
     const k = el.dataset.kind;

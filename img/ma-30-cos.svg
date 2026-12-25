@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" role="img"><rect width="420" height="270" fill="#FFFFFF"/>
+<polygon points="150.0,215.0 375.0,215.0 82.5,98.1" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="136.3" y="231.2" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" text-anchor="middle" font-style="italic">A</text>
+<text x="391.6" y="224.8" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" text-anchor="middle" font-style="italic">B</text>
+<text x="68.2" y="94.9" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" text-anchor="middle" font-style="italic">C</text>
+<text x="100.3" y="156.5" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#2563EB" text-anchor="middle">3</text>
+<text x="262.5" y="239.0" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#2563EB" text-anchor="middle">5</text>
+<path d="M138.0,194.2 A24,24 0 0 1 174.0,215.0" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="174.0" y="179.5" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#C2410C" text-anchor="middle">120°</text>
+</svg>

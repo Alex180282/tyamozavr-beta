@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" role="img"><rect width="420" height="270" fill="#FFFFFF"/>
+<polygon points="60.0,220.0 360.0,220.0 145.0,72.8" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="44.1" y="232.1" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" text-anchor="middle" font-style="italic">A</text>
+<text x="376.3" y="230.7" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" text-anchor="middle" font-style="italic">B</text>
+<text x="138.1" y="63.3" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" text-anchor="middle" font-style="italic">C</text>
+<text x="74.5" y="146.4" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#2563EB" text-anchor="middle">8 км</text>
+<text x="210.0" y="244.0" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#2563EB" text-anchor="middle">15 км</text>
+<path d="M72.0,199.2 A24,24 0 0 1 84.0,220.0" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="99.8" y="203.1" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#C2410C" text-anchor="middle">60°</text>
+</svg>

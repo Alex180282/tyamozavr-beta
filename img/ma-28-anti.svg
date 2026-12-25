@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 300" role="img"><rect width="430" height="300" fill="#FFFFFF"/>
+<polygon points="40.0,255.0 402.5,255.0 224.3,50.3" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="156.0" y1="255.0" x2="132.2" y2="152.6" stroke="#C2410C" stroke-width="3" stroke-linecap="round"/>
+<text x="26.0" y="265.0" font-family="Arial, Helvetica, sans-serif" font-size="17.7" fill="#1F2937" text-anchor="middle" font-style="italic">A</text>
+<text x="416.5" y="265.0" font-family="Arial, Helvetica, sans-serif" font-size="17.7" fill="#1F2937" text-anchor="middle" font-style="italic">B</text>
+<text x="224.3" y="40.3" font-family="Arial, Helvetica, sans-serif" font-size="17.7" fill="#1F2937" text-anchor="middle" font-style="italic">C</text>
+<text x="156.0" y="279.0" font-family="Arial, Helvetica, sans-serif" font-size="17.7" fill="#1F2937" text-anchor="middle" font-style="italic">D</text>
+<text x="118.2" y="148.6" font-family="Arial, Helvetica, sans-serif" font-size="17.7" fill="#1F2937" text-anchor="middle" font-style="italic">E</text>
+<path d="M132.0,255.0 A24,24 0 0 1 150.6,231.6" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M240.1,68.4 A24,24 0 0 1 208.3,68.1" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="98.0" y="278.0" font-family="Arial, Helvetica, sans-serif" font-size="17.7" fill="#1F2937" text-anchor="middle">4</text>
+<text x="72.1" y="203.8" font-family="Arial, Helvetica, sans-serif" font-size="17.7" fill="#1F2937" text-anchor="middle">5</text>
+<text x="164.3" y="101.4" font-family="Arial, Helvetica, sans-serif" font-size="17.7" fill="#1F2937" text-anchor="middle">5</text>
+</svg>

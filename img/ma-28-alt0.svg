@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" role="img"><rect width="440" height="260" fill="#FFFFFF"/>
+<polygon points="35.0,215.0 405.0,215.0 153.4,42.4" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="153.4" y1="42.4" x2="153.4" y2="215.0" stroke="#C2410C" stroke-width="2.5" stroke-linecap="round"/>
+<polyline points="145.5,53.9 157.0,61.9 164.9,50.3" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="153.4,201.0 167.4,201.0 167.4,215.0" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="21.0" y="225.0" font-family="Arial, Helvetica, sans-serif" font-size="18.1" fill="#1F2937" text-anchor="middle" font-style="italic">A</text>
+<text x="419.0" y="225.0" font-family="Arial, Helvetica, sans-serif" font-size="18.1" fill="#1F2937" text-anchor="middle" font-style="italic">B</text>
+<text x="153.4" y="32.4" font-family="Arial, Helvetica, sans-serif" font-size="18.1" fill="#1F2937" text-anchor="middle" font-style="italic">C</text>
+<text x="153.4" y="241.0" font-family="Arial, Helvetica, sans-serif" font-size="18.1" fill="#1F2937" text-anchor="middle" font-style="italic">H</text>
+</svg>

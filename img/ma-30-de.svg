@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" role="img"><rect width="420" height="270" fill="#FFFFFF"/>
+<polygon points="45.0,225.0 375.0,225.0 208.9,29.7" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="29.2" y="237.3" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" text-anchor="middle" font-style="italic">A</text>
+<text x="390.8" y="237.3" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" text-anchor="middle" font-style="italic">B</text>
+<text x="208.8" y="18.7" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" text-anchor="middle" font-style="italic">C</text>
+<line x1="210.0" y1="225.0" x2="143.3" y2="107.8" stroke="#C2410C" stroke-width="3" stroke-linecap="round"/>
+<circle cx="210.0" cy="225.0" r="4" fill="#1F2937"/>
+<circle cx="143.3" cy="107.8" r="4" fill="#1F2937"/>
+<text x="210.0" y="249.0" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" text-anchor="middle" font-style="italic">D</text>
+<text x="127.3" y="103.8" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#1F2937" text-anchor="middle" font-style="italic">E</text>
+</svg>

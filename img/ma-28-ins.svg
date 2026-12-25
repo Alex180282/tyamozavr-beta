@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 330" role="img"><rect width="400" height="330" fill="#FFFFFF"/>
+<circle cx="200.0" cy="165.0" r="130.0" fill="none" stroke="#1F2937" stroke-width="2.5"/>
+<polygon points="70.0,165.0 244.5,42.8 330.0,165.0 283.6,264.6" fill="none" stroke="#1F2937" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="70.0" y1="165.0" x2="330.0" y2="165.0" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+<circle cx="200.0" cy="165.0" r="4" fill="#1F2937"/>
+<text x="200.0" y="188.0" font-family="Arial, Helvetica, sans-serif" font-size="16.5" fill="#1F2937" text-anchor="middle" font-style="italic">O</text>
+<text x="52.0" y="170.8" font-family="Arial, Helvetica, sans-serif" font-size="16.5" fill="#1F2937" text-anchor="middle" font-style="italic">A</text>
+<text x="250.6" y="31.7" font-family="Arial, Helvetica, sans-serif" font-size="16.5" fill="#1F2937" text-anchor="middle" font-style="italic">B</text>
+<text x="348.0" y="170.8" font-family="Arial, Helvetica, sans-serif" font-size="16.5" fill="#1F2937" text-anchor="middle" font-style="italic">C</text>
+<text x="295.1" y="284.1" font-family="Arial, Helvetica, sans-serif" font-size="16.5" fill="#1F2937" text-anchor="middle" font-style="italic">D</text>
+<path d="M102.8,142.1 A40,40 0 0 1 110.0,165.0" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="132.9" y="150.9" font-family="Arial, Helvetica, sans-serif" font-size="16.5" fill="#C2410C" text-anchor="middle">35°</text>
+<path d="M122.0,165.0 A52,52 0 0 1 117.1,187.0" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="146.0" y="188.3" font-family="Arial, Helvetica, sans-serif" font-size="16.5" fill="#C2410C" text-anchor="middle">25°</text>
+</svg>
