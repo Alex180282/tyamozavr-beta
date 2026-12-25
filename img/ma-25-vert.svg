@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" role="img"><rect width="420" height="250" fill="#FFFFFF"/>
+<line x1="395.0" y1="125.0" x2="25.0" y2="125.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="349.8" y1="19.7" x2="70.2" y2="230.3" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M243.5,99.7 A42,42 0 0 1 252.0,125.0" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="282.3" y="107.6" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#C2410C" text-anchor="middle">37°</text>
+<path d="M176.5,150.3 A42,42 0 0 1 168.0,125.0" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="145.3" y="152.1" font-family="Arial, Helvetica, sans-serif" font-size="17.3" fill="#2563EB" text-anchor="middle" font-weight="700">1</text>
+<circle cx="210.0" cy="125.0" r="4" fill="#1F2937"/>
+</svg>
