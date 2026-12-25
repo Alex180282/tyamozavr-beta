@@ -51,7 +51,7 @@
 <text x="392.0" y="206.5" font-size="14" font-style="italic" fill="#2B6CB0">р. Рось</text>
 <circle cx="239.5" cy="230.9" r="2.2" fill="#2B6CB0"/><text x="244.5" y="243.9" font-size="12" fill="#2B6CB0">119,1</text>
 <path d="M381.7,63.6 l5,9 h-10z" fill="#111"/><text x="389.7" y="66.6" font-size="13" font-weight="600" fill="#111">201,1</text>
-<text x="389.7" y="81.6" font-size="12" font-style="italic" fill="#111">г. Кам'яна</text>
+<text x="389.7" y="81.6" font-size="12" font-style="italic" fill="#111">г. Кам’яна</text>
 <circle cx="456.2" cy="278.7" r="2.4" fill="#111"/><text x="462.2" y="282.7" font-size="12" fill="#111">136</text>
 <text x="426.2" y="333.4" font-size="12" font-style="italic" fill="#2F6B22">ур. Липник</text>
 <rect x="270.5" y="345.3" width="8" height="6" fill="#F2A65A" stroke="#7A4A1A" stroke-width="0.8"/>
