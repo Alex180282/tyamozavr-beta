@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" role="img"><rect width="480" height="330" fill="#FFFFFF"/>
+<path d="M150,165 L150.0,40.0 A125,125 0 0 1 251.1,238.5 Z" fill="#BFDBFE" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="223.5" y="133.7" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="middle">35 %</text>
+<rect x="298.0" y="68.0" width="22.0" height="22.0" fill="#BFDBFE" stroke="#1F2937" stroke-width="1.5"/>
+<text x="330.0" y="86.2" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="start">сон</text>
+<path d="M150,165 L251.1,238.5 A125,125 0 0 1 48.9,238.5 Z" fill="#FDE68A" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="150.0" y="253.7" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="middle">30 %</text>
+<rect x="298.0" y="112.0" width="22.0" height="22.0" fill="#FDE68A" stroke="#1F2937" stroke-width="1.5"/>
+<text x="330.0" y="130.2" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="start">навчання</text>
+<path d="M150,165 L48.9,238.5 A125,125 0 0 1 25.0,165.0 Z" fill="#BBF7D0" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="71.5" y="196.7" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="middle">10 %</text>
+<rect x="298.0" y="156.0" width="22.0" height="22.0" fill="#BBF7D0" stroke="#1F2937" stroke-width="1.5"/>
+<text x="330.0" y="174.2" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="start">спорт</text>
+<path d="M150,165 L25.0,165.0 A125,125 0 0 1 150.0,40.0 Z" fill="#FECACA" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="91.7" y="112.8" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="middle">25 %</text>
+<rect x="298.0" y="200.0" width="22.0" height="22.0" fill="#FECACA" stroke="#1F2937" stroke-width="1.5"/>
+<text x="330.0" y="218.2" font-family="Arial, Helvetica, sans-serif" font-size="17.6" fill="#1F2937" text-anchor="start">решта</text>
+</svg>
