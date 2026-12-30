@@ -180,7 +180,7 @@ function save() { S.upd = Date.now(); saveLocal(); sync.push(); }
 // профіль учня (нік + PIN), стан прогресу з версіями і журнал відповідей для вчителя.
 const SYNC_URL = (document.querySelector('meta[name="tz-sync"]') || {}).content || '';
 const UKEY = 'tz_user', EVKEY = 'tz_evq';
-const MODE_NAME = {plan: 'план дня', topic: 'тема', sub: 'підтема', due: 'повторення', wrong: 'помилки', repair: 'прогалина', similar: 'схоже завдання', sim: 'симулятор'};
+const MODE_NAME = {plan: 'план дня', topic: 'тема', sub: 'підтема', due: 'повторення', wrong: 'помилки', repair: 'прогалина', similar: 'схоже завдання', sim: 'симулятор', diag: 'діагностика'};
 let USER = null, EVQ = [];
 try { USER = JSON.parse(localStorage.getItem(UKEY) || 'null'); EVQ = JSON.parse(localStorage.getItem(EVKEY) || '[]'); } catch (e) {}
 const saveUser = () => { try { USER ? localStorage.setItem(UKEY, JSON.stringify(USER)) : localStorage.removeItem(UKEY); } catch (e) {} };
@@ -207,7 +207,8 @@ function mergeState(rem, loc) {
   if ((loc.lastDay || 0) > (m.lastDay || 0)) { m.lastDay = loc.lastDay; m.streak = loc.streak; m.plan = loc.plan; }
   const seen = new Set((m.sims || []).map(x => JSON.stringify(x)));
   m.sims = (m.sims || []).concat((loc.sims || []).filter(x => !seen.has(JSON.stringify(x))));
-  for (const k of ['onb']) m[k] = rem[k] || loc[k];
+  for (const k of ['onb', 'buy', 'ofr']) if (rem[k] || loc[k]) m[k] = rem[k] || loc[k];
+  for (const [k, f] of Object.entries(loc.fc || {})) if (!m.fc || !m.fc[k] || f.d >= m.fc[k].d) m.fc = Object.assign({}, m.fc, {[k]: f});
   for (const k of ['grade', 'sex', 'elect', 'ava', 'outfit']) m[k] = m[k] || loc[k];
   m.upd = Math.max(rem.upd || 0, loc.upd || 0, Date.now());
   return m;
@@ -527,6 +528,8 @@ SCREENS.today = () => {
   view.innerHTML = `${brand()}
   <header class="hello">${TD() % 2 ? pal('tyamka', 'wave') : dino('hi', 'wave')}<div class="bubble"><b>${greeting()}</b>${fin ? 'План виконано. Я пишаюся!' : S.streak > 1 && S.lastDay >= TD() - 1 ? `${S.streak} ${plural(S.streak, 'день', 'дні', 'днів')} поспіль. Так тримати!` : 'Почнімо?'}</div></header>
   ${meetCard()}
+  ${simResumeRow()}
+  ${Object.keys(S.t).length ? '' : fcRow(ps)}
   <section class="card plan">
     <div class="chips-row" role="group" aria-label="Предмет">${mySubj().map(k => `<button data-act="psubj" data-s="${k}" class="${k === ps ? 'on' : ''}" aria-pressed="${k === ps}">${SUBJ[k].short}</button>`).join('')}</div>
     <div class="between"><h2>План на сьогодні</h2><span class="pill ${fin ? 'mint' : 'line'}">${done} з ${S.goal}</span></div>
@@ -534,8 +537,9 @@ SCREENS.today = () => {
     ${nf ? `<p class="next">Тема: <b>${esc(focusLabel(nf))}</b></p>` : `<p class="next">Усі теми засвоєно. Спробуй симулятор!</p>`}
     <button class="btn primary wide big" data-act="plan">${fin ? 'Ще кілька завдань' : pl.done ? 'Продовжити' : 'Почати'}</button>
   </section>
+  ${Object.keys(S.t).length ? fcRow(ps) : ''}
   ${fix ? `<button class="rowbtn" data-go="mistakes"><span class="ic peach">${ICON.repeat}</span><span><b>Виправити помилки</b></span><span class="pill peach">${fix}</span></button>` : ''}
-  <button class="rowbtn" data-go="simStart"><span class="ic pri">${ICON.timer}</span><span><b>Симулятор НМТ</b><span class="muted small">як справжній тест</span></span><span class="chev">›</span></button>
+  <button class="rowbtn" data-go="simStart"><span class="ic pri">${ICON.timer}</span><span><b>Пробний НМТ</b><span class="muted small">один предмет або всі чотири</span></span><span class="chev">›</span></button>
   <div class="grid2 mini">
     <button class="tile" data-go="timeline"><span class="ic butter">${ICON.line}</span><b>Стрічка часу</b></button>
     <button class="tile" data-go="calc"><span class="ic mint">${ICON.calc}</span><b>Калькулятор бала</b></button>
@@ -1254,14 +1258,20 @@ let SIM = null;
 SCREENS.simStart = async p => {
   const subj = FORMAT[p.subj] ? p.subj : FORMAT[SCREENS.simStart.last] ? SCREENS.simStart.last : 'uk_lang';
   SCREENS.simStart.last = subj;
-  view.innerHTML = `${topbar('Симулятор НМТ')}<p class="muted">Завантаження…</p>`;
+  view.innerHTML = `${topbar('Пробний НМТ')}<p class="muted">Завантаження…</p>`;
   await ensureSubject(subj);
   const all = simPool(subj);
   const lacks = FORMAT[subj].filter(([ty, n]) => all.filter(t => t.type === ty).length < n);
   const fmtTxt = FMT_TXT[subj];
-  view.innerHTML = `${topbar('Симулятор НМТ')}
+  const els = ELECTIVE.filter(k => FORMAT[k] && mySubj().includes(k)), els2 = els.length ? els : ELECTIVE.filter(k => FORMAT[k]);
+  if (!els2.includes(SCREENS.simStart.el)) SCREENS.simStart.el = els2[0];
+  view.innerHTML = `${topbar('Пробний НМТ')}
+  ${simResumeRow()}
+  <section class="card"><b class="big">Повний НМТ</b><p class="muted small">Чотири предмети: два блоки по 120 хвилин і перерва.</p>
+    ${els2.length > 1 ? `<div class="chips-row" role="group" aria-label="Предмет на вибір">${els2.map(k => `<button data-act="fullEl" data-s="${k}" class="${k === SCREENS.simStart.el ? 'on' : ''}" aria-pressed="${k === SCREENS.simStart.el}">${SUBJ[k].short}</button>`).join('')}</div>` : ''}
+    <button class="btn primary wide" style="margin-bottom:0" data-act="fullGo">Почати повний НМТ</button></section>
+  <h2 class="h">Або один предмет</h2>
   <div class="chips-row">${mySubj().filter(s => FORMAT[s]).map(s => `<button data-go="simStart" data-subj="${s}" class="${s === subj ? 'on' : ''}" aria-pressed="${s === subj}">${SUBJ[s].short}</button>`).join('')}</div>
-  <div class="res" style="padding-top:0">${dino('hi')}<h1 class="title" style="text-align:center">${SUBJ[subj].name}</h1></div>
   <section class="card"><p style="margin:0" class="big">${SIMN(subj)} ${zavd(SIMN(subj))} · 60 хвилин</p>
   ${fold('Як це влаштовано', `<p class="small">${subj === 'en' ? '32 завдання в шести текстах' : `${SIMN(subj)} ${zavd(SIMN(subj))}`} як на НМТ: ${fmtTxt}. Відповіді можна змінювати, а результат і пояснення побачите в кінці.</p>${subj === 'history' && S.grade && S.grade < 11 ? '<p class="muted small">На справжньому НМТ є й історія з 1945 року, тож у симуляторі вона теж трапиться.</p>' : ''}${subj === 'math' && S.grade === 10 ? '<p class="muted small">На справжньому НМТ є й теми 11 класу (логарифми, інтеграл, комбінаторика, многогранники, тіла обертання), тож у симуляторі вони теж трапляться.</p>' : ''}${lacks.length || all.length < (subj === 'en' ? 6 : SIMN(subj)) ? `<p class="muted small">Поки база наповнюється, тест збираємо з наявних тем.</p>` : ''}`)}
   <button class="btn primary wide big" data-act="simGo" data-subj="${subj}" ${all.length < (subj === 'en' ? 3 : 10) ? 'disabled' : ''}>Почати тест</button></section>`;
@@ -1294,68 +1304,138 @@ async function buildSim(subj) {
   if (out.length < N) { const used = new Set(out.map(t => t.id)); out.push(...shuffle(all.filter(t => !used.has(t.id) && t.type === 'single')).slice(0, N - out.length)); }
   return out.slice(0, N).map(t => t.id);
 }
+// один предмет: 60 хвилин; повний НМТ: два блоки по 120 хвилин і перерва, усередині блоку предмети можна перемикати
+const SIMKEY = 'tz_sim', FULLMIN = 120, BREAKMIN = 20;
+function saveSim() { try { SIM && !SIM.done ? localStorage.setItem(SIMKEY, JSON.stringify(Object.assign({}, SIM, {confirm: false}))) : localStorage.removeItem(SIMKEY); } catch (e) {} }
+// незавершений тест (сторінку закрили чи оновили) – можна продовжити, годинник не зупиняється
+function savedSim() {
+  if (SIM && !SIM.done) return SIM;
+  try { const x = JSON.parse(localStorage.getItem(SIMKEY) || 'null'); return x && x.start && Date.now() - x.start < 12 * 3600e3 ? x : null; } catch (e) { return null; }
+}
+const simName = x => x.full ? 'Повний НМТ' : SUBJ[x.subj].name;
+function simLeft(x) { return x.full && x.brk ? 'перерва' : `ще ${Math.max(0, Math.ceil((x.dur - (Date.now() - x.start)) / 60000))} хв`; }
+const simResumeRow = () => { const x = savedSim(); return x && SUBJ[x.subj] ? `<button class="rowbtn" data-act="simResume"><span class="ic peach">${ICON.timer}</span><span><b>Продовжити тест</b><span class="muted small">${simName(x)} · ${simLeft(x)}</span></span><span class="chev">›</span></button>` : ''; };
+function simClock() { clearInterval(simGo.timer); simGo.timer = setInterval(tick, 1000); }
 async function simGo(subj) {
   const ids = await buildSim(subj);
   SIM = {subj, ids, i: 0, picks: {}, start: Date.now(), dur: 60 * 60 * 1000, confirm: false};
   if (R.name !== 'sim') pushNav('sim');
-  clearInterval(simGo.timer);
-  simGo.timer = setInterval(tick, 1000);
+  simClock(); saveSim(); simShow();
+}
+async function fullGo(el) {
+  const order = ['uk_lang', 'math', 'history', el], sets = {};
+  view.innerHTML = '<p class="muted" style="padding-top:40px;text-align:center">Готую чотири предмети…</p>';
+  for (const s of order) sets[s] = await buildSim(s);
+  SIM = {full: true, order, sets, pos: {}, block: 0, brk: 0, spent: [0, 0], picks: {}};
+  if (R.name !== 'sim') pushNav('sim');
+  fullBlock(0);
+}
+function fullBlock(b) {
+  const s = SIM.order[b * 2];
+  Object.assign(SIM, {block: b, brk: 0, subj: s, ids: SIM.sets[s], i: 0, start: Date.now(), dur: FULLMIN * 60000, confirm: false});
+  simClock(); saveSim(); simShow(); scrollTo(0, 0);
+}
+const blockSubj = () => SIM.order.slice(SIM.block * 2, SIM.block * 2 + 2);
+function simSwitch(s) {
+  SIM.pos[SIM.subj] = SIM.i;
+  Object.assign(SIM, {subj: s, ids: SIM.sets[s], i: SIM.pos[s] || 0, confirm: false});
+  saveSim(); simShow(); scrollTo(0, 0);
+}
+async function simResume() {
+  const x = savedSim(); if (!x) return go('today');
+  view.innerHTML = '<p class="muted" style="padding-top:40px;text-align:center">Завантаження…</p>';
+  await ensure(x.full ? Object.values(x.sets).flat() : x.ids);
+  SIM = x;
+  if (R.name !== 'sim') pushNav('sim');
+  if (x.full && x.brk) return simBreak();
+  simClock();
+  if (Date.now() - SIM.start >= SIM.dur) { toast('Час вийшов'); return simFinish(); }
   simShow();
 }
 function tick() {
   if (!SIM || SIM.done) return clearInterval(simGo.timer);
+  if (SIM.brk) {
+    const left = BREAKMIN * 60000 - (Date.now() - SIM.brk), el = $('#timer');
+    if (el) el.textContent = left > 0 ? mmss(left) : 'час';
+    return;
+  }
   const left = SIM.dur - (Date.now() - SIM.start);
   if (left <= 0) { toast('Час вийшов'); return simFinish(); }
   const el = $('#timer'); if (el) { el.textContent = mmss(left); el.classList.toggle('low', left < 5 * 60 * 1000); }
 }
 const mmss = ms => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const simDone = id => SIM.picks[id] != null && complete(TASK[id], SIM.picks[id]);
 function simShow() {
   R = {name: 'sim', p: {}}; tabsEl.hidden = true; document.querySelector('.app').classList.add('full');
   const t = TASK[SIM.ids[SIM.i]];
   const p = SIM.picks[t.id] ?? emptyPick(t);
-  const answered = SIM.ids.filter(id => SIM.picks[id] != null && complete(TASK[id], SIM.picks[id])).length;
-  const last = SIM.i === SIM.ids.length - 1;
+  const answered = SIM.ids.filter(simDone).length, last = SIM.i === SIM.ids.length - 1;
+  const bs = SIM.full ? blockSubj() : [], other = bs.find(s => s !== SIM.subj);
+  const empty = (SIM.full ? bs.flatMap(s => SIM.sets[s]) : SIM.ids).filter(id => !simDone(id)).length;
+  const goOther = last && other && SIM.sets[other].some(id => !simDone(id));
   view.innerHTML = `<div class="top"><button class="icon" data-act="simAsk" aria-label="Завершити">${ICON.back}</button>
-    <span class="top-title">${SUBJ[SIM.subj].short} · ${SIM.i + 1} з ${SIM.ids.length}</span>
+    <span class="top-title">${SIM.full ? '' : SUBJ[SIM.subj].short + ' · '}${SIM.i + 1} з ${SIM.ids.length}</span>
     <span class="timer" id="timer" style="margin-left:auto">${mmss(SIM.dur - (Date.now() - SIM.start))}</span></div>
+  ${SIM.full ? `<div class="chips-row" role="group" aria-label="Предмет">${bs.map(s => `<button data-act="simSwitch" data-s="${s}" class="${s === SIM.subj ? 'on' : ''}" aria-pressed="${s === SIM.subj}">${SUBJ[s].short}</button>`).join('')}</div>` : ''}
   <p class="meta-line">${typeName(t)} · ${maxOf(t)} ${plural(maxOf(t), 'бал', 'бали', 'балів')}</p>
   <h1 class="q${t.type === 'set' ? ' instr' : ''}">${esc(t.prompt || '')}</h1>
   ${srcBlock(t)}
   ${taskBody(t)}
-  <div class="row"><button class="btn quiet" data-act="simPrev" ${SIM.i ? '' : 'disabled'}>Назад</button><button class="btn primary" data-act="${last ? 'simAsk' : 'simNext'}">${last ? 'Завершити тест' : 'Далі'}</button></div>
-  <div class="cells">${SIM.ids.map((id, i) => `<button class="cell ${SIM.picks[id] != null && complete(TASK[id], SIM.picks[id]) ? 'done' : ''} ${i === SIM.i ? 'cur' : ''}" data-act="simJump" data-i="${i}" aria-label="Завдання ${i + 1}">${i + 1}</button>`).join('')}</div>
-  ${SIM.confirm ? `<section class="card"><p style="margin:0">${answered < SIM.ids.length ? `Без відповіді ще ${SIM.ids.length - answered}. ` : ''}Завершити тест і подивитися результат?</p><div class="row"><button class="btn quiet" data-act="simCancel">Ні, ще подумаю</button><button class="btn primary" data-act="simFinish">Завершити</button></div></section>` : `<p class="muted small">Відповіли на ${answered} з ${SIM.ids.length}. Відповіді можна змінювати до кінця тесту.</p>`}`;
+  <div class="row"><button class="btn quiet" data-act="simPrev" ${SIM.i ? '' : 'disabled'}>Назад</button><button class="btn primary" data-act="${goOther ? 'simSwitch' : last ? 'simAsk' : 'simNext'}" ${goOther ? `data-s="${other}"` : ''}>${goOther ? 'Далі: ' + SUBJ[other].short.toLowerCase() : last ? (SIM.full ? 'Завершити блок' : 'Завершити тест') : 'Далі'}</button></div>
+  <div class="cells">${SIM.ids.map((id, i) => `<button class="cell ${simDone(id) ? 'done' : ''} ${i === SIM.i ? 'cur' : ''}" data-act="simJump" data-i="${i}" aria-label="Завдання ${i + 1}">${i + 1}</button>`).join('')}</div>
+  ${SIM.confirm ? `<section class="card"><p style="margin:0">${empty ? `Без відповіді ще ${empty}. ` : ''}${SIM.full ? SIM.block ? 'Завершити НМТ і подивитися результат?' : 'Завершити перший блок? Повернутися до нього вже не можна.' : 'Завершити тест і подивитися результат?'}</p><div class="row"><button class="btn quiet" data-act="simCancel">Ні, ще подумаю</button><button class="btn primary" data-act="simFinish">Завершити</button></div>${SIM.full ? '<button class="link" data-act="simLater">Вийти й продовжити пізніше (час іде)</button>' : ''}</section>` : `<p class="muted small">Відповіли на ${answered} з ${SIM.ids.length}. Відповіді можна змінювати до кінця ${SIM.full ? 'блоку' : 'тесту'}.</p>`}`;
   paintPick(t, p);
   if (SIM.confirm) $('.card:last-of-type').scrollIntoView({block: 'nearest'});
 }
 function simPick(el) {
   const t = TASK[SIM.ids[SIM.i]];
   SIM.picks[t.id] = applyPick(t, SIM.picks[t.id] ?? emptyPick(t), el);
-  paintPick(t, SIM.picks[t.id]);
+  paintPick(t, SIM.picks[t.id]); saveSim();
   const c = $(`.cell[data-i="${SIM.i}"]`); if (c) c.classList.toggle('done', complete(t, SIM.picks[t.id]));
 }
-function simFinish() {
-  if (!SIM || SIM.done) return;
-  SIM.done = true; clearInterval(simGo.timer);
-  let score = 0, max = 0, answered = 0;
-  SIM.res = SIM.ids.map(id => {
+function simBreak() {
+  R = {name: 'simBreak', p: {}}; tabsEl.hidden = true; document.querySelector('.app').classList.add('full');
+  view.innerHTML = `${topbar('Перерва')}<div class="res">${pal('tyamka', 'wave')}<h1 class="title" style="text-align:center">Перший блок позаду</h1>
+    <p class="score" id="timer">${mmss(BREAKMIN * 60000 - (Date.now() - SIM.brk))}</p>
+    <p class="big">Відпочинь, випий води, пройдися. Далі ${SUBJ[SIM.order[2]].name.toLowerCase().replace('україни', 'України')} і ${SUBJ[SIM.order[3]].name.toLowerCase()}, ще 120 хвилин.</p>
+    <button class="btn primary wide big" data-act="fullNext">Почати другий блок</button>
+    <button class="btn quiet wide" data-act="simLater">Продовжу пізніше</button></div>`;
+  simClock(); scrollTo(0, 0);
+}
+// бали за набір завдань + запис відповідей у статистику
+function simScore(ids) {
+  const o = {score: 0, max: 0, answered: 0};
+  o.res = ids.map(id => {
     const t = TASK[id], p = SIM.picks[id];
     const has = p != null && p !== '' && (Array.isArray(p) ? p.length : typeof p === 'object' ? Object.keys(p).length : true);
     const s = has ? scoreOf(t, p) : 0;
-    score += s; max += maxOf(t);
-    if (has) { answered++; record(t, s === maxOf(t), {award: false, mode: 'sim'}); }
+    o.score += s; o.max += maxOf(t);
+    if (has) { o.answered++; record(t, s === maxOf(t), {award: false, mode: 'sim'}); }
     return {id, s, has};
   });
-  SIM.score = score; SIM.max = max;
-  SIM.mins = Math.round((Date.now() - SIM.start) / 60000);
-  SIM.bonus = answered >= 15 ? 100 : 0;
+  return o;
+}
+function simFinish() {
+  if (!SIM || SIM.done) return;
+  clearInterval(simGo.timer);
+  const mins = Math.min(Math.round(SIM.dur / 60000), Math.round((Date.now() - SIM.start) / 60000));
+  if (SIM.full && !SIM.block) { SIM.spent[0] = mins; SIM.brk = Date.now(); SIM.confirm = false; saveSim(); return simBreak(); }
+  SIM.done = true; saveSim();
   const lvl = level().i;
-  S.points += SIM.bonus;
-  SIM.levelUp = level().i > lvl;
-  S.sims.push({subj: SIM.subj, d: TD(), score, max, mins: SIM.mins, ids: SIM.ids});
+  if (SIM.full) {
+    SIM.spent[1] = mins; SIM.mins = SIM.spent[0] + mins;
+    SIM.parts = SIM.order.map(s => Object.assign({subj: s}, simScore(SIM.sets[s])));
+    SIM.bonus = SIM.parts.reduce((a, x) => a + x.answered, 0) >= 60 ? 400 : 0;
+    SIM.parts.forEach(x => { S.sims.push({subj: x.subj, d: TD(), score: x.score, max: x.max, mins: 60, ids: SIM.sets[x.subj]}); fcFromTest(x); });
+  } else {
+    Object.assign(SIM, simScore(SIM.ids), {mins});
+    SIM.bonus = SIM.answered >= 15 ? 100 : 0;
+    S.sims.push({subj: SIM.subj, d: TD(), score: SIM.score, max: SIM.max, mins, ids: SIM.ids}); fcFromTest(SIM);
+  }
+  S.points += SIM.bonus; SIM.levelUp = level().i > lvl;
   S.sims = S.sims.slice(-20);
   save();
-  simResult();
+  if (SIM.full) fullResult(); else simResult();
 }
 function pickText(t, p) {
   if (p == null) return 'без відповіді';
@@ -1365,26 +1445,199 @@ function pickText(t, p) {
   if (t.type === 'sequence') return p.join(', ') || 'без відповіді';
   return Object.keys(t.answer).map(l => l + '–' + (p[l] || '?')).join(', ');
 }
+const reviewList = (res, picks) => res.map((r, i) => { const t = TASK[r.id], mx = maxOf(t); return `<details class="review"><summary><span>${i + 1}. ${esc(t.prompt.split('\n')[0].slice(0, 70))}${t.prompt.length > 70 ? '…' : ''}</span><b class="state ${r.s === mx ? 'st-ok' : 'st-bad'}" style="white-space:nowrap">${r.s} з ${mx}</b></summary>
+    ${srcBlock(t)}
+    <p class="small">Ваша відповідь: <b>${esc(pickText(t, picks[r.id]))}</b><br>Правильна: <b>${esc(answerText(t))}</b></p>
+    <p class="small">${esc(t.explanation_short)}</p>
+    ${r.s < mx ? `<p class="small" style="margin:6px 0 0">${esc(t.explanation_full)}</p>${simpleOf(t) ? `<p class="small" style="margin:6px 0 0"><b>Простими словами.</b> ${esc(simpleOf(t).text)}</p>` : ''}` : ''}</details>`; }).join('');
 function simResult() {
-  R = {name: 'simResult', p: {}};
-  const pct = Math.round(SIM.score / SIM.max * 100);
+  R = {name: 'simResult', p: {}}; tabsEl.hidden = true; document.querySelector('.app').classList.add('full');
+  const pct = Math.round(SIM.score / SIM.max * 100), sc = toScale(SIM.subj, SIM.score);
   view.innerHTML = `${topbar('Результат симулятора')}
   <div class="res" style="padding-top:0">${dino(pct >= 50 ? 'yay' : 'hi', 'jump')}
-    <p class="score">${SIM.score}<span class="muted" style="font-size:24px"> з ${SIM.max}</span></p>
-    <p class="big">тестових балів · ${pct}%</p>
-    <p class="muted small">${SIM.mins} хв${SIM.bonus ? ` · +${bonesTxt(SIM.bonus)}` : ''}</p></div>
-  <p class="muted small">Таблицю переведення в шкалу 100–200 щороку затверджують окремо, тому тут показуємо тестовий бал – його й порівнюйте від спроби до спроби.</p>
+    <p class="score">${sc || '–'}</p>
+    <p class="big">${sc ? 'за шкалою 100–200' : 'поріг поки не подолано'}</p>
+    <p class="muted small">${SIM.score} з ${SIM.max} тестових балів · ${SIM.mins} хв${SIM.bonus ? ` · +${bonesTxt(SIM.bonus)}` : ''}</p></div>
+  <button class="btn primary wide" data-go="stats">Де найлегше додати бали</button>
+  ${offerCard('симулятор')}
   <h2 class="h">Розбір завдань</h2>
-  <section class="card">${SIM.res.map((r, i) => { const t = TASK[r.id]; const mx = maxOf(t); return `<details class="review"><summary><span>${i + 1}. ${esc(t.prompt.split('\n')[0].slice(0, 70))}${t.prompt.length > 70 ? '…' : ''}</span><b class="state ${r.s === mx ? 'st-ok' : 'st-bad'}" style="white-space:nowrap">${r.s} з ${mx}</b></summary>
-    ${srcBlock(t)}
-    <p class="small">Ваша відповідь: <b>${esc(pickText(t, SIM.picks[r.id]))}</b><br>Правильна: <b>${esc(answerText(t))}</b></p>
-    <p class="small">${esc(t.explanation_short)}</p>
-    ${r.s < mx ? `<p class="small" style="margin:6px 0 0">${esc(t.explanation_full)}</p>${simpleOf(t) ? `<p class="small" style="margin:6px 0 0"><b>Простими словами.</b> ${esc(simpleOf(t).text)}</p>` : ''}` : ''}</details>`; }).join('')}</section>
+  <section class="card">${reviewList(SIM.res, SIM.picks)}</section>
+  <p class="muted small">${SCALE_NOTE}</p>
   ${SIM.levelUp ? `<button class="btn primary wide" data-go="profile">Новий рівень! Подивитися гардероб</button>` : ''}
-  <button class="btn primary wide" data-go="stats">Найдешевші бали</button>
   <button class="btn quiet wide" data-go="today">На головну</button>`;
   scrollTo(0, 0);
 }
+function fullResult() {
+  R = {name: 'simResult', p: {}}; tabsEl.hidden = true; document.querySelector('.app').classList.add('full');
+  const rows = SIM.parts.map(x => ({x, sc: toScale(x.subj, x.score)})), all = rows.every(r => r.sc);
+  const avg = Math.round(rows.reduce((a, r) => a + r.sc, 0) / 4);
+  view.innerHTML = `${topbar('Результат НМТ')}
+  <div class="res" style="padding-top:0">${dino(all && avg >= 140 ? 'yay' : 'hi', 'jump')}
+    <p class="score">${all ? avg : '–'}</p><p class="big">${all ? 'середній бал за чотири предмети' : 'не всюди подолано поріг'}</p>
+    <p class="muted small">${SIM.mins} хв${SIM.bonus ? ` · +${bonesTxt(SIM.bonus)}` : ''}</p></div>
+  <section class="card list">${rows.map(({x, sc}) => `<div class="lrow"><span class="grow">${SUBJ[x.subj].name}<span class="muted small">${x.score} з ${x.max} тестових балів</span></span><b class="fcnum">${sc || 'поріг не подолано'}</b></div>`).join('')}</section>
+  ${all ? '<button class="btn primary wide" data-act="fullCalc">Порахувати конкурсний бал</button>' : '<button class="btn primary wide" data-go="stats">Де найлегше додати бали</button>'}
+  ${offerCard('повний НМТ')}
+  <h2 class="h">Розбір завдань</h2>
+  ${rows.map(({x}) => fold(SUBJ[x.subj].name, reviewList(x.res, SIM.picks))).join('')}
+  <p class="muted small">${SCALE_NOTE}</p>
+  <button class="btn quiet wide" data-go="today">На головну</button>`;
+  scrollTo(0, 0);
+}
+
+// ---------- прогноз бала ----------
+// Таблиці переведення НМТ 2026 (наказ МОН № 373): перший тестовий бал, з якого поріг подолано, і далі всі значення підряд
+const SCALE = {
+  uk_lang: [8, [100, 105, 110, 120, 125, 130, 134, 136, 138, 140, 142, 143, 144, 145, 146, 148, 149, 150, 152, 154, 156, 157, 159, 160, 162, 163, 165, 167, 170, 172, 175, 177, 180, 183, 186, 191, 195, 200]],
+  math: [5, [100, 108, 115, 123, 131, 134, 137, 140, 143, 145, 147, 148, 149, 150, 151, 152, 155, 159, 163, 167, 170, 173, 176, 180, 184, 189, 194, 200]],
+  history: [9, [100, 105, 110, 115, 120, 125, 130, 132, 134, 136, 138, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 154, 156, 158, 160, 163, 166, 168, 169, 170, 172, 173, 175, 177, 179, 181, 183, 185, 188, 191, 194, 197, 200]],
+  geo: [7, [100, 107, 114, 119, 124, 128, 131, 134, 136, 138, 140, 142, 144, 145, 146, 147, 148, 149, 150, 151, 152, 154, 156, 158, 160, 162, 164, 166, 168, 170, 172, 175, 177, 179, 182, 185, 188, 192, 196, 200]],
+  en: [5, [100, 109, 118, 125, 131, 134, 137, 140, 143, 145, 147, 148, 149, 150, 151, 152, 153, 155, 157, 159, 162, 166, 169, 173, 179, 185, 191, 200]],
+};
+const SCALE_NOTE = 'Бал пораховано за таблицею НМТ 2026 року. На 2027 рік таблицю затвердять окремо, тож справжній бал може трохи відрізнятися.';
+const toScale = (subj, raw) => { const [from, a] = SCALE[subj], i = Math.round(raw) - from; return i < 0 ? 0 : a[Math.min(i, a.length - 1)]; };
+// Прогноз – проста модель Раша: рівень учня θ, складність завдання (1–3) і шанс угадати.
+// З відповідей рахуємо, які θ найімовірніші, і для кожного – очікуваний тестовий бал за форматом НМТ.
+const HARD = {1: -1, 2: 0, 3: 1}, MIX = [[1, 0.3], [2, 0.5], [3, 0.2]];
+const GUESS = {single: 0.25, matching: 0.2, short: 0, sequence: 0.15, multi3: 0.4, set: 0.25};
+const PTS = (subj, type) => type === 'matching' ? (subj === 'math' ? 3 : 4) : type === 'single' ? 1 : type === 'short' ? 2 : 3;
+const know = (th, d) => 1 / (1 + Math.exp(-1.3 * (th - HARD[d])));
+function expRaw(subj, th) {
+  const k = MIX.reduce((a, [d, w]) => a + w * know(th, d), 0), f = g => g + (1 - g) * k;
+  return subj === 'en' ? 32 * f(GUESS.set) : FORMAT[subj].reduce((a, [ty, n]) => a + n * PTS(subj, ty) * f(subj === 'math' && ty === 'single' ? 0.2 : GUESS[ty]), 0);
+}
+// ev: [складність, шанс угадати, 1 – правильно, 0 – помилка, -1 – «не знаю»]
+function predict(subj, ev) {
+  const g = [];
+  for (let th = -4.5; th <= 4.51; th += 0.1) {
+    let lp = -((th + 0.4) ** 2) / 4.5;
+    for (const [d, c, r] of ev) { const k = know(th, d), p = c + (1 - c) * k; lp += Math.log(r === 1 ? p : r === 0 ? 1 - p : 1 - k); }
+    g.push([th, lp]);
+  }
+  const mx = Math.max(...g.map(x => x[1])), w = g.map(x => Math.exp(x[1] - mx)), sum = w.reduce((a, x) => a + x, 0);
+  const q = z => { let c = 0; for (let i = 0; i < g.length; i++) { c += w[i] / sum; if (c >= z) return toScale(subj, expRaw(subj, g[i][0])); } return 200; };
+  return {lo: q(0.15), mid: q(0.5), hi: q(0.85)};
+}
+const fcOf = subj => (S.fc || {})[subj];
+const fcTxt = f => !f.hi ? 'нижче порога' : !f.lo ? `до ${f.hi}` : f.lo === f.hi ? String(f.lo) : `${f.lo}–${f.hi}`;
+const setFc = (subj, f) => { S.fc = Object.assign({}, S.fc, {[subj]: Object.assign({d: TD()}, f)}); };
+// пробний тест точніший за діагностику: беремо його бал з невеликим запасом в обидва боки
+function fcFromTest(x) { if (x.answered < x.res.length / 2) return; const e = x.max * 0.05; setFc(x.subj, {lo: toScale(x.subj, x.score - e), mid: toScale(x.subj, x.score), hi: toScale(x.subj, x.score + e), src: 'test'}); }
+
+// ---------- діагностика: 10 запитань з одного предмета, без пояснень по ходу ----------
+const DIAGMIN = {uk_lang: 5, history: 4, geo: 5, math: 10, en: 7};
+let DIAG = null;
+async function diagGo(subj) {
+  view.innerHTML = '<p class="muted" style="padding-top:40px;text-align:center">Добираю запитання…</p>';
+  await ensureSubject(subj);
+  const pool = simPool(subj).filter(t => studied(t.subtopics[0])), used = new Set(), ids = [];
+  const take = (d, n) => {
+    const c = pool.filter(t => t.type === 'single' && t.difficulty === d).map(t => [t, wkey((SUB[t.subtopics[0]] || {}).v || 0.03) - (S.t[t.id] ? 1 : 0)]).sort((a, b) => b[1] - a[1]);
+    for (const [t] of c) { if (!n) break; if (used.has(t.topic)) continue; used.add(t.topic); ids.push(t.id); n--; }
+  };
+  if (subj === 'en') {
+    take(1, 2); take(2, 2); take(3, 1);
+    const st = shuffle(pool.filter(t => t.type === 'set' && t.subtopics[0] === 'АН-02.1' && t.difficulty < 3)).sort((a, b) => (S.t[a.id] ? 1 : 0) - (S.t[b.id] ? 1 : 0))[0];
+    if (st) ids.push(st.id);
+  } else { take(1, 3); take(2, 5); take(3, 2); }
+  if (!ids.length) { toast('Тут поки немає завдань'); return go('today'); }
+  DIAG = {subj, ids, i: 0, picks: {}};
+  if (R.name !== 'diag') pushNav('diag');
+  diagShow();
+}
+function diagShow() {
+  R = {name: 'diag', p: {}}; tabsEl.hidden = true; document.querySelector('.app').classList.add('full');
+  const t = TASK[DIAG.ids[DIAG.i]], set = t.type === 'set';
+  view.innerHTML = `<div class="top"><button class="icon" data-act="quitDiag" aria-label="Вийти">${ICON.back}</button><span class="bar" style="flex:1"><i style="width:${Math.round(DIAG.i / DIAG.ids.length * 100)}%"></i></span><span class="muted small">${DIAG.i + 1} з ${DIAG.ids.length}</span></div>
+  <h1 class="q${set ? ' instr' : ''}">${esc(t.prompt || '')}</h1>
+  ${srcBlock(t)}
+  ${taskBody(t)}
+  <div class="row">${DIAG.i ? '<button class="btn quiet" data-act="diagPrev">Назад</button>' : ''}${set ? '<button class="btn primary" data-act="diagNext">Готово</button>' : '<button class="btn quiet" data-act="diagSkip">Не знаю</button>'}</div>
+  ${DIAG.i ? '' : '<p class="muted small" style="text-align:center">Не вгадуй: «Не знаю» робить прогноз точнішим.</p>'}`;
+  paintPick(t, DIAG.picks[t.id] ?? emptyPick(t));
+  scrollTo(0, 0);
+}
+function diagPick(el) {
+  const t = TASK[DIAG.ids[DIAG.i]];
+  if (DIAG.wait) return;
+  DIAG.picks[t.id] = applyPick(t, DIAG.picks[t.id] ?? emptyPick(t), el);
+  paintPick(t, DIAG.picks[t.id]);
+  if (t.type === 'single') { DIAG.wait = true; setTimeout(() => { if (!DIAG) return; DIAG.wait = false; if (R.name === 'diag') diagStep(); }, 280); }
+}
+function diagStep() { DIAG.i++; if (DIAG.i >= DIAG.ids.length) diagEnd(); else diagShow(); }
+function diagEnd() {
+  const {subj, picks} = DIAG, ev = [];
+  DIAG.res = DIAG.ids.map(id => {
+    const t = TASK[id], p = picks[id], s = scoreOf(t, p);
+    if (t.type === 'set') t.items.forEach(it => ev.push([t.difficulty, 1 / ((it.options || t.shared || [1, 2, 3, 4]).length), !p || !p[it.n] ? -1 : p[it.n] === t.answer[it.n] ? 1 : 0]));
+    else ev.push([t.difficulty, 1 / t.options.length, p == null ? -1 : s ? 1 : 0]);
+    record(t, s === maxOf(t), {mode: 'diag'});
+    return {id, s};
+  });
+  setFc(subj, Object.assign(predict(subj, ev), {src: 'diag'}));
+  save(); diagResult();
+}
+// що підтягнути: спершу підтеми, де помилився, – найцінніші на НМТ першими; решту добираємо з плану
+function fcTopics(subj) {
+  const bad = DIAG && DIAG.subj === subj && DIAG.res ? DIAG.res.filter(r => r.s < maxOf(TASK[r.id])).map(r => SUB[TASK[r.id].subtopics[0]]).filter(Boolean) : [];
+  return [...new Set([...bad.sort((a, b) => (b.v || 0) - (a.v || 0)), ...rankedSubs(subj)])].slice(0, 3);
+}
+const gauge = f => { const x = v => Math.max(0, Math.min(100, (v || 100) - 100)); return `<div class="gauge" role="img" aria-label="Прогноз ${fcTxt(f)} за шкалою 100–200"><i style="left:${x(f.lo)}%;width:${Math.max(3, x(f.hi) - x(f.lo))}%"></i></div><div class="gaugelbl"><span>100</span><span>150</span><span>200</span></div>`; };
+function diagResult() {
+  R = {name: 'diagResult', p: {}}; tabsEl.hidden = true; document.querySelector('.app').classList.add('full');
+  const subj = DIAG.subj, f = fcOf(subj), top = fcTopics(subj), ok = DIAG.res.filter(r => r.s === maxOf(TASK[r.id])).length;
+  const more = mySubj().filter(s => s !== subj && !fcOf(s) && FORMAT[s])[0];
+  view.innerHTML = `${topbar(SUBJ[subj].name)}
+  <div class="res" style="padding-top:0">${dino(f.mid >= 150 ? 'yay' : 'hi', 'jump')}
+    <p class="big" style="margin-bottom:4px">Твій прогноз на НМТ</p>
+    <p class="score">${fcTxt(f)}</p></div>
+  <section class="card">${gauge(f)}</section>
+  <h2 class="h">З чого почати, щоб підняти бал</h2>
+  <section class="card list">${top.map(s => `<button class="lrow" data-act="trainSub" data-code="${s.code}"><span class="grow">${esc(focusLabel(s))}</span>${fqPill(s)}<span class="chev">›</span></button>`).join('')}</section>
+  <button class="btn primary wide big" data-act="trainSub" data-code="${top[0].code}">Почати з першої</button>
+  ${more ? `<button class="btn quiet wide" data-act="diagGo" data-s="${more}">Перевірити ще: ${SUBJ[more].short.toLowerCase()}</button>` : ''}
+  ${offerCard('діагностика')}
+  ${fold('Мої відповіді', reviewList(DIAG.res, DIAG.picks))}
+  ${fold('Наскільки це точно?', `<p class="small">Правильних відповідей: ${ok} з ${DIAG.res.length}. За десятьма запитаннями точного бала не скажеш, тому показуємо проміжок. Точніше буде після пробного тесту в симуляторі.${S.grade === 10 ? ' Тем 11 класу тут не було.' : ''}</p><p class="small">${SCALE_NOTE}</p>`)}`;
+  scrollTo(0, 0);
+}
+SCREENS.forecast = () => {
+  view.innerHTML = `${topbar('Прогноз бала')}
+  ${mySubj().filter(s => FORMAT[s]).map(s => { const f = fcOf(s); return `<section class="card"><div class="between"><b>${SUBJ[s].name}</b>${f ? `<b class="fcnum">${fcTxt(f)}</b>` : ''}</div>
+    ${f ? `${gauge(f)}<div class="between"><span class="muted small">${f.src === 'test' ? 'за пробним тестом' : 'за діагностикою'}, ${dayLabel(f.d)}</span><button class="link" style="margin:0" data-act="diagGo" data-s="${s}">Перевірити ще раз</button></div>` : `<button class="btn quiet wide" style="margin-bottom:0" data-act="diagGo" data-s="${s}">Дізнатися · ${DIAGMIN[s]} хв</button>`}</section>`; }).join('')}
+  <button class="rowbtn" data-go="simStart"><span class="ic pri">${ICON.timer}</span><span><b>Пробний НМТ</b><span class="muted small">найточніший прогноз</span></span><span class="chev">›</span></button>
+  <p class="muted small">${SCALE_NOTE}</p>`;
+};
+// учням 8–9 класів прогноз НМТ ще не потрібен
+const fcRow = subj => {
+  if (S.grade === 8 || S.grade === 9 || !FORMAT[subj]) return '';
+  const f = fcOf(subj);
+  return f ? `<button class="rowbtn" data-go="forecast"><span class="ic mint">${ICON.chart}</span><span><b>Прогноз: ${fcTxt(f)}</b><span class="muted small">${SUBJ[subj].name}</span></span><span class="chev">›</span></button>`
+    : `<button class="rowbtn" data-act="diagGo" data-s="${subj}"><span class="ic mint">${ICON.chart}</span><span><b>Дізнатися свій бал</b><span class="muted small">${SUBJ[subj].short} · ${DIAGMIN[subj]} хв</span></span><span class="chev">›</span></button>`;
+};
+
+// ---------- пробна пропозиція: перевіряємо, чи готові платити. Оплати ще немає, про це кажемо одразу після натискання ----------
+const PRICE = 200;
+// у бета-таблиці подія видна в стовпці режиму («КУПІВЛЯ: …»); прив'язуємо її до останнього завдання учня, бо рядок таблиці – це завдання
+function buyEvent(txt) {
+  if (sync.mode !== 'sheet') return;
+  const id = Object.keys(S.t).pop(); if (!id || !TOP[idTopic(id)]) return;
+  const tp = TOP[idTopic(id)], sb = subOfId(id);
+  EVQ.push([Date.now(), id, 1, null, 'КУПІВЛЯ: ' + txt, SUBJ[tp.subj].short, tp.code + ' ' + tp.title, sb || '']); saveEvq();
+}
+function offerCard(src) {
+  if (S.buy) return '';
+  if (!S.ofr) { S.ofr = {d: TD(), src}; buyEvent('побачив пропозицію, ' + src); save(); }
+  return `<section class="card offer"><b>Повний доступ до тренажера</b><p class="muted small">Усі предмети, пробні НМТ і пояснення до кожного завдання.</p><button class="btn primary wide" style="margin-bottom:0" data-act="buy" data-src="${esc(src)}">Купити за ${PRICE} грн на місяць</button></section>`;
+}
+const BUYOPT = [['m', '200 грн щомісяця'], ['s', '600 грн один раз, до НМТ'], ['n', 'Я б не платив']];
+SCREENS.buy = () => {
+  const a = (S.buy || {}).plan;
+  view.innerHTML = `${topbar('Повний доступ')}<div class="res" style="padding-top:0">${pal('tyamka', 'wave')}<h1 class="title" style="text-align:center">Оплата ще не працює</h1>
+    <p class="big">Гроші не списано. Зараз увесь тренажер відкритий безкоштовно, користуйся.</p></div>
+  <section class="card"><p class="lbl" style="margin-top:0">Скажи чесно: як тобі було б зручно?</p><div class="pick col" role="group" aria-label="Як зручно платити">${BUYOPT.map(([k, l]) => `<button data-act="buyPlan" data-p="${k}" class="${a === k ? 'on' : ''}" aria-pressed="${a === k}">${l.replace('платив', S.sex === 'f' ? 'платила' : S.sex === 'm' ? 'платив' : 'платив(ла)')}</button>`).join('')}</div>${a ? '<p class="muted small" style="margin-bottom:0">Дякуємо, відповідь записано.</p>' : ''}</section>
+  <button class="btn primary wide" data-act="plan">До завдань</button>`;
+};
 
 // ---------- timeline ----------
 const ERAS = [['Давнина', 0, 1], ['Русь', 2, 3], ['Литва і Польща', 4, 6], ['Козацька доба', 7, 10], ['XIX століття', 11, 16], ['1900–1921', 17, 21], ['Міжвоєння', 22, 24], ['Друга світова', 25, 25], ['1945–1991', 26, 29], ['Незалежність', 30, 31]];
@@ -1498,9 +1751,9 @@ const ACT = {
     startSession(shuffle(ids).slice(0, 20), k === 'fix' ? 'due' : k);
   },
   back: el => { const p = Object.assign({}, el.dataset); delete p.act; delete p.fb; if (el.dataset.fb === 'resume' && DEPTH === 0) return resume(); back(el.dataset.fb || 'today', p); },
-  opt: el => R.name === 'sim' ? simPick(el) : trainPick(el),
-  chip: el => R.name === 'sim' ? simPick(el) : trainPick(el),
-  spick: el => R.name === 'sim' ? simPick(el) : trainPick(el),
+  opt: el => R.name === 'diag' ? diagPick(el) : R.name === 'sim' ? simPick(el) : trainPick(el),
+  chip: el => R.name === 'diag' ? diagPick(el) : R.name === 'sim' ? simPick(el) : trainPick(el),
+  spick: el => R.name === 'diag' ? diagPick(el) : R.name === 'sim' ? simPick(el) : trainPick(el),
   check: () => { const t = TASK[sess.ids[sess.i]]; if (complete(t, sess.pick)) check(); },
   more, next, dunno, similar: el => similar(el.dataset.id),
   resume: () => resume(),
@@ -1517,12 +1770,26 @@ const ACT = {
   redo: () => startSession(sess.wrong.slice(), 'wrong'),
   reset: el => { if (el.dataset.sure) { const keep = {onb: true, goal: S.goal, set: S.set, ava: S.ava, sex: S.sex, grade: S.grade, elect: S.elect}; S = Object.assign(fresh(), keep); save(); go('today'); toast('Прогрес очищено'); } else { el.dataset.sure = '1'; el.textContent = 'Натисніть ще раз, щоб стерти весь прогрес'; } },
   simGo: el => simGo(el.dataset.subj),
-  simNext: () => { SIM.i = Math.min(SIM.ids.length - 1, SIM.i + 1); SIM.confirm = false; simShow(); scrollTo(0, 0); },
+  simNext: () => { SIM.i = Math.min(SIM.ids.length - 1, SIM.i + 1); SIM.confirm = false; saveSim(); simShow(); scrollTo(0, 0); },
   simPrev: () => { SIM.i = Math.max(0, SIM.i - 1); SIM.confirm = false; simShow(); scrollTo(0, 0); },
   simJump: el => { SIM.i = +el.dataset.i; SIM.confirm = false; simShow(); scrollTo(0, 0); },
   simAsk: () => { SIM.confirm = true; simShow(); },
   simCancel: () => { SIM.confirm = false; simShow(); },
   simFinish: () => simFinish(),
+  simSwitch: el => simSwitch(el.dataset.s),
+  simResume: () => simResume(),
+  simLater: () => { saveSim(); clearInterval(simGo.timer); go('today'); },
+  fullGo: () => fullGo(SCREENS.simStart.el || 'geo'),
+  fullEl: el => { SCREENS.simStart.el = el.dataset.s; go('simStart', {keepScroll: true, subj: R.p.subj}); },
+  fullNext: () => fullBlock(1),
+  fullCalc: () => { const c = Object.assign({}, CALC_DEF, S.calc || {}); SIM.parts.forEach((x, i) => { c['p' + (i + 1)] = toScale(x.subj, x.score); }); S.calc = c; save(); go('calc'); },
+  diagGo: el => diagGo(el.dataset.s),
+  diagSkip: () => { if (DIAG.wait) return; delete DIAG.picks[DIAG.ids[DIAG.i]]; diagStep(); },
+  diagNext: () => diagStep(),
+  diagPrev: () => { if (DIAG.wait) return; DIAG.i--; diagShow(); },
+  quitDiag: () => { DIAG = null; history.back(); },
+  buy: el => { S.buy = {d: TD(), src: el.dataset.src || ''}; buyEvent(`натиснув «Купити за ${PRICE} грн», ${S.buy.src}`); save(); go('buy'); },
+  buyPlan: el => { S.buy = Object.assign({d: TD()}, S.buy, {plan: el.dataset.p}); buyEvent('відповідь: ' + BUYOPT.find(x => x[0] === el.dataset.p)[1]); save(); go('buy', {keepScroll: true}); },
   tlGame: async () => { await loadTL(); tlGame(); },
   tlPick: el => tlPick(el),
   tlNext: () => tlRound(),
@@ -1551,7 +1818,7 @@ document.addEventListener('input', e => {
   // коротка відповідь числом: зберігаємо введене як вибір
   if (e.target.matches('.numans')) {
     const v = e.target.value;
-    if (R.name === 'sim' && SIM) { const t = TASK[SIM.ids[SIM.i]]; SIM.picks[t.id] = v; const c = $(`.cell[data-i="${SIM.i}"]`); if (c) c.classList.toggle('done', complete(t, v)); }
+    if (R.name === 'sim' && SIM) { const t = TASK[SIM.ids[SIM.i]]; SIM.picks[t.id] = v; saveSim(); const c = $(`.cell[data-i="${SIM.i}"]`); if (c) c.classList.toggle('done', complete(t, v)); }
     else if (R.name === 'train' && sess && !sess.checked) { sess.pick = v; const b = $('[data-act="check"]'); if (b) b.disabled = !complete(TASK[sess.ids[sess.i]], v); }
   }
 });
@@ -1593,7 +1860,10 @@ window.addEventListener('popstate', e => {
     if (st.tz === 'train') { if (sess.parent && !(st.p && st.p.sub)) sess = sess.parent; return resume(); }
     sess = null;
   }
-  if (st.tz === 'train' || st.tz === 'sim' || !SCREENS[st.tz]) return DEPTH > 0 ? history.back() : go('today', {pop: true});
+  // «Назад» із завдання чи пропозиції повертає на результат діагностики або тесту
+  if (st.tz === 'diag' && DIAG && DIAG.res) return diagResult();
+  if (st.tz === 'sim' && SIM && SIM.done && SIM.mins != null) return SIM.full ? fullResult() : simResult();
+  if (st.tz === 'train' || st.tz === 'sim' || st.tz === 'diag' || !SCREENS[st.tz]) return DEPTH > 0 ? history.back() : go('today', {pop: true});
   go(st.tz, Object.assign({}, st.p, {pop: true}));
 });
 
@@ -1677,7 +1947,7 @@ async function logout(el) {
   el.textContent = 'Зберігаю прогрес…';
   const ok = await sync.flush();
   if (!ok || EVQ.length) { el.textContent = 'Немає зв\'язку: прогрес ще не збережено. Спробуйте пізніше.'; delete el.dataset.sure; return; }
-  try { [UKEY, EVKEY, KEY, 'tz_user_skip'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  try { [UKEY, EVKEY, KEY, 'tz_user_skip', 'tz_sim'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
   location.reload();
 }
 Object.assign(ACT, {
