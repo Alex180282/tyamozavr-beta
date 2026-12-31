@@ -48,7 +48,7 @@ const TYPE_NAME = {single: 'одна правильна відповідь', mat
 const SET_NAME = {read: 'читання, вибір відповіді', texts: 'читання, відповідність', gaps: 'пропущені частини тексту', cloze: 'текст з пропусками', micro: 'робота з текстом', tri: 'по одній відповіді з трьох стовпчиків'};
 // предмет на вибір: на НМТ складають один, тож інший можна сховати (S.elect: 'geo' | 'en' | 'bio' | 'both' – усі | 'none' | '' – ще не питали)
 const ELECTIVE = ['geo', 'en', 'bio'];
-const mySubj = () => Object.keys(SUBJ).filter(k => !ELECTIVE.includes(k) || !S.elect || S.elect === 'both' || S.elect === k);
+const mySubj = () => Object.keys(SUBJ).filter(k => !CAT || CAT.subjects[k]).filter(k => !ELECTIVE.includes(k) || !S.elect || S.elect === 'both' || S.elect === k);
 const typeName = t => t.type === 'set' ? SET_NAME[t.mode] : TYPE_NAME[t.type];
 const LEVELS = [[0, 'Яйце'], [100, 'Малюк'], [300, 'Школяр'], [700, 'Підліток'], [1500, 'Тямозавр'], [3000, 'Мудрозавр'], [6000, 'Легенда НМТ']];
 const OUTFITS = [
@@ -500,7 +500,7 @@ const SEXES = [['m', 'Як до хлопця'], ['f', 'Як до дівчини'
 const sexPick = () => `<div class="pick" role="group" aria-label="Звертання">${SEXES.map(([k, l]) => `<button data-sex="${k}" class="${S.sex === k ? 'on' : ''}" aria-pressed="${S.sex === k}">${l}</button>`).join('')}</div>`;
 const gradePick = () => `<div class="pick" role="group" aria-label="Клас">${GRADES.map(([k, l]) => `<button data-grade="${k}" class="${S.grade === k ? 'on' : ''}" aria-pressed="${S.grade === k}">${l}</button>`).join('')}</div>`;
 const ELECTS = [['geo', 'Географія'], ['en', 'Англійська'], ['bio', 'Біологія'], ['both', 'Показати всі'], ['none', 'Інший предмет']];
-const electOpts = () => ELECTS.filter(([k]) => k === 'none' || (k === 'both' ? ELECTIVE.length > 1 : ELECTIVE.includes(k)));
+const electOpts = () => ELECTS.filter(([k]) => k !== 'bio' || CAT.subjects.bio).filter(([k]) => k === 'none' || (k === 'both' ? ELECTIVE.length > 1 : ELECTIVE.includes(k)));
 const electPick = () => `<div class="pick" role="group" aria-label="Предмет на вибір">${electOpts().map(([k, l]) => `<button data-elect="${k}" class="${S.elect === k ? 'on' : ''}" aria-pressed="${S.elect === k}">${l}</button>`).join('')}</div>`;
 const attempts = () => Object.values(S.t).reduce((a, r) => a + r[0], 0);
 // питаємо не одразу: після першого заняття (≈10 відповідей) або коли учень береться за план з історії, а клас невідомий
@@ -1287,7 +1287,7 @@ SCREENS.simStart = async p => {
   const all = simPool(subj);
   const lacks = FORMAT[subj].filter(([ty, n]) => all.filter(t => isTy(t, ty)).length < n);
   const fmtTxt = FMT_TXT[subj];
-  const els = ELECTIVE.filter(k => FORMAT[k] && mySubj().includes(k)), els2 = els.length ? els : ELECTIVE.filter(k => FORMAT[k]);
+  const els = ELECTIVE.filter(k => FORMAT[k] && mySubj().includes(k)), els2 = els.length ? els : ELECTIVE.filter(k => FORMAT[k] && CAT.subjects[k]);
   if (!els2.includes(SCREENS.simStart.el)) SCREENS.simStart.el = els2[0];
   view.innerHTML = `${topbar('Пробний НМТ')}
   ${simResumeRow()}
