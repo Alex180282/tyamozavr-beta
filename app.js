@@ -406,8 +406,10 @@ function topicStat(t) {
   const pct = tried.length ? Math.round(tried.reduce((a, x) => a + x.pct, 0) / tried.length) : null;
   return {total: ids.length, solved: solvedCount(ids), pct, gaps: t.subs.filter(s => isGap(s.code)).length};
 }
-const dueIds = () => Object.keys(S.t).filter(id => S.t[id][4] && S.t[id][4] <= TD() && SUB[subOfId(id)]);
-const wrongIds = () => Object.keys(S.t).filter(id => S.t[id][0] && !S.t[id][2] && SUB[subOfId(id)]);
+// завдання могли прибрати з банку: старі відповіді лишаються в статистиці, але не в повторенні
+const live = id => { const s = SUB[subOfId(id)]; return !!s && s.ids.includes(id); };
+const dueIds = () => Object.keys(S.t).filter(id => S.t[id][4] && S.t[id][4] <= TD() && live(id));
+const wrongIds = () => Object.keys(S.t).filter(id => S.t[id][0] && !S.t[id][2] && live(id));
 function subOfId(id) { const p = id.split('-'); return PREF[p[0]] + '-' + p[1]; }
 function level(p = S.points) {
   let i = 0; while (i + 1 < LEVELS.length && p >= LEVELS[i + 1][0]) i++;
@@ -1335,7 +1337,7 @@ function saveSim() { try { SIM && !SIM.done ? localStorage.setItem(SIMKEY, JSON.
 // незавершений тест (сторінку закрили чи оновили) – можна продовжити, годинник не зупиняється
 function savedSim() {
   if (SIM && !SIM.done) return SIM;
-  try { const x = JSON.parse(localStorage.getItem(SIMKEY) || 'null'); return x && x.start && Date.now() - x.start < 12 * 3600e3 ? x : null; } catch (e) { return null; }
+  try { const x = JSON.parse(localStorage.getItem(SIMKEY) || 'null'); return x && x.start && Date.now() - x.start < 12 * 3600e3 && (x.full ? Object.values(x.sets).flat() : x.ids).every(live) ? x : null; } catch (e) { return null; }
 }
 const simName = x => x.full ? 'Повний НМТ' : SUBJ[x.subj].name;
 function simLeft(x) { return x.full && x.brk ? 'перерва' : `ще ${Math.max(0, Math.ceil((x.dur - (Date.now() - x.start)) / 60000))} хв`; }
