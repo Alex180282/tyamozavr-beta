@@ -39,14 +39,15 @@ const SUBJ = {
   math: {name: 'Математика', short: 'Математика', tint: 'peach', max: 32},
   geo: {name: 'Географія', short: 'Географія', tint: 'peach', max: 46},
   en: {name: 'Англійська мова', short: 'Англійська', tint: 'mint', max: 32},
+  bio: {name: 'Біологія', short: 'Біологія', tint: 'butter', max: 46},
 };
 // префікси кодів: ІУ-05.2 – тема/підтема, IU-05.2-07 – завдання
-const PREF = {UM: 'УМ', IU: 'ІУ', GE: 'ГЕ', EN: 'АН', MA: 'МА'};
+const PREF = {UM: 'УМ', IU: 'ІУ', GE: 'ГЕ', EN: 'АН', MA: 'МА', BI: 'БІ'};
 const TYPE_NAME = {single: 'одна правильна відповідь', matching: 'відповідність', sequence: 'послідовність', multi3: 'три правильні відповіді', short: 'коротка відповідь числом'};
 // набори з англійської: спільний текст і кілька пунктів по 1 балу
-const SET_NAME = {read: 'читання, вибір відповіді', texts: 'читання, відповідність', gaps: 'пропущені частини тексту', cloze: 'текст з пропусками'};
-// предмет на вибір: на НМТ складають один, тож інший можна сховати (S.elect: 'geo' | 'en' | 'both' | 'none' | '' – ще не питали)
-const ELECTIVE = ['geo', 'en'];
+const SET_NAME = {read: 'читання, вибір відповіді', texts: 'читання, відповідність', gaps: 'пропущені частини тексту', cloze: 'текст з пропусками', micro: 'робота з текстом', tri: 'по одній відповіді з трьох стовпчиків'};
+// предмет на вибір: на НМТ складають один, тож інший можна сховати (S.elect: 'geo' | 'en' | 'bio' | 'both' – усі | 'none' | '' – ще не питали)
+const ELECTIVE = ['geo', 'en', 'bio'];
 const mySubj = () => Object.keys(SUBJ).filter(k => !ELECTIVE.includes(k) || !S.elect || S.elect === 'both' || S.elect === k);
 const typeName = t => t.type === 'set' ? SET_NAME[t.mode] : TYPE_NAME[t.type];
 const LEVELS = [[0, 'Яйце'], [100, 'Малюк'], [300, 'Школяр'], [700, 'Підліток'], [1500, 'Тямозавр'], [3000, 'Мудрозавр'], [6000, 'Легенда НМТ']];
@@ -95,7 +96,7 @@ const SVG = {"yay": "<svg role=\"img\" aria-label=\"Тямозавр радіє 
 const CH = {"tyamka": "<svg role=\"img\" aria-label=\"Тямка, подруга Тямозавра, з книжкою\" viewBox=\"0 0 160 160\"><g class=\"d-body\"><g stroke=\"#111111\" stroke-width=\"3.5\" stroke-linejoin=\"round\"><path d=\"M48 108C30 116 16 112 10 98c12 6 24 6 38 0z\" fill=\"#9B6BFF\"/><path d=\"M26 104l-6-10 10 2zM16 101l-9-6 10-1z\" fill=\"#FFD23F\"/><path d=\"M50 84l-12-10 2 16z\" fill=\"#FFD23F\"/><path d=\"M54 70l-8-14 12 6z\" fill=\"#FFD23F\"/><ellipse cx=\"62\" cy=\"136\" rx=\"10\" ry=\"7\" fill=\"#7A4FE0\"/><ellipse cx=\"94\" cy=\"136\" rx=\"10\" ry=\"7\" fill=\"#7A4FE0\"/><ellipse cx=\"78\" cy=\"104\" rx=\"30\" ry=\"28\" fill=\"#9B6BFF\"/><path d=\"M66 36L60 22L76 30Z\" fill=\"#FFD23F\"/><path d=\"M80 30L84 15L94 28Z\" fill=\"#FFD23F\"/><path d=\"M96 28L106 15L110 30Z\" fill=\"#FFD23F\"/></g><ellipse cx=\"84\" cy=\"110\" rx=\"16\" ry=\"17\" fill=\"#FFE08A\"/><g stroke=\"#111111\" stroke-width=\"3.5\" stroke-linejoin=\"round\"><rect x=\"58\" y=\"96\" width=\"44\" height=\"30\" rx=\"3\" fill=\"#FF3B3B\" transform=\"rotate(-8 80 111)\"/><path d=\"M80 97v29\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" transform=\"rotate(-8 80 111)\"/></g><circle cx=\"58\" cy=\"112\" r=\"6\" fill=\"#9B6BFF\" stroke=\"#111111\" stroke-width=\"3\"/><circle cx=\"102\" cy=\"106\" r=\"6\" fill=\"#9B6BFF\" stroke=\"#111111\" stroke-width=\"3\"/><ellipse cx=\"92\" cy=\"56\" rx=\"34\" ry=\"28\" fill=\"#9B6BFF\" stroke=\"#111111\" stroke-width=\"3.5\"/><path d=\"M108 30q8-6 14 2q-6 6-14-2z\" fill=\"#FF7AB6\" stroke=\"#111111\" stroke-width=\"3\"/><g class=\"d-eyes\"><ellipse cx=\"84\" cy=\"48\" rx=\"8\" ry=\"10\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"3\"/><ellipse cx=\"106\" cy=\"46\" rx=\"8\" ry=\"10\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"3\"/><circle cx=\"86\" cy=\"50\" r=\"4.5\" fill=\"#111111\"/><circle cx=\"108\" cy=\"48\" r=\"4.5\" fill=\"#111111\"/></g><g stroke=\"#111111\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M77 40l-4-4\"/><path d=\"M80 38l-2-5\"/><path d=\"M113 37l3-5\"/><path d=\"M116 40l4-4\"/></g><path d=\"M90 64q9 9 18 0\" stroke=\"#111111\" stroke-width=\"3.5\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"78\" cy=\"62\" rx=\"5\" ry=\"3\" fill=\"#FF7AB6\" opacity=\".7\"/><ellipse cx=\"116\" cy=\"60\" rx=\"5\" ry=\"3\" fill=\"#FF7AB6\" opacity=\".7\"/></g></svg>", "koma": "<svg role=\"img\" aria-label=\"Кома, помічниця з пунктуації\" viewBox=\"0 0 160 160\"><g class=\"d-body\"><g stroke=\"#111111\" stroke-width=\"3.5\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M64 124l-8 18\"/><path d=\"M84 124l6 18\"/><path d=\"M48 92c-14-2-20-12-18-22\"/><path d=\"M104 88c12 0 20-10 22-22\"/></g><g fill=\"#FF3B3B\" stroke=\"#111111\" stroke-width=\"3\"><ellipse cx=\"54\" cy=\"144\" rx=\"9\" ry=\"5\"/><ellipse cx=\"92\" cy=\"144\" rx=\"9\" ry=\"5\"/></g><circle cx=\"30\" cy=\"68\" r=\"6\" fill=\"#2B2840\" stroke=\"#111111\" stroke-width=\"3\"/><circle cx=\"126\" cy=\"64\" r=\"6\" fill=\"#2B2840\" stroke=\"#111111\" stroke-width=\"3\"/><path d=\"M76 30c26 0 40 20 38 44c-2 30-22 52-50 66c10-14 14-24 12-32C54 104 40 90 40 68c0-22 16-38 36-38z\" fill=\"#2B2840\" stroke=\"#111111\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><g class=\"d-eyes\"><ellipse cx=\"66\" cy=\"62\" rx=\"10\" ry=\"12\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"3\"/><ellipse cx=\"92\" cy=\"60\" rx=\"10\" ry=\"12\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"3\"/><circle cx=\"69\" cy=\"64\" r=\"5\" fill=\"#111111\"/><circle cx=\"95\" cy=\"62\" r=\"5\" fill=\"#111111\"/><circle cx=\"71\" cy=\"61\" r=\"1.6\" fill=\"#FFFFFF\"/><circle cx=\"97\" cy=\"59\" r=\"1.6\" fill=\"#FFFFFF\"/></g><path d=\"M68 82q11 9 22 0\" stroke=\"#FFFFFF\" stroke-width=\"3.5\" stroke-linecap=\"round\" fill=\"none\"/></g></svg>", "sova": "<svg role=\"img\" aria-label=\"Сова Хроніка, помічниця з історії\" viewBox=\"0 0 160 160\"><g class=\"d-body\"><g stroke=\"#111111\" stroke-width=\"3.5\" stroke-linejoin=\"round\"><path d=\"M42 58L34 22L60 42Z\" fill=\"#B5733A\"/><path d=\"M118 58L126 22L100 42Z\" fill=\"#B5733A\"/><ellipse cx=\"80\" cy=\"92\" rx=\"44\" ry=\"50\" fill=\"#C98B4A\"/><path d=\"M48 96c-14 8-16 26-6 36c6-14 10-24 6-36z\" fill=\"#9A5E2C\"/><path d=\"M112 96c14 8 16 26 6 36c-6-14-10-24-6-36z\" fill=\"#9A5E2C\"/><ellipse cx=\"80\" cy=\"110\" rx=\"26\" ry=\"28\" fill=\"#F3D9B1\"/></g><g stroke=\"#B5733A\" stroke-width=\"2.5\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M68 104q4 4 8 0\"/><path d=\"M84 104q4 4 8 0\"/><path d=\"M74 116q4 4 8 0\"/><path d=\"M68 126q4 4 8 0\"/><path d=\"M84 126q4 4 8 0\"/></g><g fill=\"#FFD23F\" stroke=\"#111111\" stroke-width=\"3\"><path d=\"M66 140l-4 10h10z\"/><path d=\"M94 140l-4 10h10z\"/></g><g class=\"d-eyes\"><circle cx=\"62\" cy=\"66\" r=\"17\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"3.5\"/><circle cx=\"98\" cy=\"66\" r=\"17\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"3.5\"/><path d=\"M79 64h2\" stroke=\"#111111\" stroke-width=\"3.5\"/><circle cx=\"64\" cy=\"68\" r=\"7\" fill=\"#111111\"/><circle cx=\"100\" cy=\"68\" r=\"7\" fill=\"#111111\"/><circle cx=\"66\" cy=\"65\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"102\" cy=\"65\" r=\"2\" fill=\"#FFFFFF\"/></g><path d=\"M74 80l6 10 6-10z\" fill=\"#FFD23F\" stroke=\"#111111\" stroke-width=\"3\" stroke-linejoin=\"round\"/><g stroke=\"#111111\" stroke-width=\"3\" stroke-linejoin=\"round\"><rect x=\"104\" y=\"96\" width=\"44\" height=\"30\" rx=\"4\" fill=\"#FFF4D6\" transform=\"rotate(10 126 111)\"/><circle cx=\"104\" cy=\"98\" r=\"5\" fill=\"#F3D9B1\" transform=\"rotate(10 126 111)\"/><circle cx=\"148\" cy=\"98\" r=\"5\" fill=\"#F3D9B1\" transform=\"rotate(10 126 111)\"/></g><text x=\"126\" y=\"117\" text-anchor=\"middle\" font-family=\"Rubik, sans-serif\" font-weight=\"700\" font-size=\"13\" fill=\"#111111\" transform=\"rotate(10 126 111)\">1648</text></g></svg>"};   // tyamka – подруга Тямозавра, koma – помічниця з мови, sova – з історії
 const AVA = [["fox", "Лисичка", "<svg role=\"img\" aria-label=\"Лисичка\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#F5F2FF\"/><g stroke=\"#111111\" stroke-width=\"3.5\" stroke-linejoin=\"round\"><path d=\"M24 40L20 12L44 30Z\" fill=\"#FF8A3D\"/><path d=\"M76 40L80 12L56 30Z\" fill=\"#FF8A3D\"/></g><ellipse cx=\"50\" cy=\"56\" rx=\"32\" ry=\"28\" fill=\"#FF8A3D\" stroke=\"#111111\" stroke-width=\"3.5\"/><path d=\"M30 66q20 22 40 0q-6 16-20 16t-20-16z\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"62\" r=\"3.5\" fill=\"#111111\"/><path d=\"M42 64q8 7 16 0\" stroke=\"#111111\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"38\" cy=\"46\" rx=\"6\" ry=\"7\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"3\"/><ellipse cx=\"62\" cy=\"46\" rx=\"6\" ry=\"7\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"3\"/><circle cx=\"39\" cy=\"48\" r=\"3.4\" fill=\"#111111\"/><circle cx=\"63\" cy=\"48\" r=\"3.4\" fill=\"#111111\"/></svg>"], ["cat", "Котик", "<svg role=\"img\" aria-label=\"Котик\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#F5F2FF\"/><g stroke=\"#111111\" stroke-width=\"3.5\" stroke-linejoin=\"round\"><path d=\"M26 38L24 16L44 30Z\" fill=\"#A7B0C8\"/><path d=\"M74 38L76 16L56 30Z\" fill=\"#A7B0C8\"/></g><ellipse cx=\"50\" cy=\"56\" rx=\"32\" ry=\"28\" fill=\"#A7B0C8\" stroke=\"#111111\" stroke-width=\"3.5\"/><path d=\"M47 60h6l-3 4z\" fill=\"#FF7AB6\" stroke=\"#111111\" stroke-width=\"2\"/><g stroke=\"#111111\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M28 62h10M28 68l10-3M72 62H62M72 68l-10-3\"/></g><path d=\"M42 64q8 7 16 0\" stroke=\"#111111\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"38\" cy=\"46\" rx=\"6\" ry=\"7\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"3\"/><ellipse cx=\"62\" cy=\"46\" rx=\"6\" ry=\"7\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"3\"/><circle cx=\"39\" cy=\"48\" r=\"3.4\" fill=\"#111111\"/><circle cx=\"63\" cy=\"48\" r=\"3.4\" fill=\"#111111\"/></svg>"], ["capy", "Капібара", "<svg role=\"img\" aria-label=\"Капібара\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#F5F2FF\"/><g stroke=\"#111111\" stroke-width=\"3\" fill=\"#9A6A44\"><ellipse cx=\"27\" cy=\"30\" rx=\"6\" ry=\"5\"/><ellipse cx=\"73\" cy=\"30\" rx=\"6\" ry=\"5\"/></g><rect x=\"20\" y=\"28\" width=\"60\" height=\"58\" rx=\"24\" fill=\"#B9845A\" stroke=\"#111111\" stroke-width=\"3.5\"/><rect x=\"28\" y=\"56\" width=\"44\" height=\"28\" rx=\"13\" fill=\"#9A6A44\" stroke=\"#111111\" stroke-width=\"3\"/><g fill=\"#111111\"><ellipse cx=\"42\" cy=\"64\" rx=\"2.5\" ry=\"3.5\"/><ellipse cx=\"58\" cy=\"64\" rx=\"2.5\" ry=\"3.5\"/></g><path d=\"M44 76q6 3 12 0\" stroke=\"#111111\" stroke-width=\"2.5\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M32 44q5-4 10 0M58 44q5-4 10 0\" stroke=\"#111111\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/></svg>"], ["axo", "Аксолотль", "<svg role=\"img\" aria-label=\"Аксолотль\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#F5F2FF\"/><g stroke=\"#111111\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"#FF6FA8\"><path d=\"M20 44c-10-4-14-12-12-18 6 2 10 8 12 18z\"/><path d=\"M18 56c-12 0-16-6-16-12 6 0 12 4 16 12z\"/><path d=\"M80 44c10-4 14-12 12-18-6 2-10 8-12 18z\"/><path d=\"M82 56c12 0 16-6 16-12-6 0-12 4-16 12z\"/></g><ellipse cx=\"50\" cy=\"56\" rx=\"32\" ry=\"28\" fill=\"#FF9EC7\" stroke=\"#111111\" stroke-width=\"3.5\"/><path d=\"M38 66q12 10 24 0\" stroke=\"#111111\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"38\" cy=\"46\" rx=\"6\" ry=\"7\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"3\"/><ellipse cx=\"62\" cy=\"46\" rx=\"6\" ry=\"7\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"3\"/><circle cx=\"39\" cy=\"48\" r=\"3.4\" fill=\"#111111\"/><circle cx=\"63\" cy=\"48\" r=\"3.4\" fill=\"#111111\"/></svg>"], ["frog", "Жабка", "<svg role=\"img\" aria-label=\"Жабка\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#F5F2FF\"/><g stroke=\"#111111\" stroke-width=\"3.5\"><circle cx=\"34\" cy=\"30\" r=\"12\" fill=\"#7CD36B\"/><circle cx=\"66\" cy=\"30\" r=\"12\" fill=\"#7CD36B\"/></g><ellipse cx=\"50\" cy=\"56\" rx=\"32\" ry=\"28\" fill=\"#7CD36B\" stroke=\"#111111\" stroke-width=\"3.5\"/><path d=\"M30 62q20 14 40 0\" stroke=\"#111111\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"34\" cy=\"30\" r=\"6\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"2.5\"/><circle cx=\"66\" cy=\"30\" r=\"6\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"2.5\"/><circle cx=\"35\" cy=\"31\" r=\"3\" fill=\"#111111\"/><circle cx=\"67\" cy=\"31\" r=\"3\" fill=\"#111111\"/></svg>"], ["ptero", "Птеродактиль", "<svg role=\"img\" aria-label=\"Птеродактиль\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#F5F2FF\"/><path d=\"M30 34L14 6L48 28Z\" fill=\"#FFB547\" stroke=\"#111111\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><ellipse cx=\"50\" cy=\"56\" rx=\"32\" ry=\"28\" fill=\"#4FC3F7\" stroke=\"#111111\" stroke-width=\"3.5\"/><path d=\"M58 60l30 6-30 6z\" fill=\"#FFB547\" stroke=\"#111111\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M36 66q6 5 12 0\" stroke=\"#111111\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"38\" cy=\"46\" rx=\"6\" ry=\"7\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"3\"/><ellipse cx=\"62\" cy=\"46\" rx=\"6\" ry=\"7\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"3\"/><circle cx=\"39\" cy=\"48\" r=\"3.4\" fill=\"#111111\"/><circle cx=\"63\" cy=\"48\" r=\"3.4\" fill=\"#111111\"/></svg>"], ["raccoon", "Єнот", "<svg role=\"img\" aria-label=\"Єнот\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#F5F2FF\"/><g stroke=\"#111111\" stroke-width=\"3.5\" stroke-linejoin=\"round\" fill=\"#9CA3AF\"><path d=\"M24 40L22 18L42 30Z\"/><path d=\"M76 40L78 18L58 30Z\"/></g><ellipse cx=\"50\" cy=\"56\" rx=\"32\" ry=\"28\" fill=\"#9CA3AF\" stroke=\"#111111\" stroke-width=\"3.5\"/><path d=\"M24 46q14-14 26 2q12-16 26-2q-4 12-14 10q-8-2-12-6q-4 4-12 6q-10 2-14-10z\" fill=\"#2B2840\"/><circle cx=\"50\" cy=\"64\" r=\"4\" fill=\"#111111\"/><path d=\"M42 64q8 7 16 0\" stroke=\"#111111\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"38\" cy=\"46\" rx=\"6\" ry=\"7\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"3\"/><ellipse cx=\"62\" cy=\"46\" rx=\"6\" ry=\"7\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"3\"/><circle cx=\"39\" cy=\"48\" r=\"3.4\" fill=\"#111111\"/><circle cx=\"63\" cy=\"48\" r=\"3.4\" fill=\"#111111\"/></svg>"], ["bear", "Ведмежа", "<svg role=\"img\" aria-label=\"Ведмежа\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#F5F2FF\"/><g stroke=\"#111111\" stroke-width=\"3.5\" fill=\"#C69C6D\"><circle cx=\"26\" cy=\"32\" r=\"10\"/><circle cx=\"74\" cy=\"32\" r=\"10\"/></g><ellipse cx=\"50\" cy=\"56\" rx=\"32\" ry=\"28\" fill=\"#C69C6D\" stroke=\"#111111\" stroke-width=\"3.5\"/><ellipse cx=\"50\" cy=\"64\" rx=\"13\" ry=\"10\" fill=\"#F3D9B1\" stroke=\"#111111\" stroke-width=\"3\"/><ellipse cx=\"50\" cy=\"60\" rx=\"5\" ry=\"3.5\" fill=\"#111111\"/><path d=\"M44 68q6 5 12 0\" stroke=\"#111111\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"38\" cy=\"46\" rx=\"6\" ry=\"7\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"3\"/><ellipse cx=\"62\" cy=\"46\" rx=\"6\" ry=\"7\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"3\"/><circle cx=\"39\" cy=\"48\" r=\"3.4\" fill=\"#111111\"/><circle cx=\"63\" cy=\"48\" r=\"3.4\" fill=\"#111111\"/></svg>"]];    // [id, назва, svg]
 // пояснення з географії поки дає Тямка: вона мандрівниця й не розлучається з атласом
-const HELPER = {uk_lang: {id: 'koma', name: 'Кома', voc: 'Комо'}, history: {id: 'sova', name: 'Сова Хроніка', voc: 'Сово'}, geo: {id: 'tyamka', name: 'Тямка', voc: 'Тямко'}, en: {id: 'koma', name: 'Кома', voc: 'Комо'}, math: {id: 'tyamka', name: 'Тямка', voc: 'Тямко'}};
+const HELPER = {uk_lang: {id: 'koma', name: 'Кома', voc: 'Комо'}, history: {id: 'sova', name: 'Сова Хроніка', voc: 'Сово'}, geo: {id: 'tyamka', name: 'Тямка', voc: 'Тямко'}, bio: {id: 'tyamka', name: 'Тямка', voc: 'Тямко'}, en: {id: 'koma', name: 'Кома', voc: 'Комо'}, math: {id: 'tyamka', name: 'Тямка', voc: 'Тямко'}};
 const helperOf = subj => HELPER[subj] || HELPER.uk_lang;
 const BONE = '<svg class="bone" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-35 12 12)" fill="#F4D58A" stroke="#8A6A1E" stroke-width="1.4"><circle cx="6" cy="9.4" r="2.7"/><circle cx="6" cy="14.6" r="2.7"/><circle cx="18" cy="9.4" r="2.7"/><circle cx="18" cy="14.6" r="2.7"/><rect x="6" y="9.6" width="12" height="4.8" rx="1.5" stroke="none"/></g></svg>';
 const ICON = {
@@ -148,6 +149,7 @@ const ASK = {
   history: ['Сово, що тут головне?', 'Сово, розкажи коротко, що тут було.', 'Сово, що з цього треба знати на НМТ?'],
   en: ['Комо, на що тут звернути увагу?', 'Комо, як тут міркувати?', 'Комо, яке тут правило?'],
   geo: ['Тямко, що тут головне?', 'Тямко, поясни коротко, як це працює.', 'Тямко, що з цього треба знати на НМТ?'],
+  bio: ['Тямко, що тут головне?', 'Тямко, поясни коротко, як це працює.', 'Тямко, що з цього треба знати на НМТ?'],
   math: ['Тямко, як тут рахувати?', 'Тямко, з чого почати?', 'Тямко, яке тут правило?'],
 };
 // розв'язаний приклад у теорії: кроки розділені « ;; », перший шматок – умова
@@ -347,7 +349,7 @@ async function getJSON(path, opts) {
 // ---------- content ----------
 let CAT = null;
 const TOP = {}, SUB = {}, PACK = {}, LOADING = {}, TASK = {};
-const ORDER = {uk_lang: [], history: [], math: [], geo: [], en: []};
+const ORDER = {uk_lang: [], history: [], math: [], geo: [], en: [], bio: []};
 // шкільний курс математики за класами: тема курсу – це добірка підтем (зі спільних з НМТ тем і з тем, що є лише в курсі – позначка s)
 const COURSE = {};
 const schoolG = () => COURSE[S.grade] ? S.grade : 0;
@@ -497,7 +499,7 @@ SCREENS.onboarding = () => {
 const SEXES = [['m', 'Як до хлопця'], ['f', 'Як до дівчини'], ['n', 'Не важливо']];
 const sexPick = () => `<div class="pick" role="group" aria-label="Звертання">${SEXES.map(([k, l]) => `<button data-sex="${k}" class="${S.sex === k ? 'on' : ''}" aria-pressed="${S.sex === k}">${l}</button>`).join('')}</div>`;
 const gradePick = () => `<div class="pick" role="group" aria-label="Клас">${GRADES.map(([k, l]) => `<button data-grade="${k}" class="${S.grade === k ? 'on' : ''}" aria-pressed="${S.grade === k}">${l}</button>`).join('')}</div>`;
-const ELECTS = [['geo', 'Географія'], ['en', 'Англійська'], ['both', 'Обидва'], ['none', 'Інший предмет']];
+const ELECTS = [['geo', 'Географія'], ['en', 'Англійська'], ['bio', 'Біологія'], ['both', 'Показати всі'], ['none', 'Інший предмет']];
 const electOpts = () => ELECTS.filter(([k]) => k === 'none' || (k === 'both' ? ELECTIVE.length > 1 : ELECTIVE.includes(k)));
 const electPick = () => `<div class="pick" role="group" aria-label="Предмет на вибір">${electOpts().map(([k, l]) => `<button data-elect="${k}" class="${S.elect === k ? 'on' : ''}" aria-pressed="${S.elect === k}">${l}</button>`).join('')}</div>`;
 const attempts = () => Object.values(S.t).reduce((a, r) => a + r[0], 0);
@@ -564,7 +566,7 @@ const subjProg = subj => {
   const total = topics.reduce((a, t) => a + t.n, 0), solved = topics.reduce((a, t) => a + topicStat(t).solved, 0);
   return {total, solved, pct: pctOf(solved, total)};
 };
-const SUBJ_IC = {uk_lang: 'pri', history: 'butter', math: 'mint', geo: 'peach', en: 'lav'};
+const SUBJ_IC = {uk_lang: 'pri', history: 'butter', math: 'mint', geo: 'peach', en: 'lav', bio: 'butter'};
 
 // ---------- subjects: спершу предмети, далі теми обраного предмета ----------
 SCREENS.subjects = () => {
@@ -827,7 +829,7 @@ const neverTried = id => !S.t[id];
 // ---------- що тренувати першим ----------
 // Цінність підтеми = скільки балів НМТ вона в середньому приносить (v: імовірність × бали за формою)
 // × частка, яку учень іще не вміє (1 − впевненість за останніми спробами), у частках від максимуму предмета.
-const MAXPTS = {uk_lang: 45, history: 54, math: 32, geo: 46, en: 32};
+const MAXPTS = {uk_lang: 45, history: 54, math: 32, geo: 46, en: 32, bio: 46};
 function mastery(code) {
   const r = (S.sub[code] || '').slice(-8);
   const ok = r.split('1').length - 1;
@@ -1026,6 +1028,21 @@ function diagOf(t, p) {
   if (t.type === 'short') return (t.miss || []).find(m => Math.abs(numOf(m.v) - numOf(p)) < 1e-9) || null;
   return null;
 }
+// набір і відповідність: пояснення до кожного рядка, де учень помилився (it.dn або option.d, у відповідності – t.dn[рядок][варіант])
+function rowNotes(t, p) {
+  const out = [], q = p || {};
+  if (t.type === 'set') t.items.forEach(it => {
+    const k = q[it.n]; if (k === t.answer[it.n] || !k) return;
+    const d = it.dn ? it.dn[k] : ((it.options || []).find(o => o.key === k) || {}).d;
+    if (d) out.push([`${it.n} – ${k}`, d, t.answer[it.n]]);
+  });
+  if (t.type === 'matching' && t.dn) t.left.forEach(l => {
+    const k = q[l.key]; if (!k || k === t.answer[l.key]) return;
+    const d = (t.dn[l.key] || {})[k] || t.dn[l.key]?.['*'];
+    if (d) out.push([`${l.key} – ${k}`, d, t.answer[l.key]]);
+  });
+  return out;
+}
 async function repair(code) {
   if (!sess || !SUB[code]) return;
   const par = sess;
@@ -1111,6 +1128,7 @@ function check() {
   const dunnoOk = !ok && t.deep && t.deep.sol && sess.kind !== 'sim';
   sess.fbPick = p;
   const rule = !ok && !dunnoOk && (sess.miss[sc] || 0) >= 2 && TOP[t.topic] && TOP[t.topic].theory;
+  const rn = rowNotes(t, p);
   const main = dg ? esc(dg.d) : esc(t.explanation_short);
   const deeper = [dg && t.explanation_short ? `<p>${esc(t.explanation_short)}</p>` : '', t.explanation_full && t.explanation_full !== t.explanation_short ? `<p>${esc(t.explanation_full)}</p>` : '',
     t.mnemonic ? `<p class="memo"><b>Як запам’ятати.</b> ${esc(t.mnemonic)}</p>` : '',
@@ -1120,7 +1138,7 @@ function check() {
     <div class="fb-head">${dino(ok ? 'yay' : 'oops', react)}
       <div><p class="fb-title">${t.type === 'set' ? `${sc0} з ${maxOf(t)}. ${ok ? praise() : 'Розберімо'}` : ok ? praise() : sc0 ? 'Майже!' : 'Не біда!'}${streak ? `<span class="streak">${streak} поспіль</span>` : ''}</p>${gain ? `<p class="gain">+${bonesTxt(gain)}${bonus ? ' · ' + bonus : ''}</p>` : ''}</div></div>
     ${!ok && t.type === 'short' ? `<p>Правильна відповідь: <b>${esc(t.answer)}</b></p>` : ''}
-    ${ok ? '' : `<p class="fbtext">${main}</p>`}
+    ${rn.length ? rn.map(([a, d, b]) => `<p class="fbtext rown"><b>${esc(a)}.</b> ${esc(d)} Правильно: <b>${esc(b)}</b>.</p>`).join('') : ok ? '' : `<p class="fbtext">${main}</p>`}
     ${rs ? `<div class="repair"><p class="small">Ця помилка – з 5–6 класу. Кілька коротких вправ, і повернемося сюди.</p><button class="btn accent wide" data-act="repair" data-code="${rs.code}">Підтягнути: ${esc(rs.title.toLowerCase())}</button></div>` : ''}
     ${ok && t.mnemonic ? fold('Як запам’ятати', `<p>${esc(t.mnemonic)}</p>`) : ''}
     ${joke ? `<p class="joke">${esc(joke)}</p>` : ''}
@@ -1249,10 +1267,16 @@ function resultScreen() {
 }
 
 // ---------- simulator ----------
-const FORMAT = {uk_lang: [['single', 25], ['matching', 5]], math: [['single', 15], ['matching', 3], ['short', 4]], history: [['single', 20], ['matching', 4], ['sequence', 3], ['multi3', 3]], geo: [['single', 20], ['short', 4], ['multi3', 6]], en: [['set', 6]]};
-const FMT_TXT = {en: 'читання (4 тексти, 22 завдання) і використання мови (2 тексти з пропусками, 10 завдань), максимум 32 бали', uk_lang: '25 завдань з однією правильною відповіддю і 5 на відповідність, максимум 45 балів', history: '20 завдань з однією відповіддю, 4 на відповідність, 3 на послідовність і 3 «три із семи», максимум 54 бали', geo: '20 завдань з однією відповіддю, 4 задачі з короткою відповіддю числом і 6 «три із семи», максимум 46 балів', math: '15 завдань з однією правильною відповіддю, 3 на відповідність і 4 з короткою відповіддю числом, максимум 32 бали'};
+const FORMAT = {uk_lang: [['single4', 10], ['single5', 10], ['set', 1], ['matching', 5]], bio: [['single', 24], ['matching', 4], ['set', 2]], math: [['single', 15], ['matching', 3], ['short', 4]], history: [['singleI', 8], ['singleS', 6], ['single', 6], ['matching', 4], ['sequence', 3], ['multi3', 3]], geo: [['single', 20], ['short', 4], ['multi3', 6]], en: [['set', 6]]};
+const FMT_TXT = {en: 'читання (4 тексти, 22 завдання) і використання мови (2 тексти з пропусками, 10 завдань), максимум 32 бали', uk_lang: '25 завдань з однією правильною відповіддю (10 на чотири варіанти, 15 на п’ять, з них 5 до одного тексту) і 5 на відповідність, максимум 45 балів', bio: '24 завдання з однією правильною відповіддю, 4 на відповідність і 2 з трьома стовпчиками, максимум 46 балів', history: '20 завдань з однією відповіддю (частина із зображеннями та уривками джерел), 4 на відповідність, 3 на послідовність і 3 «три із семи», максимум 54 бали', geo: '20 завдань з однією відповіддю, 4 задачі з короткою відповіддю числом і 6 «три із семи», максимум 46 балів', math: '15 завдань з однією правильною відповіддю, 3 на відповідність і 4 з короткою відповіддю числом, максимум 32 бали'};
 // скільки завдань у тесті: англійська – 32 у шести текстах, решта – за форматом
-const SIMN = s => s === 'en' ? 32 : FORMAT[s].reduce((a, x) => a + x[1], 0);
+const SIMN = s => s === 'en' ? 32 : s === 'uk_lang' ? 30 : FORMAT[s].reduce((a, x) => a + x[1], 0);
+// скільки екранів у тесті: п’ять завдань до мікротексту – це один екран
+const SIMS = s => FORMAT[s].reduce((a, x) => a + x[1], 0);
+// в українській на НМТ десять завдань мають чотири варіанти відповіді, решта – п’ять
+const isTy = (t, ty) => ty === 'single4' ? t.type === 'single' && t.options.length === 4 : ty === 'single5' ? t.type === 'single' && t.options.length === 5
+  : ty === 'singleI' ? t.type === 'single' && !!t.image : ty === 'singleS' ? t.type === 'single' && !!t.source_text   // історія: зображення й уривки джерел, як у демоваріанті НМТ
+  : t.type === ty;
 const zavd = n => (n % 10 === 1 && n % 100 !== 11) || (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'завдання' : 'завдань';
 let SIM = null;
 SCREENS.simStart = async p => {
@@ -1261,7 +1285,7 @@ SCREENS.simStart = async p => {
   view.innerHTML = `${topbar('Пробний НМТ')}<p class="muted">Завантаження…</p>`;
   await ensureSubject(subj);
   const all = simPool(subj);
-  const lacks = FORMAT[subj].filter(([ty, n]) => all.filter(t => t.type === ty).length < n);
+  const lacks = FORMAT[subj].filter(([ty, n]) => all.filter(t => isTy(t, ty)).length < n);
   const fmtTxt = FMT_TXT[subj];
   const els = ELECTIVE.filter(k => FORMAT[k] && mySubj().includes(k)), els2 = els.length ? els : ELECTIVE.filter(k => FORMAT[k]);
   if (!els2.includes(SCREENS.simStart.el)) SCREENS.simStart.el = els2[0];
@@ -1293,14 +1317,15 @@ async function buildSim(subj) {
   const out = [];
   for (const [type, n] of FORMAT[subj]) {
     const byTopic = {};
-    all.filter(t => t.type === type).map(t => [t, wkey((SUB[t.subtopics[0]] || {}).l || 0.05)])
+    all.filter(t => isTy(t, type) && !out.includes(t)).map(t => [t, wkey((SUB[t.subtopics[0]] || {}).l || 0.05)])
       .sort((a, b) => (recent.has(a[0].id) - recent.has(b[0].id)) || (b[1] - a[1])).forEach(([t]) => { (byTopic[t.topic] = byTopic[t.topic] || []).push(t); });
     const keys = Object.keys(byTopic).map(k => [k, wkey(TOP[k] ? TOP[k].w : 0.3)]).sort((a, b) => b[1] - a[1]).map(x => x[0]), pick = [];
     while (pick.length < n && keys.some(k => byTopic[k].length)) for (const k of keys) if (byTopic[k].length && pick.length < n) pick.push(byTopic[k].shift());
     pick.sort((a, b) => a.topic.localeCompare(b.topic));
     out.push(...pick);
   }
-  const N = SIMN(subj);
+  if (subj === 'history') { const k = t => ['single', 'matching', 'sequence', 'multi3'].indexOf(t.type); out.sort((a, b) => (k(a) - k(b)) || a.topic.localeCompare(b.topic)); }
+  const N = SIMS(subj);
   if (out.length < N) { const used = new Set(out.map(t => t.id)); out.push(...shuffle(all.filter(t => !used.has(t.id) && t.type === 'single')).slice(0, N - out.length)); }
   return out.slice(0, N).map(t => t.id);
 }
@@ -1492,6 +1517,7 @@ const SCALE = {
   math: [5, [100, 108, 115, 123, 131, 134, 137, 140, 143, 145, 147, 148, 149, 150, 151, 152, 155, 159, 163, 167, 170, 173, 176, 180, 184, 189, 194, 200]],
   history: [9, [100, 105, 110, 115, 120, 125, 130, 132, 134, 136, 138, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 154, 156, 158, 160, 163, 166, 168, 169, 170, 172, 173, 175, 177, 179, 181, 183, 185, 188, 191, 194, 197, 200]],
   geo: [7, [100, 107, 114, 119, 124, 128, 131, 134, 136, 138, 140, 142, 144, 145, 146, 147, 148, 149, 150, 151, 152, 154, 156, 158, 160, 162, 164, 166, 168, 170, 172, 175, 177, 179, 182, 185, 188, 192, 196, 200]],
+  bio: [7, [100, 107, 114, 119, 124, 128, 131, 134, 136, 138, 140, 142, 144, 145, 146, 147, 148, 149, 150, 151, 152, 154, 156, 158, 160, 162, 164, 166, 168, 170, 172, 175, 177, 179, 182, 185, 188, 192, 196, 200]],
   en: [5, [100, 109, 118, 125, 131, 134, 137, 140, 143, 145, 147, 148, 149, 150, 151, 152, 153, 155, 157, 159, 162, 166, 169, 173, 179, 185, 191, 200]],
 };
 const SCALE_NOTE = 'Бал пораховано за таблицею НМТ 2026 року. На 2027 рік таблицю затвердять окремо, тож справжній бал може трохи відрізнятися.';
@@ -1499,8 +1525,8 @@ const toScale = (subj, raw) => { const [from, a] = SCALE[subj], i = Math.round(r
 // Прогноз – проста модель Раша: рівень учня θ, складність завдання (1–3) і шанс угадати.
 // З відповідей рахуємо, які θ найімовірніші, і для кожного – очікуваний тестовий бал за форматом НМТ.
 const HARD = {1: -1, 2: 0, 3: 1}, MIX = [[1, 0.3], [2, 0.5], [3, 0.2]];
-const GUESS = {single: 0.25, matching: 0.2, short: 0, sequence: 0.15, multi3: 0.4, set: 0.25};
-const PTS = (subj, type) => type === 'matching' ? (subj === 'math' ? 3 : 4) : type === 'single' ? 1 : type === 'short' ? 2 : 3;
+const GUESS = {single: 0.25, single4: 0.25, single5: 0.2, singleI: 0.25, singleS: 0.25, matching: 0.2, short: 0, sequence: 0.15, multi3: 0.4, set: 0.25};
+const PTS = (subj, type) => type === 'matching' ? (subj === 'math' ? 3 : 4) : type === 'set' ? (subj === 'bio' ? 3 : 5) : type.startsWith('single') ? 1 : type === 'short' ? 2 : 3;
 const know = (th, d) => 1 / (1 + Math.exp(-1.3 * (th - HARD[d])));
 function expRaw(subj, th) {
   const k = MIX.reduce((a, [d, w]) => a + w * know(th, d), 0), f = g => g + (1 - g) * k;
@@ -1525,7 +1551,7 @@ const setFc = (subj, f) => { S.fc = Object.assign({}, S.fc, {[subj]: Object.assi
 function fcFromTest(x) { if (x.answered < x.res.length / 2) return; const e = x.max * 0.05; setFc(x.subj, {lo: toScale(x.subj, x.score - e), mid: toScale(x.subj, x.score), hi: toScale(x.subj, x.score + e), src: 'test'}); }
 
 // ---------- діагностика: 10 запитань з одного предмета, без пояснень по ходу ----------
-const DIAGMIN = {uk_lang: 5, history: 4, geo: 5, math: 10, en: 7};
+const DIAGMIN = {uk_lang: 5, history: 4, geo: 5, math: 10, en: 7, bio: 5};
 let DIAG = null;
 async function diagGo(subj) {
   view.innerHTML = '<p class="muted" style="padding-top:40px;text-align:center">Добираю запитання…</p>';
