@@ -1041,7 +1041,11 @@ function rowNotes(t, p) {
   if (t.type === 'matching' && t.dn) t.left.forEach(l => {
     const k = q[l.key]; if (!k || k === t.answer[l.key]) return;
     const d = (t.dn[l.key] || {})[k] || t.dn[l.key]?.['*'];
-    if (d) out.push([`${l.key} – ${k}`, d, t.answer[l.key]]);
+    if (d) out.push([`${l.key} – ${k}`, d, t.dnf ? '' : t.answer[l.key]]);
+  });
+  if (t.type === 'multi3') (Array.isArray(p) ? p : []).forEach(k => {
+    const o = t.answer.includes(k) ? null : t.options.find(o => o.key === k);
+    if (o && o.d) out.push([/[.!?]$/.test(o.text) ? o.text.slice(0, -1) : o.text, o.d, '']);
   });
   return out;
 }
@@ -1140,7 +1144,7 @@ function check() {
     <div class="fb-head">${dino(ok ? 'yay' : 'oops', react)}
       <div><p class="fb-title">${t.type === 'set' ? `${sc0} з ${maxOf(t)}. ${ok ? praise() : 'Розберімо'}` : ok ? praise() : sc0 ? 'Майже!' : 'Не біда!'}${streak ? `<span class="streak">${streak} поспіль</span>` : ''}</p>${gain ? `<p class="gain">+${bonesTxt(gain)}${bonus ? ' · ' + bonus : ''}</p>` : ''}</div></div>
     ${!ok && t.type === 'short' ? `<p>Правильна відповідь: <b>${esc(t.answer)}</b></p>` : ''}
-    ${rn.length ? rn.map(([a, d, b]) => `<p class="fbtext rown"><b>${esc(a)}.</b> ${esc(d)} Правильно: <b>${esc(b)}</b>.</p>`).join('') : ok ? '' : `<p class="fbtext">${main}</p>`}
+    ${rn.length ? rn.map(([a, d, b]) => `<p class="fbtext rown"><b>${esc(a)}.</b> ${esc(d)}${b ? ` Правильно: <b>${esc(b)}</b>.` : ''}</p>`).join('') + (t.type === 'multi3' ? `<p class="fbtext">${main}</p>` : '') : ok ? '' : `<p class="fbtext">${main}</p>`}
     ${rs ? `<div class="repair"><p class="small">Ця помилка – з 5–6 класу. Кілька коротких вправ, і повернемося сюди.</p><button class="btn accent wide" data-act="repair" data-code="${rs.code}">Підтягнути: ${esc(rs.title.toLowerCase())}</button></div>` : ''}
     ${ok && t.mnemonic ? fold('Як запам’ятати', `<p>${esc(t.mnemonic)}</p>`) : ''}
     ${joke ? `<p class="joke">${esc(joke)}</p>` : ''}
@@ -1476,7 +1480,7 @@ const reviewList = (res, picks) => res.map((r, i) => { const t = TASK[r.id], mx 
     ${srcBlock(t)}
     <p class="small">Ваша відповідь: <b>${esc(pickText(t, picks[r.id]))}</b><br>Правильна: <b>${esc(answerText(t))}</b></p>
     <p class="small">${esc(t.explanation_short)}</p>
-    ${r.s < mx ? `<p class="small" style="margin:6px 0 0">${esc(t.explanation_full)}</p>${simpleOf(t) ? `<p class="small" style="margin:6px 0 0"><b>Простими словами.</b> ${esc(simpleOf(t).text)}</p>` : ''}` : ''}</details>`; }).join('');
+    ${r.s < mx ? rowNotes(t, picks[r.id]).map(([a, d]) => `<p class="small" style="margin:6px 0 0"><b>${esc(a)}.</b> ${esc(d)}</p>`).join('') + `<p class="small" style="margin:6px 0 0">${esc(t.explanation_full)}</p>${simpleOf(t) ? `<p class="small" style="margin:6px 0 0"><b>Простими словами.</b> ${esc(simpleOf(t).text)}</p>` : ''}` : ''}</details>`; }).join('');
 function simResult() {
   R = {name: 'simResult', p: {}}; tabsEl.hidden = true; document.querySelector('.app').classList.add('full');
   const pct = Math.round(SIM.score / SIM.max * 100), sc = toScale(SIM.subj, SIM.score);
