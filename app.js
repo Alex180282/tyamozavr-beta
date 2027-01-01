@@ -20,7 +20,7 @@ function srcBlock(t) {
 }
 // картинки до теорії й розборів: підписані рисунки і фото (theory.figs у пакеті теми, t.xf – які з них доречні в розборі)
 function figHtml(f) {
-  return `<figure class="src-img thfig${f.ph ? ' ph' : ''}" data-act="zoom" role="button" tabindex="0" aria-label="Збільшити зображення"><img src="${esc(f.src)}?v=${CAT.version}" alt="${esc(f.cap)}" loading="lazy"><figcaption><b>${esc(f.cap)}</b>${f.leg ? `<span class="leg">${f.leg.map(([n, a, d]) => `<span><b>${esc(n)}</b>${a ? ` ${esc(a)}` : ''}${d ? ` – ${esc(d)}` : ''}</span>`).join('')}</span>` : ''}${f.cr ? `<small>${esc(f.cr)}</small>` : ''}</figcaption></figure>`;
+  return `<figure class="src-img thfig${f.ph ? ' ph' : ''}" data-act="zoom" role="button" tabindex="0" aria-label="Збільшити зображення"><img src="${esc(f.src)}${/^data:/.test(f.src) ? '' : '?v=' + CAT.version}" alt="${esc(f.cap)}" loading="lazy"><figcaption><b>${esc(f.cap)}</b>${f.leg ? `<span class="leg">${f.leg.map(([n, a, d]) => `<span><b>${esc(n)}</b>${a ? ` ${esc(a)}` : ''}${d ? ` – ${esc(d)}` : ''}</span>`).join('')}</span>` : ''}${f.cr ? `<small>${esc(f.cr)}</small>` : ''}</figcaption></figure>`;
 }
 function figsHtml(L) {
   const d = L.filter(f => !f.ph), p = L.filter(f => f.ph);
