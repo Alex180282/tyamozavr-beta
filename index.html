@@ -309,6 +309,15 @@ details .src{font-size:14px}
 .meet .lbl{font-weight:600;margin:12px 0 6px}
 .meet .link{margin-top:10px}
 .giveup{display:block;margin:10px auto 0;padding:10px 16px}
+.askbox{display:none;margin-top:12px}body.ai .askbox{display:block}
+.askgo{background:var(--card);border:1.5px solid var(--acc);color:var(--acc)}
+.asks{background:var(--bg);border-radius:14px;padding:12px;scroll-margin-top:12px}
+.askhead{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center}.askhead p{margin:0}.askhead b{display:block}
+.fb .ask-me,.fb .ask-dino{margin:10px 0 0;padding:10px 12px;border-radius:14px;white-space:pre-line;overflow-wrap:anywhere;width:fit-content;max-width:92%}
+.fb .ask-me{background:var(--sel);margin-left:auto}.ask-dino{background:var(--card)}.ask-dino.wait{color:var(--muted)}
+.askq{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.askq button{min-height:40px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:15px;color:var(--ink)}
+.askrow{display:flex;gap:8px;margin-top:10px}.askrow input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}.askrow input:focus{outline:none;border-color:var(--acc)}.askrow .btn{flex:none;width:auto;padding:10px 14px}
+.askq button:disabled,.askrow :disabled{opacity:.5}
 .pick{display:flex;flex-wrap:wrap;gap:6px}
 .pick button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;min-height:40px;padding:6px 12px;font-weight:500;font-size:15px}
 .pick button.on{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -431,7 +440,7 @@ details.more.rule{box-shadow:var(--shadow);margin-bottom:10px}
 <body>
 <main class="app"><div id="view"><p style="text-align:center;padding-top:40vh;color:#5E5A75">Завантаження…</p></div></main>
 <div class="tabs" id="tabs" hidden></div>
-<script src="app.js?v=59fcc6bd"></script>
+<script src="app.js?v=c83941df"></script>
 <script src="anim.js?v=a16ed727"></script>
 </body>
 </html>
