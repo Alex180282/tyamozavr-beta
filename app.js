@@ -18,6 +18,16 @@ function srcBlock(t) {
   if (t.source_text) h += `<blockquote class="src">${esc(t.source_text)}${t.source_ref ? `<cite>${esc(t.source_ref)}</cite>` : ''}</blockquote>`;
   return h;
 }
+// картинки до теорії й розборів: підписані рисунки і фото (theory.figs у пакеті теми, t.xf – які з них доречні в розборі)
+function figHtml(f) {
+  return `<figure class="src-img thfig${f.ph ? ' ph' : ''}" data-act="zoom" role="button" tabindex="0" aria-label="Збільшити зображення"><img src="${esc(f.src)}?v=${CAT.version}" alt="${esc(f.cap)}" loading="lazy"><figcaption><b>${esc(f.cap)}</b>${f.leg ? `<span class="leg">${f.leg.map(([n, a, d]) => `<span><b>${esc(n)}</b>${a ? ` ${esc(a)}` : ''}${d ? ` – ${esc(d)}` : ''}</span>`).join('')}</span>` : ''}${f.cr ? `<small>${esc(f.cr)}</small>` : ''}</figcaption></figure>`;
+}
+function figsHtml(L) {
+  const d = L.filter(f => !f.ph), p = L.filter(f => f.ph);
+  return d.map(figHtml).join('') + (p.length ? `<div class="phgrid${p.length === 1 ? ' one' : ''}">${p.map(figHtml).join('')}</div>` : '');
+}
+const figsOf = (pk, code) => ((pk && pk.theory && pk.theory.figs) || []).filter(f => f.s === code);
+function figsFor(t) { const pk = PACK[idTopic(t.id)], L = (pk && pk.theory && pk.theory.figs) || []; return (t.xf || []).map(i => L[i]).filter(Boolean); }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c])).replace(/ – /g, ' – ');
 const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
 const bonesTxt = n => n + ' ' + plural(n, 'кісточка', 'кісточки', 'кісточок');
@@ -623,7 +633,8 @@ SCREENS.theory = async p => {
   view.innerHTML = `${topbar(p.sub ? esc(shortTitle(SUB[p.sub].title)) : 'Теорія', p.back ? 'resume' : 'topic')}
     <h1 class="title">${esc(p.sub ? SUB[p.sub].title : th.title)}</h1>
     ${sp ? simpleCard(sp) : th.intro ? `<p class="muted">${esc(th.intro)}</p>` : ''}
-    ${rules.map((r, i) => sp || i ? fold(esc(r.title), ruleHtml(r.text), 'rule') : `<section class="card rule"><h3>${esc(r.title)}</h3>${ruleHtml(r.text)}</section>`).join('')}
+    ${p.sub ? figsHtml(figsOf(pk, p.sub)) : ''}
+    ${rules.map((r, i) => sp || i ? fold(esc(r.title), ruleHtml(r.text) + (!p.sub && r.subtopic && rules.findIndex(x => x.subtopic === r.subtopic) === i ? figsHtml(figsOf(pk, r.subtopic)) : ''), 'rule') : `<section class="card rule"><h3>${esc(r.title)}</h3>${ruleHtml(r.text)}${!p.sub && r.subtopic ? figsHtml(figsOf(pk, r.subtopic)) : ''}</section>`).join('')}
     ${!p.sub && th.simple ? fold('Простими словами', t.subs.filter(s => th.simple[s.code]).map(s => simpleCard(th.simple[s.code], s.title)).join(''), 'rule') : ''}
     <button class="btn primary wide big" data-act="${p.back ? 'resume' : p.sub ? 'trainSub' : 'trainTopic'}" data-code="${p.sub && !p.back ? p.sub : t.code}">${p.back ? 'До завдання' : 'До завдань'}</button>`;
   const b = $('.top .icon'); if (b) b.dataset.code = p.code;
@@ -975,6 +986,7 @@ async function planIntro(what) {
     <p class="meta-line">${SUBJ[s.subj].short} · ${esc(shortTitle(t.title))}</p>
     <h1 class="title">${esc(s.title)}</h1>${fqPill(s)}
     ${rules[0] ? talk(s.subj, askFor(s.subj, what), rules[0].title, `<span>${esc(rules[0].text)}</span>`) : ''}
+    ${figsHtml(figsOf(pk, what).slice(0, 1))}
     ${rules.slice(1).filter(r => r.text.includes(' ;; ')).slice(0, 1).map(r => `<section class="card rule ex"><h3>Розв’язаний приклад</h3>${ruleHtml(r.text)}</section>`).join('')}
     ${rules.length > 1 + exN ? `<button class="link" data-go="theory" data-code="${t.code}" data-sub="${what}" data-back="1">Ще ${rules.length - 1 - exN} ${plural(rules.length - 1 - exN, 'правило', 'правила', 'правил')} з цієї теми</button>` : ''}
     <p class="muted small">${BLK_MIN}–${BLK_MAX + 1} завдань: спершу легші, далі складніші${(s.mf || []).length ? (s.subj === 'geo' ? ', наприкінці – «три з семи», як на НМТ' : ', наприкінці – на відповідність, як на НМТ') : ''}.</p>
@@ -1137,16 +1149,19 @@ function check() {
   sess.fbPick = p;
   const rule = !ok && !dunnoOk && (sess.miss[sc] || 0) >= 2 && TOP[t.topic] && TOP[t.topic].theory;
   const rn = rowNotes(t, p);
+  const fg = ok ? [] : figsFor(t), fgNow = fg.filter(f => f.ph || f.leg).slice(0, 2), fgMore = fg.filter(f => !fgNow.includes(f)).slice(0, 2);   // фото й підписані рисунки – одразу, шпаргалка теми – у детальному
   const main = dg ? esc(dg.d) : esc(t.explanation_short);
-  const deeper = [dg && t.explanation_short ? `<p>${esc(t.explanation_short)}</p>` : '', t.explanation_full && t.explanation_full !== t.explanation_short ? `<p>${esc(t.explanation_full)}</p>` : '',
+  const deeper = [dg && t.explanation_short && !(t.explanation_full || '').startsWith(t.explanation_short) ? `<p>${esc(t.explanation_short)}</p>` : '', t.explanation_full && t.explanation_full !== t.explanation_short ? `<p>${esc(t.explanation_full)}</p>` : '',
     t.mnemonic ? `<p class="memo"><b>Як запам’ятати.</b> ${esc(t.mnemonic)}</p>` : '',
     sp ? `<section class="card rule simple"><h3>Простими словами</h3><p>${esc(sp.text)}</p>${sp.ex.length ? `<p class="small muted">Приклад</p>${ruleHtml(sp.ex.join(' ;; '))}` : ''}</section>` : '',
+    fgMore.length ? figsHtml(fgMore) : '',
     sim ? `<button class="btn accent wide" data-act="similar" data-id="${sim}">Спробувати схоже завдання</button>` : ''].join('');
   $('#fb').innerHTML = `<div class="fb ${ok ? 'good' : 'bad'}">
     <div class="fb-head">${dino(ok ? 'yay' : 'oops', react)}
       <div><p class="fb-title">${t.type === 'set' ? `${sc0} з ${maxOf(t)}. ${ok ? praise() : 'Розберімо'}` : ok ? praise() : sc0 ? 'Майже!' : 'Не біда!'}${streak ? `<span class="streak">${streak} поспіль</span>` : ''}</p>${gain ? `<p class="gain">+${bonesTxt(gain)}${bonus ? ' · ' + bonus : ''}</p>` : ''}</div></div>
     ${!ok && t.type === 'short' ? `<p>Правильна відповідь: <b>${esc(t.answer)}</b></p>` : ''}
     ${rn.length ? rn.map(([a, d, b]) => `<p class="fbtext rown"><b>${esc(a)}.</b> ${esc(d)}${b ? ` Правильно: <b>${esc(b)}</b>.` : ''}</p>`).join('') + (t.type === 'multi3' ? `<p class="fbtext">${main}</p>` : '') : ok ? '' : `<p class="fbtext">${main}</p>`}
+    ${fgNow.length ? figsHtml(fgNow) : ''}
     ${rs ? `<div class="repair"><p class="small">Ця помилка – з 5–6 класу. Кілька коротких вправ, і повернемося сюди.</p><button class="btn accent wide" data-act="repair" data-code="${rs.code}">Підтягнути: ${esc(rs.title.toLowerCase())}</button></div>` : ''}
     ${ok && t.mnemonic ? fold('Як запам’ятати', `<p>${esc(t.mnemonic)}</p>`) : ''}
     ${joke ? `<p class="joke">${esc(joke)}</p>` : ''}
@@ -1192,6 +1207,7 @@ function dunno() {
     <ol class="steps">${d.sol.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
     ${d.fig ? `<figure class="src-img" data-act="zoom" role="button" tabindex="0" aria-label="Збільшити зображення"><img src="${esc(d.fig.src)}${/^data:/.test(d.fig.src) ? '' : '?v=' + CAT.version}" alt="${esc(d.fig.alt || '')}" loading="lazy"></figure>` : ''}
     ${t.mnemonic ? `<p class="memo"><b>Як запам’ятати.</b> ${esc(t.mnemonic)}</p>` : ''}
+    ${!d.fig && figsFor(t).length ? figsHtml(figsFor(t).slice(0, 1)) : ''}
     ${sp ? fold('Правило простими словами', `<p>${esc(sp.text)}</p>${sp.ex.length ? `<p class="small muted">Приклад</p>${ruleHtml(sp.ex.join(' ;; '))}` : ''}`) : ''}
     ${sess.easyNext ? '<p class="small muted next-easy">Далі – схоже, але простіше завдання.</p>' : ''}`;
   el.hidden = false;
