@@ -810,7 +810,7 @@ function scoreOf(t, p) {
 }
 function markResult(t, p, root = view) {
   $$('.opt,.chip,.numans,.pm', root).forEach(b => { b.disabled = true; });
-  if (t.type === 'short') { const i = $('.numans', root); if (i) i.classList.add(scoreOf(t, p) ? 'good' : 'bad'); return; }
+  if (t.type === 'short') { const i = $('.numans', root); if (i && !isNaN(numOf(p))) i.classList.add(scoreOf(t, p) ? 'good' : 'bad'); return; }
   if (t.type === 'set') {
     $$('[data-act="spick"]', root).forEach(b => { b.disabled = true; });
     t.items.forEach(it => {
@@ -1091,7 +1091,7 @@ async function repairIntro() {
 }
 function showTask() {
   const t = TASK[sess.ids[sess.i]];
-  sess.pick = emptyPick(t); sess.checked = false; sess.t0 = Date.now();
+  sess.pick = emptyPick(t); sess.checked = false; sess.gave = false; sess.t0 = Date.now();
   const plan = sess.kind === 'plan';
   R = {name: 'train', p: {}};
   view.innerHTML = `<div class="top"><button class="icon" data-act="quit" aria-label="Вийти">${ICON.back}</button>
@@ -1102,9 +1102,13 @@ function showTask() {
   <h1 class="q${t.type === 'set' ? ' instr' : ''}">${esc(t.prompt || '')}</h1>
   ${srcBlock(t)}
   ${taskBody(t)}
-  <div id="act">${t.type === 'single' ? '' : `<button class="btn primary wide" data-act="check" disabled>Перевірити</button>`}</div>
+  <div id="act">${t.type === 'single' ? '<button class="link giveup" data-act="check">Показати відповідь</button>' : '<button class="btn quiet wide" data-act="check">Показати відповідь</button>'}</div>
   <div id="fb"></div>`;
   scrollTo(0, 0);
+}
+function checkLabel(t) {
+  const b = $('[data-act="check"]'), f = complete(t, sess.pick); if (!b) return;
+  b.textContent = f ? 'Перевірити' : 'Показати відповідь'; b.classList.toggle('primary', f); b.classList.toggle('quiet', !f);
 }
 function trainPick(el) {
   if (sess.checked) return;
@@ -1112,12 +1116,14 @@ function trainPick(el) {
   sess.pick = applyPick(t, sess.pick, el);
   if (t.type === 'single') return check();
   paintPick(t, sess.pick);
-  const b = $('[data-act="check"]'); if (b) b.disabled = !complete(t, sess.pick);
+  checkLabel(t);
 }
+// Без відповіді або з неповною кнопка зветься «Показати відповідь»: вгадувати не треба,
+// одразу правильна відповідь і пояснення, а завдання повернеться на повторення.
 function check() {
   if (sess.checked) return;
   const t = TASK[sess.ids[sess.i]], p = sess.pick;
-  sess.checked = true;
+  sess.checked = true; sess.gave = !complete(t, p);
   const sc0 = scoreOf(t, p), ok = t.type === 'set' ? sc0 >= maxOf(t) - 1 : sc0 === maxOf(t);
   const sc = t.subtopics[0];
   let gain = record(t, ok, {mode: sess.sim === t.id ? 'similar' : sess.kind, sec: sess.t0 ? Math.round((Date.now() - sess.t0) / 1000) : null}), bonus = '';
@@ -1141,7 +1147,8 @@ function check() {
   markResult(t, p);
   // реакція Тямозавра: підскок, на серії 5, 10, 15… – сальто, на помилку – здригається
   const r = sess.inRow, streak = ok && r === 3 ? 3 : 0;   // 5, 10… уже позначає бонус «5 поспіль!»
-  const react = !ok ? 'flinch' : r >= 5 && r % 5 === 0 ? 'flip' : 'hop';
+  const gave = sess.gave && !ok;
+  const react = gave ? '' : !ok ? 'flinch' : r >= 5 && r % 5 === 0 ? 'flip' : 'hop';
   if (goalNow || (ok && r >= 10 && r % 5 === 0)) setTimeout(confetti, 150);
   $('#act').innerHTML = '';
   $('#pts').textContent = fmt(S.points);
@@ -1153,17 +1160,19 @@ function check() {
   const rule = !ok && !dunnoOk && (sess.miss[sc] || 0) >= 2 && TOP[t.topic] && TOP[t.topic].theory;
   const rn = rowNotes(t, p);
   const fg = ok ? [] : figsFor(t), fgNow = fg.filter(f => f.ph || f.leg).slice(0, 2), fgMore = fg.filter(f => !fgNow.includes(f)).slice(0, 2);   // фото й підписані рисунки – одразу, шпаргалка теми – у детальному
-  const main = dg ? esc(dg.d) : esc(t.explanation_short);
-  const deeper = [dg && t.explanation_short && !(t.explanation_full || '').startsWith(t.explanation_short) ? `<p>${esc(t.explanation_short)}</p>` : '', t.explanation_full && t.explanation_full !== t.explanation_short ? `<p>${esc(t.explanation_full)}</p>` : '',
+  const full = gave && !dunnoOk && t.explanation_full;   // без відповіді одразу даємо повне пояснення, решта лишається згорнутою
+  const main = dg ? esc(dg.d) : esc(full || t.explanation_short);
+  const deeper = [dg && t.explanation_short && !(t.explanation_full || '').startsWith(t.explanation_short) ? `<p>${esc(t.explanation_short)}</p>` : '', !full && t.explanation_full && t.explanation_full !== t.explanation_short ? `<p>${esc(t.explanation_full)}</p>` : '',
     t.mnemonic ? `<p class="memo"><b>Як запам’ятати.</b> ${esc(t.mnemonic)}</p>` : '',
     sp ? `<section class="card rule simple"><h3>Простими словами</h3><p>${esc(sp.text)}</p>${sp.ex.length ? `<p class="small muted">Приклад</p>${ruleHtml(sp.ex.join(' ;; '))}` : ''}</section>` : '',
     fgMore.length ? figsHtml(fgMore) : '',
     sim ? `<button class="btn accent wide" data-act="similar" data-id="${sim}">Спробувати схоже завдання</button>` : ''].join('');
   $('#fb').innerHTML = `<div class="fb ${ok ? 'good' : 'bad'}">
-    <div class="fb-head">${dino(ok ? 'yay' : 'oops', react)}
-      <div><p class="fb-title">${t.type === 'set' ? `${sc0} з ${maxOf(t)}. ${ok ? praise() : 'Розберімо'}` : ok ? praise() : sc0 ? 'Майже!' : 'Не біда!'}${streak ? `<span class="streak">${streak} поспіль</span>` : ''}</p>${gain ? `<p class="gain">+${bonesTxt(gain)}${bonus ? ' · ' + bonus : ''}</p>` : ''}</div></div>
+    <div class="fb-head">${dino(ok ? 'yay' : gave ? 'hi' : 'oops', react)}
+      <div><p class="fb-title">${gave ? 'Розберімо разом' : t.type === 'set' ? `${sc0} з ${maxOf(t)}. ${ok ? praise() : 'Розберімо'}` : ok ? praise() : sc0 ? 'Майже!' : 'Не біда!'}${streak ? `<span class="streak">${streak} поспіль</span>` : ''}</p>${gain ? `<p class="gain">+${bonesTxt(gain)}${bonus ? ' · ' + bonus : ''}</p>` : ''}${gave ? '<p class="small muted" style="margin:4px 0 0">Завтра повторимо це завдання.</p>' : ''}</div></div>
+    ${gave && t.type === 'sequence' ? `<p>Правильний порядок: <b>${esc(answerText(t))}</b></p>` : gave && (t.type === 'single' || t.type === 'multi3') && !/^Правильна відповідь/.test(main) ? `<p>Правильно: <b>${esc(answerText(t))}</b></p>` : ''}
     ${!ok && t.type === 'short' ? `<p>Правильна відповідь: <b>${esc(t.answer)}</b></p>` : ''}
-    ${rn.length ? rn.map(([a, d, b]) => `<p class="fbtext rown"><b>${esc(a)}.</b> ${esc(d)}${b ? ` Правильно: <b>${esc(b)}</b>.` : ''}</p>`).join('') + (t.type === 'multi3' ? `<p class="fbtext">${main}</p>` : '') : ok ? '' : `<p class="fbtext">${main}</p>`}
+    ${rn.length ? rn.map(([a, d, b]) => `<p class="fbtext rown"><b>${esc(a)}.</b> ${esc(d)}${b ? ` Правильно: <b>${esc(b)}</b>.` : ''}</p>`).join('') + (t.type === 'multi3' || gave ? `<p class="fbtext">${main}</p>` : '') : ok ? '' : `<p class="fbtext">${main}</p>`}
     ${fgNow.length ? figsHtml(fgNow) : ''}
     ${rs ? `<div class="repair"><p class="small">Ця помилка – з 5–6 класу. Кілька коротких вправ, і повернемося сюди.</p><button class="btn accent wide" data-act="repair" data-code="${rs.code}">Підтягнути: ${esc(rs.title.toLowerCase())}</button></div>` : ''}
     ${ok && t.mnemonic ? fold('Як запам’ятати', `<p>${esc(t.mnemonic)}</p>`) : ''}
@@ -1174,6 +1183,7 @@ function check() {
     <div class="row">${rule ? `<button class="btn quiet" data-go="theory" data-code="${t.topic}" data-sub="${sc}" data-back="1">Правило</button>` : ''}${dunnoOk ? '<button class="btn quiet" data-act="dunno">Не розумію</button>' : ''}<button class="btn primary" data-act="next">Далі</button></div>
   </div>`;
   const det = $('#moredet');
+  if (gave && dunnoOk) return dunno();
   if (det) det.addEventListener('toggle', () => { if (det.open) { S.nz[t.id] = (S.nz[t.id] || 0) + 1; save(); } }, {once: true});
   $('#fb').scrollIntoView({behavior: reduceMotion || !S.set.anim ? 'auto' : 'smooth', block: 'nearest'});
 }
@@ -1182,6 +1192,7 @@ function check() {
 function deepWhy(t, p) {
   if (t.type === 'single') { const o = (t.options || []).find(o => o.key === p); return o && o.w ? `<p>${esc(o.w)}</p>` : ''; }
   if (t.type === 'short') {
+    if (isNaN(numOf(p))) return '';
     const m = (t.miss || []).find(m => Math.abs(numOf(m.v) - numOf(p)) < 1e-9);
     return m && m.w ? `<p>${esc(m.w)}</p>` : `<p>Ваша відповідь – <b>${esc(String(p))}</b>, а правильна – <b>${esc(t.answer)}</b>. Пройдіть розв’язання нижче крок за кроком і знайдіть місце, де у вас вийшло інакше.</p>`;
   }
@@ -1206,7 +1217,7 @@ function dunno() {
   if (!t || !t.deep || !el) return;
   const d = t.deep, why = deepWhy(t, sess.fbPick), sp = simpleOf(t);
   sess.easyNext = easierThan(t);
-  el.innerHTML = `${why ? `<h3>Де саме помилка</h3>${why}` : ''}
+  el.innerHTML = `${why ? `<h3>${sess.gave ? 'Пояснення' : 'Де саме помилка'}</h3>${why}` : ''}
     <h3>Розв’язання крок за кроком</h3>
     <ol class="steps">${d.sol.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
     ${d.fig ? `<figure class="src-img" data-act="zoom" role="button" tabindex="0" aria-label="Збільшити зображення"><img src="${esc(d.fig.src)}${/^data:/.test(d.fig.src) ? '' : '?v=' + CAT.version}" alt="${esc(d.fig.alt || '')}" loading="lazy"></figure>` : ''}
@@ -1810,7 +1821,7 @@ const ACT = {
   opt: el => R.name === 'diag' ? diagPick(el) : R.name === 'sim' ? simPick(el) : trainPick(el),
   chip: el => R.name === 'diag' ? diagPick(el) : R.name === 'sim' ? simPick(el) : trainPick(el),
   spick: el => R.name === 'diag' ? diagPick(el) : R.name === 'sim' ? simPick(el) : trainPick(el),
-  check: () => { const t = TASK[sess.ids[sess.i]]; if (complete(t, sess.pick)) check(); },
+  check: () => check(),
   more, next, dunno, similar: el => similar(el.dataset.id),
   resume: () => resume(),
   // вихід із заняття – як «Назад»: на екран, з якого почали (із ремонту навички – до основного заняття)
@@ -1875,7 +1886,7 @@ document.addEventListener('input', e => {
   if (e.target.matches('.numans')) {
     const v = e.target.value;
     if (R.name === 'sim' && SIM) { const t = TASK[SIM.ids[SIM.i]]; SIM.picks[t.id] = v; saveSim(); const c = $(`.cell[data-i="${SIM.i}"]`); if (c) c.classList.toggle('done', complete(t, v)); }
-    else if (R.name === 'train' && sess && !sess.checked) { sess.pick = v; const b = $('[data-act="check"]'); if (b) b.disabled = !complete(TASK[sess.ids[sess.i]], v); }
+    else if (R.name === 'train' && sess && !sess.checked) { sess.pick = v; checkLabel(TASK[sess.ids[sess.i]]); }
   }
 });
 document.addEventListener('keydown', e => {
