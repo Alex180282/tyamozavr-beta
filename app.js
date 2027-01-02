@@ -202,7 +202,9 @@ let USER = null, EVQ = [];
 try { USER = JSON.parse(localStorage.getItem(UKEY) || 'null'); EVQ = JSON.parse(localStorage.getItem(EVKEY) || '[]'); } catch (e) {}
 const saveUser = () => { try { USER ? localStorage.setItem(UKEY, JSON.stringify(USER)) : localStorage.removeItem(UKEY); } catch (e) {} };
 const saveEvq = () => { try { localStorage.setItem(EVKEY, JSON.stringify(EVQ)); } catch (e) {} };
-let GATE_H = '';
+// відкрита версія (meta tz-open): без коду доступу, лише нік і PIN; у meta – відбиток, за яким таблиця впізнає застосунок
+const OPEN = (document.querySelector('meta[name="tz-open"]') || {}).content || '';
+let GATE_H = OPEN;
 async function api(a, body = {}, keep = false) {
   if (!GATE_H) {
     let c = ''; try { c = localStorage.getItem('tz_beta') || ''; } catch (e) {}
@@ -355,7 +357,7 @@ async function betaKey(code) {
   return key;
 }
 async function getJSON(path, opts) {
-  if (!BETA) return (await fetch(path, opts)).json();
+  if (!BETA || OPEN) { const r = await fetch(path, opts); if (!r.ok) throw new Error('fetch ' + path); return r.json(); }
   const r = await fetch(path.replace(/\.json(\?|$)/, '.bin$1'), opts);
   if (!r.ok) throw new Error('fetch ' + path);
   return JSON.parse(new TextDecoder().decode(await decryptBuf(BKEY, await r.arrayBuffer())));
@@ -2043,6 +2045,8 @@ async function betaGate() {
   });
 }
 
+// відкрита версія: групу задає посилання від учителя (…/?g=10-А), учень нічого не вводить
+const groupOf = () => { try { return (new URLSearchParams(location.search).get('g') || '').trim().slice(0, 30); } catch (e) { return ''; } };
 // ---------- закрита бета: профіль учня (нік + PIN), щоб прогрес був на всіх пристроях, а вчитель бачив статистику ----------
 const ACCT_ERR = {
   nick: 'Нік – від 2 до 20 символів: українські чи латинські літери, цифри, пробіл, крапка, дефіс. Починається з літери чи цифри.',
@@ -2059,12 +2063,12 @@ function accountGate() {
         <p>Профіль зберігає прогрес: його видно на будь-якому пристрої, а вчитель бачить, які теми вже вивчено.</p>
         <div class="seg" role="tablist"><button role="tab" data-t="new" class="${tab === 'new' ? 'on' : ''}" aria-selected="${tab === 'new'}">Я тут уперше</button><button role="tab" data-t="old" class="${tab === 'old' ? 'on' : ''}" aria-selected="${tab === 'old'}">Уже маю профіль</button></div>
         <label class="fld"><span>Нік</span><input id="anick" class="gatein" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
-        ${tab === 'new' ? '<p class="muted small">Придумайте нік, за яким вас упізнає вчитель. Прізвища не пишіть.</p>' : ''}
+        ${tab === 'new' ? `<p class="muted small">${OPEN ? 'Придумайте будь-який нік. Прізвища не пишіть.' : 'Придумайте нік, за яким вас упізнає вчитель. Прізвища не пишіть.'}</p>` : ''}
         <label class="fld"><span>PIN (4 цифри)</span><input id="apin" class="gatein" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="${tab === 'new' ? 'new-password' : 'current-password'}"></label>
-        ${tab === 'new' ? '<label class="fld"><span>Код групи, якщо дав учитель</span><input id="agrp" class="gatein" maxlength="30" autocomplete="off"></label>' : ''}
+        ${tab === 'new' && !OPEN ? '<label class="fld"><span>Код групи, якщо дав учитель</span><input id="agrp" class="gatein" maxlength="30" autocomplete="off"></label>' : ''}
         <button class="btn primary" id="ago">${tab === 'new' ? 'Створити профіль' : 'Увійти'}</button>
         <p id="aerr" class="muted" role="alert"></p>
-        <p class="muted small">${tab === 'new' ? 'Зберігаємо лише нік, код групи, клас і відповіді в тренажері. Жодних імен, телефонів чи пошти. PIN запам\'ятайте: він знадобиться на іншому пристрої.' : 'Забули PIN? Попросіть учителя його скинути.'}</p>
+        <p class="muted small">${tab === 'new' ? 'Зберігаємо лише нік, ' + (OPEN ? '' : 'код групи, ') + 'клас і відповіді в тренажері. Жодних імен, телефонів чи пошти. PIN запам\'ятайте: він знадобиться на іншому пристрої.' : 'Забули PIN? Попросіть учителя його скинути.'}</p>
         <button class="link" id="askip" hidden>Продовжити без профілю</button></div>`;
       view.querySelectorAll('[data-t]').forEach(b => { b.onclick = () => { tab = b.dataset.t; draw(); }; });
       $('#ago').onclick = submit;
@@ -2073,7 +2077,7 @@ function accountGate() {
       $('#anick').focus();
     };
     const submit = async () => {
-      const nick = $('#anick').value.trim().replace(/\s+/g, ' '), pin = $('#apin').value.trim(), grp = tab === 'new' ? $('#agrp').value.trim() : '';
+      const nick = $('#anick').value.trim().replace(/\s+/g, ' '), pin = $('#apin').value.trim(), grp = tab !== 'new' ? '' : $('#agrp') ? $('#agrp').value.trim() : groupOf();
       const err = m => { $('#aerr').textContent = m; $('#ago').disabled = false; };
       if (nick.length < 2) return err(ACCT_ERR.nick);
       if (!/^\d{4}$/.test(pin)) return err(ACCT_ERR.pin);
@@ -2112,7 +2116,7 @@ Object.assign(ACT, {
 // ---------- start ----------
 (async () => {
   document.body.classList.toggle('calm', !S.set.anim);
-  if (BETA) await betaGate();
+  if (BETA && !OPEN) await betaGate();
   let skip = false; try { skip = !!localStorage.getItem('tz_user_skip'); } catch (e) {}
   if (BETA && SYNC_URL && !USER && !skip) await accountGate();
   try { await loadCatalog(); loadJokes(); }
